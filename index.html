@@ -329,6 +329,25 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
 .bsgoals li { color: var(--muted); }
 .bsgoals li.ok { color: var(--good); font-weight: 700; }
 
+.lw { display: flex; flex-direction: column; gap: var(--gap); }
+.lw-ctl { display: flex; flex-direction: column; gap: .6rem; }
+.lw-view { min-width: 0; }
+.lw-panel:empty { display: none; }
+@media (min-width: 1000px) {
+  .lw:not(.all) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 1.4rem; align-items: start; }
+  .lw:not(.all) > .lw-ctl { grid-column: 1; grid-row: 1; }
+  .lw:not(.all) > .lw-panel { grid-column: 1; grid-row: 2; margin-top: var(--gap); }
+  .lw:not(.all) > .lw-view { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 5.2rem; }
+  .lw.all .lviews { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lk-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .6rem 1.6rem; align-items: start; }
+  .lk-body > .lc-situ, .lk-body > .lc-voir, .lk-body > .lc-idee { grid-column: 1; }
+  .lk-body > figure { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
+  .balsim { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: .5rem 1.4rem; align-items: start; }
+  .balsim > * { grid-column: 1; }
+  .balsim > figure { grid-column: 2; grid-row: 1 / span 7; position: sticky; top: 5.2rem; }
+}
+@media (max-width: 999px) { .lk-body { display: flex; flex-direction: column; gap: .6rem; } }
+
 </style>
 </head>
 <body>
@@ -3854,22 +3873,23 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
   }
   function labWrap(name, fn) {
     var html = fn(), w = ui.w[name]; if (!w) return html;
-    if (w.all === undefined) w.all = window.innerWidth >= 900;
+    if (w.all === undefined) w.all = false;
     if (!w.seen) w.seen = {};
     var marker = 'aria-label="Façon de voir">', mi = html.indexOf(marker), canAll = mi >= 0;
-    if (!canAll) { w.seen[w.rep] = true; return html + labTools(name, false, w); }
+    if (!canAll) { w.seen[w.rep] = true; return '<div class="lw-ctl">' + html + labTools(name, false, w) + '</div>'; }
     var tstart = html.lastIndexOf('<div class="tabs"', mi), tend = html.indexOf('</div>', mi) + 6, viewOf = function (h) { var m = h.indexOf(marker); return h.slice(h.indexOf('</div>', m) + 6); };
     if (w.all) {
       var cur = w.rep, secs = ['concret', 'schema', 'calcul'].map(function (r, k) { w.rep = r; var v = viewOf(fn()); w.rep = cur; w.seen[r] = true; return '<section class="lview"><h3>' + (k + 1) + '. ' + REPN[r][0] + ' <span class="muted small">' + REPN[r][1] + '</span></h3>' + v + '</section>'; });
-      return html.slice(0, tstart) + labTools(name, true, w) + '<div class="lviews">' + secs.join('') + '</div>';
+      return '<div class="lw-ctl">' + html.slice(0, tstart) + labTools(name, true, w) + '</div><div class="lw-view"><div class="lviews">' + secs.join('') + '</div></div>';
     }
     w.seen[w.rep] = true;
     var cap = '<p class="small muted lcap" style="margin:0">Vue ' + (['concret', 'schema', 'calcul'].indexOf(w.rep) + 1) + ' sur 3 : ' + REPN[w.rep][1].toLowerCase() + '.</p>';
-    return html.slice(0, tend) + cap + labTools(name, true, w) + html.slice(tend);
+    return '<div class="lw-ctl">' + html.slice(0, tend) + cap + labTools(name, true, w) + '</div><div class="lw-view">' + html.slice(tend) + '</div>';
   }
   function widgetHTML(sqId) {
-    var nm = WN[sqId], body = nm ? labWrap(nm, function () { return widgetRaw(sqId); }) : widgetRaw(sqId);
-    return '<div class="lab-widget">' + body + '</div>' + labPanel(sqId);
+    var nm = WN[sqId], body = nm ? labWrap(nm, function () { return widgetRaw(sqId); }) : widgetRaw(sqId), w = nm ? ui.w[nm] : null;
+    if (body.indexOf('<div class="lw-ctl"') !== 0) body = '<div class="lw-ctl">' + body + '</div>';
+    return '<div class="lab-widget lw' + (w && w.all ? ' all' : '') + '">' + body + '<div class="lw-panel">' + labPanel(sqId) + '</div></div>';
   }
 
   /* ---------- Exercice : interface de réponse ---------- */
@@ -4219,7 +4239,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
   function manipSection(id) {
     var f = { r1: placeW, r2: arrW, r3: prioW, r4: lineW, r5: eqfW, r6: timeW }[id]; if (!f) return '';
     var wnm = { r1: 'place', r2: 'arr', r3: 'prio', r4: 'line', r5: 'eqf', r6: 'time' }[id], f0 = f; f = function () { return labWrap(wnm, f0); };
-    return '<section class="card" aria-labelledby="mp-t"><h2 id="mp-t" style="margin:0">Manipuler</h2><p class="muted" style="margin:0">Joue avec les boutons, puis passe de « Manipuler » à « Schéma » et « Calcul » : ce sont les mêmes nombres vus de trois façons.</p><div class="lab-widget">' + f() + '</div></section>';
+    return '<section class="card" aria-labelledby="mp-t"><h2 id="mp-t" style="margin:0">Manipuler</h2><p class="muted" style="margin:0">Joue avec les boutons, puis passe de « Manipuler » à « Schéma » et « Calcul » : ce sont les mêmes nombres vus de trois façons.</p><div class="lab-widget lw">' + f() + '</div></section>';
   }
 
   /* ---------- Manipulations du module 3 ---------- */
@@ -4292,7 +4312,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     if (w.rep === 'calcul') view = '<div class="card" style="gap:.2rem">' + rich('$$a^{2}+b^{2}=c^{2}$$') + rich('$$' + a + '^{2}+' + b + '^{2}=' + (a * a) + '+' + (b * b) + '=' + cc + '$$') + '<p class="small muted">c² est la somme des carrés des deux autres côtés.</p></div>';
     else if (w.rep === 'schema') view = tbl('Carrés des côtés', '<tr><th scope="row">Côté</th><td>' + a + '</td><td>' + b + '</td><td>c</td></tr><tr><th scope="row">Carré (aire)</th><td>' + (a * a) + '</td><td>' + (b * b) + '</td><td>' + cc + '</td></tr><tr><th scope="row">Somme</th><td colspan="2">' + (a * a) + ' + ' + (b * b) + ' = ' + cc + '</td><td>' + cc + '</td></tr>');
     else view = '<figure class="fig" data-pyth data-fa="' + (w.pa == null ? a : w.pa) + '" data-fb="' + (w.pb == null ? b : w.pb) + '" data-ta="' + a + '" data-tb="' + b + '">' + pythSVG(w.pa == null ? a : w.pa, w.pb == null ? b : w.pb) + '</figure>';
-    return ctl + '<p style="margin:0" id="pyth-eq" aria-live="polite">' + pythEq(a, b) + '</p>' + repTabs('pyth', w) + view;
+    return ctl + repTabs('pyth', w) + view + (w.rep === 'concret' ? '<p style="margin:.4rem 0 0" id="pyth-eq" aria-live="polite">' + pythEq(a, b) + '</p>' : '');
   }
   function animPyth() {
     var el = document.querySelector('[data-pyth]'); if (!el) return;
@@ -4651,9 +4671,9 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     var Lc = E.LECONS && E.LECONS[id]; if (!Lc) return '';
     opts = opts || {}; var short = !!S.lcShort;
     var h = '<section class="card lecon" aria-labelledby="lk-' + id + '"><div class="row"><h2 id="lk-' + id + '" class="grow" style="margin:0">' + (opts.letter ? opts.letter + '. ' : '') + 'Je regarde</h2><button type="button" class="btn quiet small" data-act="lc-short" aria-pressed="' + short + '">' + (short ? 'Version détaillée' : 'Version courte') + '</button></div>';
-    h += '<div class="lc-situ"><p style="margin:0">' + rich(Lc.situation) + '</p>' + sayBtn((Lc.situation + ' ' + Lc.voir.join(' ')).replace(/\*\*/g, '')) + '</div>' + lessonFig(id);
+    h += '<div class="lk-body"><div class="lc-situ"><p style="margin:0">' + rich(Lc.situation) + '</p>' + sayBtn((Lc.situation + ' ' + Lc.voir.join(' ')).replace(/\*\*/g, '')) + '</div>' + lessonFig(id);
     if (!short) h += '<ol class="lc-voir">' + Lc.voir.map(function (v) { return '<li>' + rich(v) + '</li>'; }).join('') + '</ol>';
-    h += '<div class="lc-idee"><p style="margin:0"><strong>En résumé :</strong> ' + rich(Lc.idee) + '</p></div></section>';
+    h += '<div class="lc-idee"><p style="margin:0"><strong>En résumé :</strong> ' + rich(Lc.idee) + '</p></div></div></section>';
     return h;
   }
   function lessonKeep(id, opts) {
@@ -5115,14 +5135,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       Array.prototype.forEach.call(m.querySelectorAll(':scope > section.card'), function (c, i) {
         if ((home && !c.classList.contains('hero') && !c.querySelector('form')) || (dash && !c.querySelector('#cur-sel'))) c.classList.add('half');
       });
-      if (comp) {
-        var a = m.querySelector(':scope > section [id^="lk-"]'), b = m.querySelector(':scope > section #mp-t'), k = m.querySelector(':scope > section [id^="kp-"]');
-        if (a && b && k) {
-          a = a.closest('section'); b = b.closest('section'); k = k.closest('section');
-          var g = document.createElement('div'); g.className = 'compgrid'; a.parentNode.insertBefore(g, a);
-          a.classList.add('pl-a'); b.classList.add('pl-b'); k.classList.add('pl-c'); g.appendChild(a); g.appendChild(b); g.appendChild(k);
-        }
-      }
+      if (comp) Array.prototype.forEach.call(m.querySelectorAll(':scope > section.card'), function (c) { if (c.querySelector('[id^="kp-"], #ex-t')) c.classList.add('half'); });
     })();
     animPyth();
     var f = ui.panel ? '#ptitle' : ui.focus; ui.focus = null;
