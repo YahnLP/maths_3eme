@@ -4891,7 +4891,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     S.checks.forEach(function (k) { L.push((k.id === 'mid' ? 'Mi-parcours' : 'Fin de parcours') + ' : confiance ' + k.conf + '/5, stress ' + k.anx + '/5.'); });
     L.push('Régularité : ' + weekCount(weekKey(today())) + ' séance(s) cette semaine sur ' + (c.freq || 3) + ' prévue(s).');
     if (S.cur && sqOf(S.cur)) L.push('Chapitre en classe en ce moment : ' + sqOf(S.cur).titre + '.');
-    if (S.diag.done) L.push('Diagnostic : à travailler → ' + (Object.keys(E.SKILLS).filter(function (k) { return ev[k].diag === false; }).map(function (k) { return E.SKILLS[k]; }).join(', ') || 'rien de particulier') + '.');
+    if (S.diag.done) L.push('Diagnostic : à travailler → ' + (Object.keys(E.SKILLS).filter(function (k) { return ev[k].diag === false; }).map(function (k) { return E.SKILLS[k]; }).join(', ') || 'aucune difficulté repérée') + '.');
     E.SEQS.forEach(function (s) {
       var st = seqState(s.id), items = E.buildSet(s.id, variant()), ok = 0, help = 0, fail = 0;
       items.forEach(function (it) { var r = st.items[key(it)]; if (r && r.status === 'ok') ok++; else if (r && r.status === 'help') help++; else if (r && r.status === 'fail') fail++; });
