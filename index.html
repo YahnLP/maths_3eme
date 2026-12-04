@@ -3114,6 +3114,35 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       un('Convertis ' + R('1,2\\unit{km}') + ' en mètres.', 1200, [[120, 'Un kilomètre fait 1 000 m.'], [12, 'Tu as multiplié par 10.'], [1002, 'Tu as juxtaposé.']], ['Multiplie par 1 000.', 'La virgule se décale de trois rangs.'], [R('1,2\\times1000=1\\,200') + '.'], 'm')]
   };
 
+  /* ---------- G7 : puissances (parcours de révision hors diagnostic) ---------- */
+  function pw(p, a, w, h, s) { return g('G7', p, a, w, h, s, {}); }
+  var G7 = {
+    std: [
+      pw('Calcule ' + R('2^{5}') + '.', 32, [[10, 'Tu as calculé 2 × 5 : l’exposant dit combien de facteurs 2 on multiplie.'], [25, 'Tu as calculé 5 au carré : la base est 2, l’exposant est 5.'], [16, 'Il faut 5 facteurs : 2 × 2 × 2 × 2 × 2.']], ['Écris la multiplication : 5 facteurs égaux à 2.', '2 × 2 = 4, puis × 2 = 8, puis × 2 = 16, puis × 2.'], [R('2^{5}=2\\times2\\times2\\times2\\times2=32') + '.']),
+      pw('Calcule ' + R('3^{4}') + '.', 81, [[12, 'Tu as calculé 3 × 4 : on multiplie 4 facteurs 3.'], [64, 'Tu as calculé 4 au cube : la base est 3.'], [27, 'C’est 3 × 3 × 3 : il faut un facteur de plus.']], ['Écris 4 facteurs égaux à 3.', '3 × 3 = 9, puis 9 × 3 = 27, puis 27 × 3.'], [R('3^{4}=3\\times3\\times3\\times3=81') + '.']),
+      pw('Calcule ' + R('10^{3}') + '.', 1000, [[30, 'Tu as calculé 10 × 3.'], [100, 'C’est 10 au carré : il faut 3 facteurs 10.'], [10000, 'Tu as écrit un zéro de trop : 3 zéros pour l’exposant 3.']], ['10 × 10 × 10.', 'On écrit 1 suivi de 3 zéros.'], [R('10^{3}=10\\times10\\times10=1\\,000') + '.']),
+      pw('Calcule ' + R('5^{2}') + '.', 25, [[10, 'Tu as calculé 5 × 2 ou 5 + 5.'], [7, 'Tu as additionné 5 et 2.'], [52, 'Tu as juxtaposé la base et l’exposant.']], ['5 au carré, c’est 5 × 5.', '5 × 5.'], [R('5^{2}=5\\times5=25') + '.']),
+      pw('Calcule ' + R('7^{0}') + '.', 1, [[0, 'Par convention, un nombre à la puissance 0 vaut 1, jamais 0.'], [7, 'Cela ferait un seul facteur : $7^{1}$. Avec l’exposant 0, il n’y a aucun facteur.'], [70, 'Tu as juxtaposé la base et l’exposant.']], ['Un nombre non nul puissance 0 vaut toujours la même valeur.', 'C’est 1.'], [R('7^{0}=1') + '.']),
+      pw('Calcule ' + R('2^{3}\\times2^{2}') + ' (écris le nombre).', 32, [[64, 'Tu as multiplié les exposants : on les additionne quand la base est la même.'], [10, 'Tu as calculé 2 × 5.'], [12, 'Vérifie : $2^{3}=8$ et $2^{2}=4$.']], ['8 × 4, ou bien $2^{3+2}$.', '$2^{5}$.'], [R('2^{3}\\times2^{2}=2^{5}=32') + '.'])
+    ],
+    easy: [
+      pw('Calcule ' + R('2^{3}') + '.', 8, [[6, 'Tu as calculé 2 × 3 : on multiplie 3 facteurs 2.'], [9, 'Tu as calculé 3 au carré.'], [4, 'Il faut 3 facteurs : 2 × 2 × 2.']], ['Écris 3 facteurs égaux à 2.', '2 × 2 = 4, puis × 2.'], [R('2^{3}=2\\times2\\times2=8') + '.']),
+      pw('Calcule ' + R('3^{2}') + '.', 9, [[6, 'Tu as calculé 3 × 2.'], [5, 'Tu as additionné.'], [32, 'Tu as juxtaposé la base et l’exposant.']], ['3 au carré, c’est 3 × 3.', '3 × 3.'], [R('3^{2}=3\\times3=9') + '.']),
+      pw('Calcule ' + R('10^{2}') + '.', 100, [[20, 'Tu as calculé 10 × 2.'], [1000, 'Il faut 2 facteurs, donc 2 zéros.'], [12, 'Tu as additionné.']], ['10 × 10.', '1 suivi de 2 zéros.'], [R('10^{2}=10\\times10=100') + '.']),
+      pw('Calcule ' + R('4^{2}') + '.', 16, [[8, 'Tu as calculé 4 × 2.'], [6, 'Tu as additionné.'], [42, 'Tu as juxtaposé.']], ['4 × 4.', '4 × 4.'], [R('4^{2}=4\\times4=16') + '.']),
+      pw('Calcule ' + R('9^{1}') + '.', 9, [[1, 'Un seul facteur 9 : le résultat est 9.'], [10, 'Tu as additionné.'], [81, 'C’est 9 au carré : ici l’exposant est 1.']], ['Un seul facteur égal à 9.', 'Le nombre lui-même.'], [R('9^{1}=9') + '.']),
+      pw('Calcule ' + R('2^{4}') + '.', 16, [[8, 'Tu as calculé 2 × 4 : il faut 4 facteurs 2.'], [6, 'Tu as additionné.'], [24, 'Tu as calculé 2 × 3 × 4 ?']], ['2 × 2 × 2 × 2.', '8 × 2.'], [R('2^{4}=2\\times2\\times2\\times2=16') + '.'])
+    ]
+  };
+  var G7c = {
+    std: [pw('Calcule ' + R('2^{6}') + '.', 64, [[12, 'Tu as calculé 2 × 6.'], [36, 'Tu as calculé 6 au carré.'], [32, 'Il manque un facteur : $2^{5}=32$.']], ['2 × 2 × 2 × 2 × 2 × 2.', '$2^{5}=32$, puis × 2.'], [R('2^{6}=64') + '.']),
+      pw('Calcule ' + R('10^{5}') + '.', 100000, [[50, 'Tu as calculé 10 × 5.'], [10000, 'Il faut 5 zéros.'], [1000000, 'Tu as écrit un zéro de trop.']], ['1 suivi de 5 zéros.', '100 000.'], [R('10^{5}=100\\,000') + '.']),
+      pw('Calcule ' + R('6^{2}') + '.', 36, [[12, 'Tu as calculé 6 × 2.'], [8, 'Tu as additionné.'], [62, 'Tu as juxtaposé.']], ['6 × 6.', '36.'], [R('6^{2}=36') + '.'])],
+    easy: [pw('Calcule ' + R('2^{3}') + '.', 8, [[6, 'Tu as calculé 2 × 3.'], [9, 'Tu as calculé 3 au carré.'], [4, 'Il faut 3 facteurs.']], ['2 × 2 × 2.', '4 × 2.'], [R('2^{3}=8') + '.']),
+      pw('Calcule ' + R('10^{2}') + '.', 100, [[20, 'Tu as calculé 10 × 2.'], [1000, 'Il faut 2 zéros.'], [12, 'Tu as additionné.']], ['10 × 10.', '100.'], [R('10^{2}=100') + '.']),
+      pw('Calcule ' + R('5^{2}') + '.', 25, [[10, 'Tu as calculé 5 × 2.'], [7, 'Tu as additionné.'], [52, 'Tu as juxtaposé.']], ['5 × 5.', '25.'], [R('5^{2}=25') + '.'])]
+  };
+
   /* ---------- Sonde des bases : 2 questions par lacune ---------- */
   function pick(a, i) { return a[i]; }
   var SONDE = { std: [], easy: [] };
@@ -3142,7 +3171,8 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     ['r3', 'G3', 'Priorités et parenthèses', 'Priorités', 'Dans un calcul, certaines opérations passent avant les autres, et les parenthèses se calculent en premier.', G3, G3c],
     ['r4', 'G4', 'Les nombres relatifs', 'Signes', 'Les nombres négatifs se placent sur une droite graduée : additionner, c’est avancer, soustraire, c’est reculer.', G4, G4c],
     ['r5', 'G5', 'Fractions : sens et équivalence', 'Fractions', 'Une fraction partage un tout en parts égales. Plusieurs fractions peuvent représenter la même part.', G5, G5c],
-    ['r6', 'G6', 'Unités et conversions', 'Unités', 'Une heure compte 60 minutes, un kilomètre 1 000 mètres : convertir, c’est utiliser le bon facteur.', G6, G6c]
+    ['r6', 'G6', 'Unités et conversions', 'Unités', 'Une heure compte 60 minutes, un kilomètre 1 000 mètres : convertir, c’est utiliser le bon facteur.', G6, G6c],
+    ['r7', 'G7', 'Les puissances', 'Puissances', 'Une puissance est une multiplication répétée : 2 puissance 4, c’est 2 × 2 × 2 × 2, soit 16.', G7, G7c]
   ];
   E.DETOURS = DET.map(function (d) {
     E.SETS[d[0]] = d[5]; E.SETS[d[0] + 'c'] = d[6];
@@ -3178,6 +3208,11 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     st('Que peut-on dire de ' + R('\\frac{2}{4}') + ' et ' + R('\\frac{4}{8}') + ' ?', 'Elles représentent la même part de pizza', [['Tom a mangé plus car 8 est plus grand que 4', 'Les parts de la seconde pizza sont plus petites : en tient-on compte ?'], ['Léa a mangé plus car 2 est plus petit que 4', 'Compare la part mangée dans chaque pizza.']], 'Ils ont mangé autant : les deux fractions sont égales.'),
     st('Pour passer de ' + R('\\frac{2}{4}') + ' à ' + R('\\frac{4}{8}') + ', on :', 'multiplie le numérateur et le dénominateur par 2', [['ajoute 2 au numérateur et au dénominateur', 'On obtiendrait 4/6. Est-ce la même part ?'], ['multiplie seulement le dénominateur', 'Alors la fraction deviendrait plus petite.']], 'Pour obtenir une fraction égale, on multiplie (ou on divise) le numérateur et le dénominateur par le même nombre.')
   ], 'Une fraction égale s’obtient en multipliant ou en divisant les deux termes par le même nombre non nul.');
+  E.DIALOGUES.r7 = dl('Une feuille de papier est pliée en deux, puis encore en deux, 4 fois en tout. À chaque pli, le nombre de couches double. Combien de couches obtient-on ?', [
+    st('Après 2 plis, combien y a-t-il de couches ?', '4 couches', [['3 couches', 'Chaque pli double le nombre de couches : on ne rajoute pas une seule couche.'], ['2 couches', 'C’est le nombre après 1 pli. Il y a un pli de plus.']], 'Après 1 pli : 2 couches, après 2 plis : ' + R('2\\times2=4') + '.'),
+    st('Après 4 plis, combien de couches ?', '16 couches', [['8 couches', 'Cela correspond à 3 plis : refais le compte pli par pli.'], ['32 couches', 'Cela correspond à 5 plis.']], R('2\\times2\\times2\\times2=16') + '.'),
+    st('Comment écrire ' + R('2\\times2\\times2\\times2') + ' en plus court ?', R('2^{4}'), [[R('2\\times4'), 'Cela donne 8. Dans la multiplication, le 2 est écrit 4 fois.'], [R('4^{2}'), 'La base est le nombre répété : ici 2. L’exposant compte les répétitions.']], R('2^{4}') + ' : base 2, exposant 4, résultat 16.')
+  ], 'Une puissance est une multiplication répétée : l’exposant dit combien de fois on écrit la base. $2^{3}$ vaut 8, pas 6.');
   E.DIALOGUES.r6 = dl('Un film dure 1 h 30. Combien de minutes cela fait-il ?', [
     st('Combien de minutes dans 1 heure ?', '60 minutes', [['100 minutes', 'Regarde l’horloge : combien de minutes fait un tour complet ?'], ['10 minutes', 'Un tour d’horloge dure plus que cela.']], '1 h = 60 min.'),
     st('Combien de minutes font 1 h 30 min ?', '90 minutes', [['130 minutes', 'Tu as écrit 1 h 30 comme 100 + 30. Une heure compte 60 minutes.'], ['60 minutes', 'Il manque les 30 minutes.']], R('60+30=90\\unit{min}') + '.'),
@@ -3316,6 +3351,12 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       ['Pour comparer, je mets les fractions au même dénominateur.', 'Pour simplifier, je divise haut et bas par le même nombre.', 'Je vérifie en dessinant une barre.'],
       'On multiplie ou on divise le haut ET le bas. Ajouter le même nombre en haut et en bas change la fraction.',
       'Même opération en haut et en bas.'),
+    r7: L('Une **puissance** est une multiplication répétée : $a^{n}$ s’écrit avec $n$ facteurs égaux à $a$.',
+      [['Base', 'Le nombre qu’on multiplie par lui-même : dans $2^{4}$, la base est 2.'], ['Exposant', 'Le petit nombre en haut : il dit combien de fois on écrit la base.'], ['Carré, cube', '$a^{2}$ se lit « a au carré », $a^{3}$ « a au cube ».'], ['Puissance de 10', '$10^{3}$ s’écrit 1 suivi de 3 zéros : 1 000.']],
+      [['$$2^{4}=2\\times2\\times2\\times2$$', 'L’exposant 4 dit : 4 facteurs 2. Le résultat est 16.'], ['$$a^{1}=a\\quad a^{0}=1$$', 'Avec un seul facteur, c’est le nombre lui-même. Par convention, $a^{0}$ vaut toujours 1.'], ['$$10^{3}=1\\,000$$', 'Pour une puissance de 10, on écrit 1 suivi d’autant de zéros que l’exposant.']],
+      ['Je repère la base et l’exposant.', 'J’écris la multiplication avec autant de facteurs que l’exposant.', 'Je calcule de gauche à droite, deux facteurs à la fois.'],
+      '$2^{3}$ ne veut pas dire $2\\times3$. C’est $2\\times2\\times2=8$, pas 6.',
+      'L’exposant compte les facteurs, il ne multiplie pas.'),
     r6: L('Convertir, c’est utiliser le bon **facteur** entre deux unités.',
       [['Unité', 'Ce qui sert à mesurer : heure, minute, mètre…'], ['Conversion', 'Passer d’une unité à une autre.'], ['Facteur', '1 h = 60 min ; 1 km = 1 000 m.']],
       [['$$1\\unit{h}\\,30\\unit{min}=60+30=90\\unit{min}$$', 'Une heure fait 60 minutes, pas 100.']],
@@ -3345,6 +3386,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     r3: ['Léa achète 1 cahier à 3 € et 4 stylos à 5 € l’unité. Combien paie-t-elle ?', ['Les 4 stylos coûtent $4\\times5=20$ € : la multiplication passe en premier.', 'Puis on ajoute le cahier : $3+20=23$ €.', 'On écrit $3+4\\times5=23$. Avec des parenthèses, $(3+4)\\times5=35$ : ce n’est pas le même calcul.']],
     r4: ['Il fait −3 °C le matin. L’après-midi, la température monte de 8 °C.', ['On place −3 sur la droite graduée.', 'Monter de 8, c’est avancer de 8 vers la droite.', 'On arrive à 5 : $-3+8=5$ °C.']],
     r5: ['Une pizza est coupée en 2 parts, une autre pizza identique en 4 parts.', ['Dans la première, 1 part sur 2 est colorée : c’est $\\frac{1}{2}$ de pizza.', 'Dans la seconde, 2 parts sur 4 sont colorées : c’est $\\frac{2}{4}$ de pizza.', 'La partie colorée a la même longueur : $\\frac{1}{2}=\\frac{2}{4}$.']],
+    r7: ['Une feuille de papier est pliée en deux, puis encore en deux, puis encore, 4 fois en tout. À chaque pli, le nombre de couches double. Combien de couches obtient-on ?', ['Au départ, il y a 1 couche. Après 1 pli : 2 couches, après 2 plis : 4 couches.', 'Après 4 plis, on a multiplié 4 fois par 2 : $2\\times2\\times2\\times2=16$ couches.', 'On l’écrit $2^{4}$ : la base 2 est répétée 4 fois, 4 est l’exposant.']],
     r6: ['Un film dure 1 h 30. Combien de minutes cela fait-il ?', ['1 heure, c’est 60 minutes.', 'On ajoute les 30 minutes : $60+30=90$.', 'Le film dure 90 minutes.']]
   };
   Object.keys(P).forEach(function (k) { E.LECONS[k].situation = P[k][0]; E.LECONS[k].voir = P[k][1]; });
@@ -3566,6 +3608,16 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
   F.r6 = function () {
     var s = open(600, 150, 'Une barre de 90 minutes : 60 minutes pour 1 heure, puis 30 minutes. 1 heure 30 minutes égale 90 minutes.');
     s += Rc(30, 40, 360, 50, 'on') + T(210, 72, '1 h = 60 min', 'on', 'middle') + Rc(390, 40, 180, 50, '') + T(480, 72, '30 min', '', 'middle') + brace(30, 570, 108, true) + T(300, 138, '1 h 30 min = 90 min', 'a', 'middle');
+    return s + '</svg>';
+  };
+  F.r7 = function () {
+    var s = open(600, 190, 'Une feuille pliée : après 0, 1, 2, 3 puis 4 plis, il y a 1, 2, 4, 8 puis 16 couches. Chaque pli double le nombre de couches : 2 puissance 4 égale 16.'), L = [1, 2, 4, 8, 16], k, i;
+    for (k = 0; k < 5; k++) {
+      var x = 24 + k * 114, h = 8 * L[k] + 6 > 128 ? 128 : 8 * L[k] + 6;
+      var lay = Math.min(L[k], 8), step = (L[k] > 8 ? 128 : 8 * L[k]) / lay;
+      for (i = 0; i < lay; i++) s += Rc(x, 138 - (i + 1) * step, 78, step - 1, k === 4 ? 'on' : '', 2);
+      s += T(x + 39, 160, k + (k > 1 ? ' plis' : ' pli'), '', 'middle') + T(x + 39, 180, L[k] + ' couche' + (L[k] > 1 ? 's' : ''), k === 4 ? 'a' : 'a sm', 'middle');
+    }
     return s + '</svg>';
   };
   E.LECON_FIG = F;
@@ -4222,6 +4274,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     }
     return ctl + '<p style="margin:0" aria-live="polite">' + rich('$3,45' + op + '=' + fmtc(val) + '$') + '</p>' + repTabs('place', w) + view;
   }
+  function brace0(x1, x2, y) { return '<path class="tick" fill="none" d="M ' + (x1 + 2) + ' ' + (y + 6) + ' V ' + y + ' H ' + (x2 - 2) + ' V ' + (y + 6) + '"/>'; }
   function arrW() {
     var w = wstate('arr', { a: 7, b: 8 }), a = w.a, b = w.b, u = 24, X = b * u, H = a * u + 50, view;
     var ctl = adj('arr', 'a', 'Lignes', a, 2, 9) + adj('arr', 'b', 'Colonnes', b, 6, 9);
@@ -4229,9 +4282,12 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     if (w.rep === 'calcul') view = '<div class="card" style="gap:.2rem">' + rich('$$' + tex + '$$') + '<p class="small muted">On coupe la table : 5 colonnes qu’on connaît bien, et le reste.</p></div>';
     else if (w.rep === 'schema') view = tbl('Décomposition', '<tr><th scope="row">Les 5 premières colonnes</th><td>' + rich('$' + a + '\\times5=' + (a * 5) + '$') + '</td></tr><tr><th scope="row">Les ' + (b - 5) + ' autres</th><td>' + rich('$' + a + '\\times' + (b - 5) + '=' + (a * (b - 5)) + '$') + '</td></tr><tr><th scope="row">Total</th><td>' + rich('$' + (a * b) + '$') + '</td></tr>');
     else {
-      var svg = '<svg viewBox="0 0 600 ' + H + '" role="img" aria-label="Rectangle de ' + a + ' lignes et ' + b + ' colonnes coupé après la cinquième colonne">';
-      for (var r = 0; r < a; r++) for (var c = 0; c < b; c++) svg += '<rect class="seg' + (c < 5 ? ' on' : '') + '" x="' + (20 + c * u) + '" y="' + (30 + r * u) + '" width="' + u + '" height="' + u + '"/>';
-      svg += '<text class="svgtxt" x="' + (20 + 5 * u / 2) + '" y="20" text-anchor="middle">5 colonnes</text><text class="svgtxt" x="' + (20 + 5 * u + (b - 5) * u / 2) + '" y="20" text-anchor="middle">' + (b - 5) + '</text><text class="svgtxt" x="20" y="' + (H - 8) + '">' + (a * 5) + ' + ' + (a * (b - 5)) + ' = ' + (a * b) + ' carreaux</text></svg>';
+      var U = 34, W = Math.max(420, 40 + b * U), Hh = 70 + a * U + 36;
+      var svg = '<svg viewBox="0 0 ' + W + ' ' + Hh + '" role="img" aria-label="Rectangle de ' + a + ' lignes et ' + b + ' colonnes, coupé après la cinquième colonne : ' + (a * 5) + ' carreaux à gauche et ' + (a * (b - 5)) + ' à droite, soit ' + (a * b) + ' en tout">';
+      for (var r = 0; r < a; r++) for (var c = 0; c < b; c++) svg += '<rect class="seg' + (c < 5 ? ' on' : '') + '" ' + (c < 5 ? '' : 'style="fill:#cfe0ff" ') + 'x="' + (20 + c * U) + '" y="' + (50 + r * U) + '" width="' + U + '" height="' + U + '"/>';
+      svg += brace0(20, 20 + 5 * U, 40) + brace0(20 + 5 * U, 20 + b * U, 40);
+      svg += '<text class="svgtxt sm" x="' + (20 + 5 * U / 2) + '" y="22" text-anchor="middle">5 colonnes : ' + (a * 5) + '</text><text class="svgtxt sm" x="' + (20 + 5 * U + (b - 5) * U / 2) + '" y="22" text-anchor="middle">' + (b - 5) + ' col. : ' + (a * (b - 5)) + '</text>';
+      svg += '<text class="svgtxt a" x="20" y="' + (50 + a * U + 30) + '">' + (a * 5) + ' + ' + (a * (b - 5)) + ' = ' + (a * b) + ' carreaux</text></svg>';
       view = svg;
     }
     return ctl + '<p style="margin:0" aria-live="polite">' + rich('$' + a + '\\times' + b + '=' + (a * b) + '$') + '</p>' + repTabs('arr', w) + view;
@@ -4292,9 +4348,27 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     }
     return ctl + '<p style="margin:0" aria-live="polite">' + rich('$' + txt + '=' + tot + '\\unit{min}=' + fmtc(dec) + '\\unit{h}$') + '</p>' + repTabs('time', w) + view;
   }
+  function powW() {
+    var w = wstate('pow', { a: 2, n: 4 }), a = w.a, n = w.n, val = Math.pow(a, n), view, fac = n ? new Array(n + 1).join('\\times' + a).slice(6) : '';
+    var ctl = adj('pow', 'a', 'Base a (le nombre répété)', a, 2, 10) + adj('pow', 'n', 'Exposant n (combien de fois)', n, 0, 5);
+    var steps = [], cur = a, i; for (i = 2; i <= n; i++) { steps.push(cur + '\\times' + a + '=' + cur * a); cur = cur * a; }
+    if (w.rep === 'calcul') view = '<div class="card" style="gap:.2rem">' + rich('$$' + a + '^{' + n + '}=' + (n ? fac : '1') + '$$') + steps.map(function (t) { return rich('$$' + t + '$$'); }).join('') + rich('$$' + a + '^{' + n + '}=' + val + '$$') + '<p class="small muted">' + rich(n === 0 ? 'Avec l’exposant 0, il n’y a aucun facteur : le résultat est toujours $1$.' : n === 1 ? 'Un seul facteur : le résultat est la base elle-même.' : 'On calcule deux facteurs à la fois, de gauche à droite.') + '</p></div>';
+    else if (w.rep === 'schema') {
+      var rows = ''; for (i = 0; i <= 5; i++) rows += '<tr' + (i === n ? ' style="font-weight:700;background:var(--accent-soft)"' : '') + '><th scope="row">' + rich('$' + a + '^{' + i + '}$') + '</th><td>' + i + ' facteur' + (i > 1 ? 's' : '') + '</td><td>' + Math.pow(a, i) + '</td></tr>';
+      view = tbl('Les puissances de ' + a, '<tr><th scope="col">Puissance</th><th scope="col">Nombre de facteurs</th><th scope="col">Valeur</th></tr>' + rows);
+    } else {
+      var W = 600, tw = n ? Math.min(78, (W - 160 - (n - 1) * 30) / n) : 0, svg = '<svg viewBox="0 0 ' + W + ' 150" role="img" aria-label="' + (n ? n + ' fois le nombre ' + a + ' multiplié : ' + fac.replace(/\\times/g, ' fois ') : 'Aucun facteur') + ', égale ' + val + '">', x = 20;
+      if (!n) svg += '<text class="svgtxt" x="20" y="64">Aucun facteur : le résultat vaut 1.</text>';
+      for (i = 0; i < n; i++) { svg += '<rect class="seg on" x="' + x + '" y="30" width="' + tw + '" height="54" rx="8"/><text class="svgtxt on" x="' + (x + tw / 2) + '" y="64" text-anchor="middle">' + a + '</text>'; x += tw; if (i < n - 1) { svg += '<text class="svgtxt" x="' + (x + 15) + '" y="64" text-anchor="middle">×</text>'; x += 30; } }
+      if (n) svg += '<text class="svgtxt" x="' + (x + 12) + '" y="64">= ' + val + '</text>';
+      svg += '<text class="svgtxt a" x="20" y="124">' + a + ' est écrit ' + n + ' fois : c’est l’exposant.</text></svg>';
+      view = svg;
+    }
+    return ctl + '<p style="margin:0" aria-live="polite">' + rich('$' + a + '^{' + n + '}=' + val + '$') + (n >= 2 ? ' ' + rich('(et non $' + a + '\\times' + n + '=' + a * n + '$)') : '') + '</p>' + repTabs('pow', w) + view;
+  }
   function manipSection(id) {
-    var f = { r1: placeW, r2: arrW, r3: prioW, r4: lineW, r5: eqfW, r6: timeW }[id]; if (!f) return '';
-    var wnm = { r1: 'place', r2: 'arr', r3: 'prio', r4: 'line', r5: 'eqf', r6: 'time' }[id], f0 = f; f = function () { return labWrap(wnm, f0); };
+    var f = { r1: placeW, r2: arrW, r3: prioW, r4: lineW, r5: eqfW, r6: timeW, r7: powW }[id]; if (!f) return '';
+    var wnm = { r1: 'place', r2: 'arr', r3: 'prio', r4: 'line', r5: 'eqf', r6: 'time', r7: 'pow' }[id], f0 = f; f = function () { return labWrap(wnm, f0); };
     return '<section class="card" aria-labelledby="mp-t"><h2 id="mp-t" style="margin:0">Manipuler</h2><p class="muted" style="margin:0">Joue avec les boutons, puis passe de « Manipuler » à « Schéma » et « Calcul » : ce sont les mêmes nombres vus de trois façons.</p><div class="lab-widget lw">' + f() + '</div></section>';
   }
 
@@ -4438,7 +4512,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
   }
 
   /* ---------- Navigation ---------- */
-  var VIEWS = ['sequence-s13', 'sequence-s14', 'sequence-s15', 'controle5', 'sequence-s10', 'sequence-s11', 'sequence-s12', 'controle4', 'examen', 'auto-A', 'auto-B', 'sequence-s7', 'sequence-s8', 'sequence-s9', 'controle3', 'sonde', 'detour-r1', 'detour-r2', 'detour-r3', 'detour-r4', 'detour-r5', 'detour-r6', 'reviser', 'accueil', 'contrat', 'diagnostic', 'parcours', 'sequence-s1', 'sequence-s2', 'sequence-s3', 'sequence-s4', 'sequence-s5', 'sequence-s6', 'controle', 'controle2', 'notes', 'coach'];
+  var VIEWS = ['sequence-s13', 'sequence-s14', 'sequence-s15', 'controle5', 'sequence-s10', 'sequence-s11', 'sequence-s12', 'controle4', 'examen', 'auto-A', 'auto-B', 'sequence-s7', 'sequence-s8', 'sequence-s9', 'controle3', 'sonde', 'detour-r1', 'detour-r2', 'detour-r3', 'detour-r4', 'detour-r5', 'detour-r6', 'detour-r7', 'reviser', 'accueil', 'contrat', 'diagnostic', 'parcours', 'sequence-s1', 'sequence-s2', 'sequence-s3', 'sequence-s4', 'sequence-s5', 'sequence-s6', 'controle', 'controle2', 'notes', 'coach'];
   function go(v, keepScroll) {
     if (VIEWS.indexOf(v) < 0) v = 'accueil';
     ui.view = v; ui.focus = '#h1'; ui.dlgFb = null;
@@ -5116,7 +5190,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
   function dDone(ds, i) { return i === 0 ? ds.dlg.done : i === 1 ? ds.k >= 6 : ds.filled; }
   function viewDetour(id) {
     var det = detOf(id), ds = dstate(det), d = E.DIALOGUES[id];
-    var h = '<h1 id="h1" tabindex="-1">Remise à niveau : ' + esc(E.GAPS[det.gap].titre) + '</h1><p>' + esc(det.intro) + '</p>';
+    var h = '<h1 id="h1" tabindex="-1">Remise à niveau : ' + esc(det.titre) + '</h1><p>' + esc(det.intro) + '</p>';
     h += '<ol class="steps" aria-label="Étapes">' + DSTEPS.map(function (s, i) {
       return '<li><button type="button" data-act="step" data-i="' + i + '"' + (ds.step === i ? ' aria-current="step"' : '') + '><span class="' + (dDone(ds, i) ? 'done' : '') + '">' + (i + 1) + '. ' + s + ' </span></button></li>';
     }).join('') + '</ol>';
@@ -5187,14 +5261,14 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     var pr = t.seqs.reduce(function (s, id) { return s + seqProgress(id); }, 0), tot = 4 * t.seqs.length;
     return { pr: pr, tot: tot, next: t.seqs.filter(function (id) { return seqProgress(id) < 4; })[0] };
   }
-  var REV_NIV = { r1: '6e', r2: '6e – 5e', r3: '5e', r4: '5e', r5: '6e – 5e', r6: '6e' };
+  var REV_NIV = { r1: '6e', r2: '6e – 5e', r3: '5e', r4: '5e', r5: '6e – 5e', r6: '6e', r7: '4e' };
   function viewReviser() {
     var h = '<h1 id="h1" tabindex="-1">Réviser les classes précédentes</h1><p>Un trou dans les bases ralentit tout le reste. Choisis un thème, à ton rythme : chaque parcours de révision se fait en trois étapes (comprendre, s’entraîner, vérifier) et tu peux y revenir quand tu veux.</p>';
     h += '<div class="grid">' + E.DETOURS.map(function (d) {
       var ds = dstate(d), n = [0, 1, 2].filter(function (i) { return dDone(ds, i); }).length;
       return '<section class="card"><div class="row"><h2 class="grow" style="margin:0;font-size:1.1rem">' + esc(d.titre || E.GAPS[d.gap].titre) + '</h2>' + pill(n === 3 ? 'good' : 'off', n === 3 ? 'Fait' : n + ' sur 3') + '</div><p class="small muted" style="margin:0">Niveau ' + REV_NIV[d.id] + '</p><p style="margin:0">' + esc(d.intro) + '</p><div class="row end"><button type="button" class="btn' + (n ? ' quiet' : '') + '" data-act="go" data-v="detour-' + d.id + '">' + (n === 3 ? 'Revoir' : n ? 'Continuer' : 'Commencer') + '</button></div></section>';
     }).join('') + '</div>';
-    h += '<section class="card" style="border-style:dashed"><h2 style="margin:0;font-size:1.05rem">Bientôt</h2><p style="margin:0">D’autres révisions sont en préparation : les puissances, les racines carrées, les périmètres et les aires, la proportionnalité de 5e. Dis-le à ton coach si un thème te manque.</p></section>';
+    h += '<section class="card" style="border-style:dashed"><h2 style="margin:0;font-size:1.05rem">Bientôt</h2><p style="margin:0">D’autres révisions sont en préparation : les racines carrées, les périmètres et les aires, la proportionnalité de 5e. Dis-le à ton coach si un thème te manque.</p></section>';
     return h;
   }
   function viewExamen() {
@@ -5240,7 +5314,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       case 'sequence-s7': case 'sequence-s8': case 'sequence-s9': body = viewSequence(ui.view.split('-')[1]); break;
       case 'controle3': body = viewControle(3); break;
       case 'sonde': body = viewSonde(); break;
-      case 'detour-r1': case 'detour-r2': case 'detour-r3': case 'detour-r4': case 'detour-r5': case 'detour-r6': body = viewDetour(ui.view.split('-')[1]); break;
+      case 'detour-r1': case 'detour-r2': case 'detour-r3': case 'detour-r4': case 'detour-r5': case 'detour-r6': case 'detour-r7': body = viewDetour(ui.view.split('-')[1]); break;
       case 'reviser': body = viewReviser(); break;
       case 'notes': body = viewNotes(); break;
       case 'coach': body = viewCoach(); break;
