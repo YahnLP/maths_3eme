@@ -45,7 +45,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { font-size: calc(var(--fsz) * 1%); -webkit-text-size-adjust: 100%; }
+html { font-size: calc(var(--fsz) * 1% * var(--fl, 1)); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body);
   font-size: 1.0625rem; line-height: var(--lh); letter-spacing: var(--ls); word-spacing: var(--ws);
@@ -292,9 +292,12 @@ figure.fig svg { width: 100%; height: auto; display: block; }
 .lviews .lview:first-child { grid-column: 1 / -1; }
 @media (min-width: 700px) { .lviews { grid-template-columns: 1fr 1fr; } }
 
-@media (min-width: 1100px) {
-  .is-wide .top-in { max-width: 80rem; }
-  main.wide { max-width: 80rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--gap); }
+@media (min-width: 1000px) { :root { --fl: 1.06; } }
+@media (min-width: 1400px) { :root { --fl: 1.14; } }
+@media (min-width: 1800px) { :root { --fl: 1.24; } }
+@media (min-width: 1000px) {
+  .is-wide .top-in { max-width: 76rem; }
+  main.wide { max-width: 76rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--gap); }
   main.wide > * { grid-column: 1 / -1; }
   main.wide > .half { grid-column: auto; }
   .compgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: var(--gap); align-items: start; }
@@ -304,7 +307,9 @@ figure.fig svg { width: 100%; height: auto; display: block; }
   .compgrid .lviews { grid-template-columns: 1fr; }
 }
 .compgrid { display: flex; flex-direction: column; gap: var(--gap); }
-@media (min-width: 1100px) { .compgrid { display: grid; } }
+@media (min-width: 1000px) { .compgrid { display: grid; } }
+
+@media (min-width: 1000px) { main:not(.wide) { max-width: 56rem; } .top-in { max-width: 56rem; } .is-wide .top-in { max-width: 76rem; } }
 
 </style>
 </head>
@@ -4932,11 +4937,11 @@ figure.fig svg { width: 100%; height: auto; display: block; }
     applyProfile();
     (function () {
       var m = document.getElementById('main'), app = document.getElementById('app'); if (!m) return;
-      var home = ui.view === 'accueil', comp = !!m.querySelector(':scope > section #mp-t'), wide = home || comp;
+      var home = ui.view === 'accueil', dash = { parcours: 1, notes: 1, examen: 1, coach: 1 }[ui.view] === 1, comp = !!m.querySelector(':scope > section #mp-t'), wide = home || dash || comp;
       app.classList.toggle('is-wide', wide); if (!wide) return;
       m.classList.add('wide');
       Array.prototype.forEach.call(m.querySelectorAll(':scope > section.card'), function (c, i) {
-        if (home && !c.classList.contains('hero') && !c.querySelector('form')) c.classList.add('half');
+        if ((home && !c.classList.contains('hero') && !c.querySelector('form')) || (dash && !c.querySelector('#cur-sel'))) c.classList.add('half');
       });
       if (comp) {
         var a = m.querySelector(':scope > section [id^="lk-"]'), b = m.querySelector(':scope > section #mp-t'), k = m.querySelector(':scope > section [id^="kp-"]');
