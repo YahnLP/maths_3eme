@@ -292,6 +292,20 @@ figure.fig svg { width: 100%; height: auto; display: block; }
 .lviews .lview:first-child { grid-column: 1 / -1; }
 @media (min-width: 700px) { .lviews { grid-template-columns: 1fr 1fr; } }
 
+@media (min-width: 1100px) {
+  .is-wide .top-in { max-width: 80rem; }
+  main.wide { max-width: 80rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--gap); }
+  main.wide > * { grid-column: 1 / -1; }
+  main.wide > .half { grid-column: auto; }
+  .compgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: var(--gap); align-items: start; }
+  .compgrid > .pl-a { grid-column: 1; grid-row: 1; }
+  .compgrid > .pl-c { grid-column: 1; grid-row: 2; }
+  .compgrid > .pl-b { grid-column: 2; grid-row: 1 / span 2; }
+  .compgrid .lviews { grid-template-columns: 1fr; }
+}
+.compgrid { display: flex; flex-direction: column; gap: var(--gap); }
+@media (min-width: 1100px) { .compgrid { display: grid; } }
+
 </style>
 </head>
 <body>
@@ -4916,6 +4930,23 @@ figure.fig svg { width: 100%; height: auto; display: block; }
     if (ui.view.indexOf('sequence') === 0) body = gapBanner() + body;
     document.getElementById('app').innerHTML = headerHTML() + '<main id="main" tabindex="-1">' + body + '</main>' + panelHTML() + '<div id="toast" class="toast" role="status" ' + (ui.toast ? '' : 'hidden') + '>' + esc(ui.toast) + '</div>';
     applyProfile();
+    (function () {
+      var m = document.getElementById('main'), app = document.getElementById('app'); if (!m) return;
+      var home = ui.view === 'accueil', comp = !!m.querySelector(':scope > section #mp-t'), wide = home || comp;
+      app.classList.toggle('is-wide', wide); if (!wide) return;
+      m.classList.add('wide');
+      Array.prototype.forEach.call(m.querySelectorAll(':scope > section.card'), function (c, i) {
+        if (home && !c.classList.contains('hero') && !c.querySelector('form')) c.classList.add('half');
+      });
+      if (comp) {
+        var a = m.querySelector(':scope > section [id^="lk-"]'), b = m.querySelector(':scope > section #mp-t'), k = m.querySelector(':scope > section [id^="kp-"]');
+        if (a && b && k) {
+          a = a.closest('section'); b = b.closest('section'); k = k.closest('section');
+          var g = document.createElement('div'); g.className = 'compgrid'; a.parentNode.insertBefore(g, a);
+          a.classList.add('pl-a'); b.classList.add('pl-b'); k.classList.add('pl-c'); g.appendChild(a); g.appendChild(b); g.appendChild(k);
+        }
+      }
+    })();
     var f = ui.panel ? '#ptitle' : ui.focus; ui.focus = null;
     if (f) { var el = document.querySelector(f); if (el) { try { el.focus({ preventScroll: f !== '#h1' && f !== '#ptitle' ? false : true }); } catch (e) { el.focus(); } } }
   }
