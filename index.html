@@ -324,6 +324,11 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
 .fig.sit figcaption { font-family: var(--font-head); font-weight: 700; font-size: .95rem; margin-bottom: .3rem; color: var(--muted); }
 .sitarrow { text-align: center; font-weight: 700; color: var(--accent); margin: .2rem 0; max-width: none; }
 
+.balsim { display: grid; gap: .5rem; }
+.bsgoals { list-style: none; padding: 0; margin: 0; display: grid; gap: .25rem; max-width: none; }
+.bsgoals li { color: var(--muted); }
+.bsgoals li.ok { color: var(--good); font-weight: 700; }
+
 </style>
 </head>
 <body>
@@ -1549,7 +1554,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     conclusion: 'On a montré que ' + R('3(x+4)=3x+12') + ' : le 3 multiplie chaque terme de la parenthèse. C’est la distributivité.'
   };
   E.DIALOGUES.s5 = {
-    probleme: 'Une balance est en équilibre. À gauche : un sac de masse ' + R('x') + ' kg et 5 poids de 1 kg. À droite : une masse de 17 kg. Quelle est la masse du sac ?',
+    probleme: 'Une balance est en équilibre. À gauche : un sac de masse ' + R('x') + ' kg et 5 masses de 1 kg. À droite : une masse de 17 kg. Quelle est la masse du sac ?',
     steps: [
       { q: 'On retire 5 kg des deux plateaux. Que se passe-t-il ?', choices: [
         { t: 'La balance reste en équilibre.', ok: true }, { t: 'La balance penche à gauche.', relance: 'On a retiré la même masse des deux côtés. Qu’est-ce qui change dans la différence entre les plateaux ?' }, { t: 'La balance penche à droite.', relance: 'Les deux plateaux perdent exactement 5 kg. Le déséquilibre peut-il apparaître ?' }],
@@ -3282,7 +3287,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     s2: ['Un jeu coûte 80 €. Il est en réduction de 25 %. De combien le prix baisse-t-il ?', ['La barre entière représente 100 % du prix, soit 80 €.', 'On la coupe en 4 parts égales : chaque part vaut 25 %, donc $80\\div4=20$ €.', 'Le prix baisse de 20 €. Le nouveau prix est $80-20=60$ €.']],
     s3: ['Une voiture roule toujours à la même vitesse : 60 km en 1 heure.', ['En 1 h, la voiture fait 60 km.', 'En 2 h, la durée est **multipliée par 2** : la distance aussi, $60\\times2=120$ km.', 'En 4 h : $60\\times4=240$ km. Pour passer de la durée à la distance, on multiplie toujours par 60.']],
     s4: ['Un rectangle a une largeur de 3 cm et une longueur de $(x+4)$ cm. Quelle est son aire ?', ['On coupe le rectangle en deux : un morceau de longueur $x$ et un morceau de longueur 4.', 'Aire du premier morceau : $3\\times x=3x$. Aire du second : $3\\times4=12$.', 'Aire totale : $3x+12$. On a développé $3(x+4)$.']],
-    s5: ['Une balance est en équilibre : à gauche 3 sacs ($x$ chacun) et 5 poids de 1, à droite 17.', ['Sur chaque plateau, on retire 5 poids : la balance reste en équilibre.', 'Il reste 3 sacs pour 12. On partage 12 en 3 : $12\\div3=4$.', 'Un sac pèse 4 : $x=4$. C’est la solution de $3x+5=17$.']],
+    s5: ['Voici une balance à deux plateaux. Quand la masse à gauche est égale à la masse à droite, l’aiguille est au milieu : la balance est en équilibre. À gauche : 3 sacs de même masse $x$ et 5 masses de 1 kg. À droite : une masse de 17 kg.', ['L’aiguille est au milieu : la masse du plateau de gauche est égale à celle du plateau de droite.', 'On retire 5 masses de 1 kg de chaque plateau : l’aiguille reste au milieu. Il reste 3 sacs pour 12 kg.', 'On partage 12 kg entre les 3 sacs : $12\\div3=4$. Un sac a une masse de 4 kg, donc $x=4$.']],
     s6: ['Une salle de sport demande 5 € d’inscription, puis 4 € par mois. Tu as payé 29 € en tout.', ['On appelle $x$ le nombre de mois.', 'Le prix payé s’écrit $5+4\\times x$.', 'On veut $5+4x=29$ : on résout l’équation, puis on vérifie.']],
     s7: ['Une machine multiplie par 3, puis ajoute 2.', ['On met 4 : $3\\times4=12$, puis $12+2=14$.', '14 est ce qui sort : c’est l’**image** de 4.', '4 est le nombre mis dans la machine pour obtenir 14 : c’est un **antécédent** de 14.']],
     s8: ['Un abonnement coûte 3 € de départ, puis 2 € de plus à chaque mois.', ['Au départ ($x=0$), on a 3 : c’est le nombre $b$.', 'À chaque étape, on ajoute 2 : c’est le nombre $a$.', 'On écrit $f(x)=2x+3$.']],
@@ -3383,6 +3388,39 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     return s + '</svg>';
   };
   E.SCENE = SC;
+
+  /* Balance à deux plateaux avec aiguille : l'aiguille est au milieu quand les masses sont égales. */
+  E.balanceSVG = function (o, phiOv) {
+    var bag = o.bag == null ? 4 : o.bag, L = o.L || {}, R = o.R || {};
+    var mass = function (q) { return (q.bags || 0) * bag + (q.w || 0) + (q.blk || 0); }, mL = mass(L), mR = mass(R);
+    var phi = phiOv != null ? phiOv : Math.max(-12, Math.min(12, (mR - mL) * 3)), rad = phi * Math.PI / 180, sn = Math.sin(rad), cs = Math.cos(rad);
+    var px = 260, py0 = 96, half = 150, eq = Math.abs(mR - mL) < 1e-9;
+    var s = open(520, 340, 'Balance à deux plateaux. Plateau de gauche : ' + (o.lab && o.lab.L ? o.lab.L : mL) + '. Plateau de droite : ' + (o.lab && o.lab.R ? o.lab.R : mR) + '. ' + (eq ? 'Les masses sont égales : l’aiguille est au milieu, la balance est en équilibre.' : (mL > mR ? 'Le plateau de gauche est plus lourd : il descend.' : 'Le plateau de droite est plus lourd : il descend.')));
+    s += '<rect x="190" y="300" width="140" height="14" rx="5" fill="var(--ink)"/><rect x="252" y="' + py0 + '" width="16" height="206" fill="var(--ink)"/>';
+    var tipX = px + 58 * Math.sin(rad), tipY = py0 - 58 * Math.cos(rad), a;
+    s += '<path d="M 232 52 A 66 66 0 0 1 288 52" fill="none" stroke="var(--muted)" stroke-width="2" opacity=".0"/>';
+    for (a = -15; a <= 15; a += 5) { var r2 = a * Math.PI / 180, len = a === 0 ? 14 : 8; s += '<line x1="' + (px + 74 * Math.sin(r2)).toFixed(1) + '" y1="' + (py0 - 74 * Math.cos(r2)).toFixed(1) + '" x2="' + (px + (74 + len) * Math.sin(r2)).toFixed(1) + '" y2="' + (py0 - (74 + len) * Math.cos(r2)).toFixed(1) + '" stroke="' + (a === 0 ? 'var(--good)' : 'var(--muted)') + '" stroke-width="' + (a === 0 ? 4 : 2) + '"/>'; }
+    s += '<line x1="' + (px - half * cs).toFixed(1) + '" y1="' + (py0 - half * sn).toFixed(1) + '" x2="' + (px + half * cs).toFixed(1) + '" y2="' + (py0 + half * sn).toFixed(1) + '" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/>';
+    s += '<line x1="' + px + '" y1="' + py0 + '" x2="' + tipX.toFixed(1) + '" y2="' + tipY.toFixed(1) + '" stroke="' + (eq ? 'var(--good)' : 'var(--bad)') + '" stroke-width="5" stroke-linecap="round"/><circle cx="' + px + '" cy="' + py0 + '" r="9" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/>';
+    s += T(px + 30, 30, 'aiguille', '') + '<line x1="' + (px + 26) + '" y1="34" x2="' + (tipX + 4).toFixed(1) + '" y2="' + (tipY - 2).toFixed(1) + '" stroke="var(--muted)" stroke-width="1.5"/>';
+    function pan(side, ex, ey, q, label, massTxt) {
+      var py = ey + 98, g = '', y, i, n, rows;
+      g += '<line x1="' + ex.toFixed(1) + '" y1="' + ey.toFixed(1) + '" x2="' + (ex - 78).toFixed(1) + '" y2="' + py.toFixed(1) + '" stroke="var(--ink)" stroke-width="2.5"/><line x1="' + ex.toFixed(1) + '" y1="' + ey.toFixed(1) + '" x2="' + (ex + 78).toFixed(1) + '" y2="' + py.toFixed(1) + '" stroke="var(--ink)" stroke-width="2.5"/>';
+      y = py - 1;
+      if (q.blk) { g += '<rect class="seg" x="' + (ex - 38).toFixed(1) + '" y="' + (y - 46).toFixed(1) + '" width="76" height="46" rx="6" style="fill:var(--ink)"/><text class="svgtxt on" x="' + ex.toFixed(1) + '" y="' + (y - 16).toFixed(1) + '" text-anchor="middle" style="fill:var(--card);font-weight:700">' + q.blk + '</text>'; y -= 48; }
+      n = q.bags || 0; rows = Math.ceil(n / 3);
+      for (i = 0; i < n; i++) { var rI = Math.floor(i / 3), inRow = Math.min(3, n - rI * 3), cx = ex - (inRow * 44 - 6) / 2 + (i % 3) * 44; g += '<rect class="seg on" x="' + cx.toFixed(1) + '" y="' + (y - 38 - rI * 40).toFixed(1) + '" width="38" height="38" rx="5"/><text class="svgtxt on" x="' + (cx + 19).toFixed(1) + '" y="' + (y - 13 - rI * 40).toFixed(1) + '" text-anchor="middle">x</text>'; }
+      y -= rows * 40;
+      n = q.w || 0;
+      for (i = 0; i < n; i++) { var rW = Math.floor(i / 5), inW = Math.min(5, n - rW * 5), wx = ex - (inW * 30 - 4) / 2 + (i % 5) * 30; g += '<rect class="seg" x="' + wx.toFixed(1) + '" y="' + (y - 22 - rW * 24).toFixed(1) + '" width="26" height="22" rx="4"/><text class="svgtxt sm" x="' + (wx + 13).toFixed(1) + '" y="' + (y - 6 - rW * 24).toFixed(1) + '" text-anchor="middle">1</text>'; }
+      g += '<path d="M ' + (ex - 84).toFixed(1) + ' ' + py.toFixed(1) + ' L ' + (ex + 84).toFixed(1) + ' ' + py.toFixed(1) + ' Q ' + (ex + 62).toFixed(1) + ' ' + (py + 28).toFixed(1) + ' ' + (ex + 40).toFixed(1) + ' ' + (py + 28).toFixed(1) + ' L ' + (ex - 40).toFixed(1) + ' ' + (py + 28).toFixed(1) + ' Q ' + (ex - 62).toFixed(1) + ' ' + (py + 28).toFixed(1) + ' ' + (ex - 84).toFixed(1) + ' ' + py.toFixed(1) + ' Z" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/>';
+      g += T(ex.toFixed(1), (py + 54).toFixed(1), label || ('masse : ' + massTxt), 'a', 'middle');
+      return g;
+    }
+    s += pan('L', px - half * cs, py0 - half * sn, L, o.lab && o.lab.L, mL) + pan('R', px + half * cs, py0 + half * sn, R, o.lab && o.lab.R, mR);
+    if (o.status !== false) s += T(px, 334, eq ? 'Équilibre : l’aiguille est au milieu' : (mL > mR ? 'Le plateau de gauche est plus lourd' : 'Le plateau de droite est plus lourd'), eq ? 'a' : '', 'middle');
+    return s + '</svg>';
+  };
   var F = {};
   F.s1 = function () { return E.shareSVG(36, 4, 1, { counts: true }); };
   F.s2 = function () {
@@ -3403,6 +3441,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     for (i = 0; i < 6; i++) { var h = v[i] * 10; s += Rc(40 + i * 90, 190 - h, 60, h, i === 0 ? 'on' : '') + T(70 + i * 90, 184 - h, v[i], '', 'middle') + T(70 + i * 90, 206, 'x = ' + i, 'sm', 'middle'); if (i < 5) s += arrow(76 + i * 90, 124 + i * 90, 22, '+ 2'); }
     return s + T(70, 40, 'départ b', 'a', 'middle') + '</svg>';
   };
+  F.s5 = function () { return E.balanceSVG({ L: { bags: 3, w: 5 }, R: { blk: 17 }, lab: { L: '3x + 5', R: '17' } }); };
   F.s10 = function () {
     var ox = 150, oy = 200, a = 66, b = 88, s = open(440, 300, 'Triangle rectangle de côtés 3, 4 et 5. Un carré est dessiné sur chaque côté : leurs aires sont 9, 16 et 25. 9 plus 16 égale 25.');
     var Bx = ox + a, By = oy, Cx = ox, Cy = oy - b, nx = 88, ny = -66;
@@ -3997,15 +4036,6 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
 /* Application : vues et actions.  (fichier 2/2, même portée que app1.js) */
 
   /* ---------- Illustrations des problèmes d'entrée ---------- */
-  function balSVG(bags, loose, right, label) {
-    var svg = '<svg viewBox="0 0 600 220" role="img" aria-label="' + label + '">';
-    svg += '<line class="tick" x1="300" y1="190" x2="300" y2="60"/><line class="tick" x1="80" y1="60" x2="520" y2="60"/><line class="tick" x1="240" y1="200" x2="360" y2="200"/>';
-    svg += '<path d="M60 70h160l-20 100H80z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M380 70h160l-20 100H400z" fill="none" stroke="currentColor" stroke-width="2"/>';
-    for (var i = 0; i < bags; i++) svg += '<rect class="seg on" x="' + (82 + i * 42) + '" y="110" width="36" height="36"/><text class="svgtxt on" x="' + (100 + i * 42) + '" y="133" text-anchor="middle">x</text>';
-    for (var j = 0; j < loose; j++) svg += '<circle class="seg" cx="' + (100 + j * 22) + '" cy="156" r="9"/>';
-    for (var q = 0; q < right; q++) svg += '<circle class="seg" cx="' + (404 + (q % 9) * 15) + '" cy="' + (150 - Math.floor(q / 9) * 20) + '" r="7"/>';
-    return svg + '<text class="svgtxt" x="300" y="215" text-anchor="middle">Cercles = poids de 1 kg · carré x = le sac</text></svg>';
-  }
   function sitFig(id, model) {
     var sc = E.SCENE && E.SCENE[id]; if (!sc) return model;
     return '<figure class="fig sit"><figcaption>La situation</figcaption>' + sc() + '</figure><p class="sitarrow" aria-hidden="true">↓ On schématise : on ne garde que le triangle</p><figure class="fig sit"><figcaption>Le schéma</figcaption>' + model + '</figure>';
@@ -4029,7 +4059,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     if (id === 's11') return sitFig('s11', E.thalesSVG(0.25, { am: '', an: '', mn: 'bâton 2 m', bc: 'arbre ?' }));
     if (id === 's12') return sitFig('s12', E.triSVG({ v: 3, t: 'AB = 3' }, { v: 4, t: 'AC = 4' }, { t: 'BC = 5' }, { angle: true }));
     if (id === 's9') return '<figure class="fig">' + E.graphSVG(2, 1) + '</figure>';
-    if (id === 's5') return '<figure class="fig">' + balSVG(1, 5, 17, 'Balance en équilibre : à gauche un sac de masse x et 5 poids de 1 kilogramme, à droite 17 kilogrammes') + '</figure>';
+    if (id === 's5') return '<figure class="fig">' + E.balanceSVG({ L: { bags: 1, w: 5 }, R: { blk: 17 }, lab: { L: 'x + 5', R: '17' } }) + '</figure>';
     if (id === 's6') {
       var sc = 16;
       return '<figure class="fig"><svg viewBox="0 0 600 130" role="img" aria-label="Frais d’inscription de 5 euros, puis 4 euros par mois pendant x mois, pour un total de 29 euros"><rect class="seg on" x="20" y="40" width="' + (5 * sc) + '" height="40"/><text class="svgtxt on" x="' + (20 + 5 * sc / 2) + '" y="65" text-anchor="middle">5 €</text>' +
@@ -4069,10 +4099,10 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
   }
   var BAL = [['3x+5=17', 'La balance est en équilibre.', 'Départ'], ['3x=12', 'On retire 5 des deux côtés : elle reste en équilibre.', 'Je retire 5 des deux côtés'], ['x=4', 'On partage chaque plateau en 3 : un sac pèse 4.', 'Je divise les deux côtés par 3']];
   function balW() {
-    var w = wstate('bal', { step: 0 }), st = w.step, ctl = adj('bal', 'step', 'Étape', st, 0, 2), view;
+    var w = wstate('bal', { step: 0, rep: 'concret' }), st = w.step, ctl = adj('bal', 'step', 'Étape', st, 0, 2), view;
     var bags = [3, 3, 1][st], loose = [5, 0, 0][st], right = [17, 12, 4][st];
     if (w.rep === 'concret') {
-      view = balSVG(bags, loose, right, 'Balance en équilibre : à gauche ' + bags + ' sac' + (bags > 1 ? 's' : '') + ' x' + (loose ? ' et ' + loose + ' poids de 1' : '') + ', à droite ' + right);
+      view = E.balanceSVG({ L: { bags: bags, w: loose }, R: { blk: right }, lab: { L: ['3x + 5', '3x', 'x'][st], R: String(right) }, status: false });
     } else if (w.rep === 'schema') {
       view = '<table class="ptable"><caption class="sr">Étapes de résolution</caption><tbody>' + BAL.slice(0, st + 1).map(function (b, i) { return '<tr><th scope="row">' + esc(b[2]) + '</th><td>' + rich('$' + b[0] + '$') + '</td></tr>'; }).join('') + '</tbody></table>';
     } else {
@@ -4615,7 +4645,6 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
   function lessonFig(id) {
     var f = E.LECON_FIG && E.LECON_FIG[id];
     if (f) return '<figure class="fig">' + f() + '</figure>';
-    if (id === 's5') return '<figure class="fig">' + balSVG(3, 5, 17, 'Balance en équilibre : à gauche 3 sacs x et 5 poids de 1, à droite 17') + '</figure>';
     return dlgFigure(id) || '';
   }
   function lessonLook(id, opts) {
@@ -4639,6 +4668,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
   function lessonCard(id) { return lessonLook(id) + lessonKeep(id); }
   var MODE = {
     s1: ['Choisis en combien de groupes on partage les 36 élèves.', 'Avec − et +, choisis combien de groupes tu prends.', 'Regarde le dessin, le schéma et le calcul : ils disent la même chose.'],
+    s5: ['Utilise − et + pour passer d’une étape à la suivante.', 'Regarde ce qu’on retire des deux plateaux : l’aiguille reste au milieu.', 'Relève les défis en bas.'],
     s10: ['Déplace le curseur ou utilise − et + pour changer les côtés a et b.', 'Regarde les carrés grandir : les deux petits carrés ensemble valent le grand carré bleu.', 'Relève les défis en bas.'],
     s12: ['Choisis un triangle avec les boutons.', 'Regarde quel côté est l’opposé, l’adjacent et l’hypoténuse pour l’angle marqué.', 'Relève les défis en bas.'],
     s13: ['Choisis une série de nombres avec les boutons.', 'Regarde comment la moyenne, la médiane et l’étendue se calculent.', 'Relève les défis en bas.']
@@ -4647,8 +4677,21 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     var m = MODE[id] || ['Change les nombres avec − et +.', 'Regarde ce qui bouge : le dessin, le schéma et le calcul montrent les mêmes nombres.', 'Relève les défis en bas.'];
     return '<ol class="mode muted">' + m.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>';
   }
+
+  function balIntro() {
+    var w = ui.w.balsim = ui.w.balsim || { l: 2, r: 5 }, o = { L: { w: w.l }, R: { w: w.r }, lab: null };
+    var eq = w.l === w.r, goal1 = eq && w.l > 0, goal2 = w.r > w.l;
+    var cnt = function (f, lab, v) { return '<div class="ctl"><span class="lab">' + lab + '</span><button type="button" class="btn alt small" data-act="w-adj" data-w="balsim" data-f="' + f + '" data-d="-1" data-min="0" data-max="10"' + (v <= 0 ? ' disabled' : '') + ' aria-label="Moins">−</button><span class="val" aria-live="polite">' + v + '</span><button type="button" class="btn alt small" data-act="w-adj" data-w="balsim" data-f="' + f + '" data-d="1" data-min="0" data-max="10"' + (v >= 10 ? ' disabled' : '') + ' aria-label="Plus">+</button></div>'; };
+    var chk = function (ok, t) { return '<li class="' + (ok ? 'ok' : '') + '">' + (ok ? '✓ ' : '○ ') + esc(t) + '</li>'; };
+    return '<div class="balsim"><h3 style="margin:.2rem 0">Découvre la balance</h3><p class="muted" style="margin:0">Chaque petit bloc est une masse de 1 kg. Ajoute ou retire des masses sur chaque plateau et regarde l’aiguille.</p>' +
+      cnt('l', 'Masses à gauche', w.l) + cnt('r', 'Masses à droite', w.r) +
+      '<figure class="fig">' + E.balanceSVG(o) + '</figure>' +
+      '<ul class="bsgoals">' + chk(goal1, 'Mets la même masse des deux côtés : l’aiguille est au milieu.') + chk(goal2, 'Mets plus de masse à droite : quel plateau descend ?') + '</ul>' +
+      '<p class="small muted" style="margin:0">Quand la masse à gauche est égale à la masse à droite, l’aiguille est au milieu : la balance est en <strong>équilibre</strong>.</p></div>' +
+      '<h3 style="margin:.8rem 0 .2rem">La balance et les équations</h3><p class="muted" style="margin:0">Les sacs ont tous la même masse x, qu’on ne connaît pas. La balance reste en équilibre : on peut y retrouver x.</p>';
+  }
   function manipCard(sq, st, letter) {
-    return '<section class="card" aria-labelledby="mp-t"><div class="row"><h2 id="mp-t" class="grow" style="margin:0">' + letter + '. Je manipule</h2>' + (st.cpa ? pill('good', 'Fait') : pill('off', 'À faire')) + '</div>' + modeHTML(sq.id) + '' + widgetHTML(sq.id) + (function () { var pg = labProgress(sq.id), full = pg.total === 0 || pg.done === pg.total; return '<div class="row end"><button type="button" class="btn' + (full || st.cpa ? '' : ' quiet') + '" data-act="cpa-done">' + (st.cpa ? 'J’ai tout vu' : full ? 'J’ai compris, continuer' : 'Continuer sans finir les défis') + '</button></div></section>'; })();
+    return '<section class="card" aria-labelledby="mp-t"><div class="row"><h2 id="mp-t" class="grow" style="margin:0">' + letter + '. Je manipule</h2>' + (st.cpa ? pill('good', 'Fait') : pill('off', 'À faire')) + '</div>' + (sq.id === 's5' ? balIntro() : '') + modeHTML(sq.id) + '' + widgetHTML(sq.id) + (function () { var pg = labProgress(sq.id), full = pg.total === 0 || pg.done === pg.total; return '<div class="row end"><button type="button" class="btn' + (full || st.cpa ? '' : ' quiet') + '" data-act="cpa-done">' + (st.cpa ? 'J’ai tout vu' : full ? 'J’ai compris, continuer' : 'Continuer sans finir les défis') + '</button></div></section>'; })();
   }
   function exampleCard(sq, st, letter, seen) {
     var ex = E.EXAMPLES && E.EXAMPLES[sq.id], exo = ex ? null : E.buildSet(sq.id, variant() === 'easy' ? 'std' : 'easy')[0];
