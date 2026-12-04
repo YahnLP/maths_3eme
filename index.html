@@ -2416,11 +2416,18 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
   /* ---------- Figures ---------- */
   /* triangle rectangle en A : A en bas à gauche, B à droite, C en haut. L = étiquettes des côtés. */
   E.triSVG = function (ab, ac, bc, o) {
-    o = o || {}; var s = 210 / Math.max(ab.v || 4, ac.v || 3), W = (ab.v || 4) * s, H = (ac.v || 3) * s, ox = 96, oy = 30 + H;
-    var A = [ox, oy], B = [ox + W, oy], C = [ox, oy - H];
-    var svg = '<svg viewBox="0 0 ' + (ox + W + 50) + ' ' + (oy + 46) + '" role="img" aria-label="Triangle ABC rectangle en A. ' + (o.alt || '') + '">';
-    svg += '<polygon class="seg" points="' + A + ' ' + B + ' ' + C + '"/><rect x="' + ox + '" y="' + (oy - 14) + '" width="14" height="14" fill="none" stroke="currentColor"/>';
+    o = o || {}; var s = 210 / Math.max(ab.v || 4, ac.v || 3), W = (ab.v || 4) * s, H = (ac.v || 3) * s, ox = 96, oy = 30 + H, fl = !!o.flip;
+    var A = fl ? [ox + W, oy] : [ox, oy], B = fl ? [ox, oy] : [ox + W, oy], C = [A[0], oy - H];
+    var svg = '<svg viewBox="0 0 ' + (ox + W + 50 + (fl ? 40 : 0)) + ' ' + (oy + 46) + '" role="img" aria-label="Triangle ABC rectangle en A. ' + (o.alt || '') + '">';
+    svg += '<polygon class="seg" points="' + A + ' ' + B + ' ' + C + '"/><rect x="' + (fl ? A[0] - 14 : A[0]) + '" y="' + (oy - 14) + '" width="14" height="14" fill="none" stroke="currentColor"/>';
     if (o.angle) svg += '<path d="M ' + (B[0] - 34) + ' ' + B[1] + ' A 34 34 0 0 0 ' + (B[0] - 34 * Math.cos(Math.atan2(H, W))) + ' ' + (B[1] - 34 * Math.sin(Math.atan2(H, W))) + '" fill="none" stroke="currentColor" stroke-width="2"/>';
+    if (fl) {
+      svg += '<text class="svgtxt" x="' + (A[0] + 10) + '" y="' + (oy + 6) + '">A</text><text class="svgtxt" x="' + (B[0] - 24) + '" y="' + (oy + 6) + '">B</text><text class="svgtxt" x="' + (A[0] + 10) + '" y="' + (C[1] + 4) + '">C</text>';
+      svg += '<text class="svgtxt" x="' + (ox + W / 2) + '" y="' + (oy + 28) + '" text-anchor="middle">' + (ab.t || '') + '</text>';
+      svg += '<text class="svgtxt" x="' + (A[0] + 12) + '" y="' + (oy - H / 2) + '">' + (ac.t || '') + '</text>';
+      svg += '<text class="svgtxt" x="' + (ox + W / 2 - 12) + '" y="' + (oy - H / 2 - 8) + '" text-anchor="end">' + (bc.t || '') + '</text></svg>';
+      return svg;
+    }
     svg += '<text class="svgtxt" x="' + (ox - 18) + '" y="' + (oy + 6) + '">A</text><text class="svgtxt" x="' + (B[0] + 8) + '" y="' + (oy + 6) + '">B</text><text class="svgtxt" x="' + (ox - 18) + '" y="' + (C[1] + 4) + '">C</text>';
     svg += '<text class="svgtxt" x="' + (ox + W / 2) + '" y="' + (oy + 28) + '" text-anchor="middle">' + (ab.t || '') + '</text>';
     svg += '<text class="svgtxt" x="' + (ox - 10) + '" y="' + (oy - H / 2) + '" text-anchor="end">' + (ac.t || '') + '</text>';
@@ -2571,7 +2578,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     if (seqId === 's10') {
       var a = e ? 6 : 5, h = e ? 8 : 12, c = TRI[a + ',' + h];
       var t = item(id, 'T1', F(c), { id: 's10-t', prompt: 'Une échelle est posée contre un mur vertical. Son pied est à ' + R(a + '\\unit{m}') + ' du mur et elle touche le mur à ' + R(h + '\\unit{m}') + ' de hauteur. Quelle est la longueur de l’échelle ?', unit: 'm', know: ['Mur et sol forment un angle droit', 'L’échelle est l’hypoténuse'], seek: 'La longueur de l’échelle.', hints: ['Fais un schéma : quel côté est l’hypoténuse ?', 'Calcule ' + R(a + '^{2}+' + h + '^{2}') + ' puis la racine carrée.'], solution: [R('L^{2}=' + a + '^{2}+' + h + '^{2}=' + (a * a + h * h)) + '.', R('L=\\sqrt{' + (c * c) + '}=' + c) + ' m.'] }, [{ v: a + h, msg: 'Tu as additionné les côtés : Pythagore utilise les carrés.' }, { v: a * a + h * h, msg: 'Il faut encore la racine carrée.' }, { v: h - a, msg: 'L’échelle est l’hypoténuse : on additionne les carrés.' }]);
-      t.fig = E.triSVG({ v: a, t: 'sol ' + a }, { v: h, t: 'mur ' + h }, { t: 'échelle ?' });
+      t.fig = E.triSVG({ v: a, t: 'sol ' + a }, { v: h, t: 'mur ' + h }, { t: 'échelle ?' }, { flip: true });
       t.compare = { mode: 'error', question: 'Une seule de ces méthodes est fausse. Laquelle ?', correct: 'C', options: [
         { id: 'A', t: 'J’écris ' + R('L^{2}=' + a + '^{2}+' + h + '^{2}') + ' puis je prends la racine carrée.' },
         { id: 'B', t: 'Je dessine le triangle rectangle et je repère l’hypoténuse avant de calculer.' },
@@ -3399,9 +3406,9 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     s += '<line x1="' + (fx + nx) + '" y1="' + (fy + ny) + '" x2="' + (tx + nx) + '" y2="' + (ty + ny) + '" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><line x1="' + (fx - nx) + '" y1="' + (fy - ny) + '" x2="' + (tx - nx) + '" y2="' + (ty - ny) + '" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>';
     for (i = 1; i < 10; i++) { var u = i / 10; s += '<line x1="' + (fx + dx * u + nx) + '" y1="' + (fy + dy * u + ny) + '" x2="' + (fx + dx * u - nx) + '" y2="' + (fy + dy * u - ny) + '" stroke="var(--ink)" stroke-width="3"/>'; }
     s += '</g>';
-    s += '<path class="tick" fill="none" d="M 210 272 V 280 H 330 V 272"/>' + T(270, 300, '3 m', 'a sm', 'middle');
-    s += '<text class="svgtxt a sm" transform="translate(' + (fx + dx / 2 - 30) + ' ' + (fy + dy / 2 - 6) + ') rotate(-53)" text-anchor="middle">échelle 5 m</text>';
-    s += '<path class="tick" fill="none" d="M 362 250 H 370 V 90 H 362"/><rect x="376" y="154" width="104" height="32" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/>' + T(428, 176, 'hauteur ?', 'a sm', 'middle');
+    s += '<path class="tick" fill="none" d="M 210 272 V 280 H 330 V 272"/>' + T(270, 300, 'sol : 3 m', 'a sm', 'middle');
+    s += '<text class="svgtxt a sm" transform="translate(' + (fx + dx / 2 - 30) + ' ' + (fy + dy / 2 - 6) + ') rotate(-53)" text-anchor="middle">échelle : 5 m</text>';
+    s += '<path class="tick" fill="none" d="M 362 250 H 370 V 90 H 362"/><rect x="376" y="154" width="104" height="32" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/>' + T(428, 176, 'mur : h ?', 'a sm', 'middle');
     return s + '</svg>';
   };
   SC.s11 = function () {
@@ -4119,7 +4126,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     if (id === 's13') return '<figure class="fig">' + E.barSVG(['36', '37', '38', '42'], [1, 2, 1, 1], 'pointures : effectif de chaque pointure') + '</figure>';
     if (id === 's14') return '<figure class="fig">' + E.urnSVG(3, 5, 0) + '</figure>';
     if (id === 's15') return '<figure class="fig">' + E.pieSVG([{ l: 'Vélo', deg: 90 }, { l: 'Marche', deg: 180 }, { l: 'Bus', deg: 60 }, { l: 'Voiture', deg: 30 }]) + '</figure>';
-    if (id === 's10') return sitFig('s10', E.triSVG({ v: 3, t: 'sol 3 m' }, { v: 4, t: 'mur h ?' }, { t: 'échelle 5 m' }));
+    if (id === 's10') return sitFig('s10', E.triSVG({ v: 3, t: 'sol : 3 m' }, { v: 4, t: 'mur : h ?' }, { t: 'échelle : 5 m' }, { flip: true }));
     if (id === 's11') return sitFig('s11', E.s11Model(), '↓ On superpose le bâton et l’arbre : les deux ombres finissent au même point A, et les rayons du soleil sont parallèles');
     if (id === 's12') return sitFig('s12', E.triSVG({ v: 3, t: 'AB = 3' }, { v: 4, t: 'AC = 4' }, { t: 'BC = 5' }, { angle: true }));
     if (id === 's9') return '<figure class="fig">' + E.graphSVG(2, 1) + '</figure>';
