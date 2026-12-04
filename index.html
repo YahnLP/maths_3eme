@@ -3007,7 +3007,9 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       pr('(7+3)\\times4', 40, [[19, 'Tu n’as pas calculé la parenthèse en premier.'], [37, 'Les parenthèses se calculent d’abord.'], [28, 'Tu as calculé 7 + 3 × 4... sans la parenthèse.']], '(7+3)*4', null, [R('7+3=10') + ', puis ' + R('10\\times4=40') + '.']),
       pr('36\\div6+3', 9, [[4, 'Tu as calculé 6 + 3 d’abord : la division est prioritaire.'], [27, 'Tu as multiplié 6 par 3 ?'], [12, 'Vérifie : on divise d’abord.']], '36/6+3', null, [R('36\\div6=6') + ', puis ' + R('6+3=9') + '.']),
       pr('2\\times(5+3)-4', 12, [[8, 'La soustraction se fait après la multiplication.'], [20, 'Tu as additionné 4 au lieu de le soustraire.'], [6, 'Revois l’ordre : parenthèse, multiplication, soustraction.']], '2*(5+3)-4', null, [R('5+3=8') + ', ' + R('2\\times8=16') + ', puis ' + R('16-4=12') + '.']),
-      pr('18-3\\times4+2', 8, [[62, 'Tu as calculé de gauche à droite : (18 − 3) × 4 + 2.'], [6, 'Tu as retiré 2 au lieu de l’ajouter.'], [14, 'Tu as calculé 18 − 3 puis ... vérifie la multiplication.']], '18-3*4+2', null, [R('3\\times4=12') + ', puis ' + R('18-12=6') + ', puis ' + R('6+2=8') + '.'])
+      pr('18-3\\times4+2', 8, [[62, 'Tu as calculé de gauche à droite : (18 − 3) × 4 + 2.'], [6, 'Tu as retiré 2 au lieu de l’ajouter.'], [14, 'Tu as calculé 18 − 3 puis ... vérifie la multiplication.']], '18-3*4+2', null, [R('3\\times4=12') + ', puis ' + R('18-12=6') + ', puis ' + R('6+2=8') + '.']),
+      pr('2\\times(3+(4+1))', 16, [[15, 'Tu as sauté la parenthèse intérieure : commence par 4 + 1.'], [13, 'Tu as multiplié seulement le premier nombre de la parenthèse.'], [10, 'Vérifie : 4 + 1 = 5, puis 3 + 5 = 8.']], '2*(3+(4+1))', null, [R('4+1=5') + ', ' + R('3+5=8') + ', puis ' + R('2\\times8=16') + '.']),
+      pr('(8-(2+1))\\times4', 20, [[28, 'Tu as retiré 2 puis ajouté 1 : la parenthèse intérieure vaut 3, et on retire 3.'], [-4, 'La multiplication se fait après les deux parenthèses.'], [17, 'Vérifie : 2 + 1 = 3, puis 8 − 3 = 5.']], '(8-(2+1))*4', null, [R('2+1=3') + ', ' + R('8-3=5') + ', puis ' + R('5\\times4=20') + '.'])
     ],
     easy: [
       pr('2+3\\times4', 14, [[20, 'Tu as calculé de gauche à droite : la multiplication est prioritaire.'], [24, 'Tu as multiplié tous les nombres.'], [9, 'Tu as additionné tous les nombres.']], '2+3*4', null, [R('3\\times4=12') + ', puis ' + R('2+12=14') + '.']),
@@ -3015,7 +3017,9 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       pr('(4+2)\\times3', 18, [[10, 'Tu n’as pas calculé la parenthèse en premier.'], [14, 'Les parenthèses se calculent d’abord.'], [9, 'Vérifie la multiplication.']], '(4+2)*3', null, [R('4+2=6') + ', puis ' + R('6\\times3=18') + '.']),
       pr('12\\div3+1', 5, [[3, 'Tu as calculé 3 + 1 d’abord : la division est prioritaire.'], [13, 'Vérifie : on divise d’abord.'], [4, 'Vérifie la division.']], '12/3+1', null, [R('12\\div3=4') + ', puis ' + R('4+1=5') + '.']),
       pr('3\\times(2+1)-2', 7, [[3, 'La soustraction se fait en dernier.'], [11, 'Tu as additionné 2 au lieu de le soustraire.'], [4, 'Vérifie : parenthèse, puis multiplication.']], '3*(2+1)-2', null, [R('2+1=3') + ', ' + R('3\\times3=9') + ', puis ' + R('9-2=7') + '.']),
-      pr('9-2\\times3+1', 4, [[22, 'Tu as calculé de gauche à droite.'], [2, 'Tu as retiré 1 au lieu de l’ajouter.'], [10, 'Vérifie la multiplication.']], '9-2*3+1', null, [R('2\\times3=6') + ', puis ' + R('9-6=3') + ', puis ' + R('3+1=4') + '.'])
+      pr('9-2\\times3+1', 4, [[22, 'Tu as calculé de gauche à droite.'], [2, 'Tu as retiré 1 au lieu de l’ajouter.'], [10, 'Vérifie la multiplication.']], '9-2*3+1', null, [R('2\\times3=6') + ', puis ' + R('9-6=3') + ', puis ' + R('3+1=4') + '.']),
+      pr('2\\times(1+(1+2))', 8, [[7, 'Tu as sauté la parenthèse intérieure : commence par 1 + 2.'], [6, 'Tu as multiplié seulement le premier nombre.'], [5, 'Vérifie : 1 + 2 = 3, puis 1 + 3 = 4.']], '2*(1+(1+2))', null, [R('1+2=3') + ', ' + R('1+3=4') + ', puis ' + R('2\\times4=8') + '.']),
+      pr('3\\times(4-(1+2))', 3, [[15, 'La parenthèse intérieure vaut 3, et on retire 3 (pas 1 puis on ajoute 2).'], [9, 'Vérifie : 1 + 2 = 3, puis 4 − 3 = 1.'], [6, 'Vérifie la parenthèse extérieure.']], '3*(4-(1+2))', null, [R('1+2=3') + ', ' + R('4-3=1') + ', puis ' + R('3\\times1=3') + '.'])
     ]
   };
   var G3c = {
@@ -3335,9 +3339,9 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       'Pose bien les colonnes : unités sous unités, dizaines sous dizaines.',
       'Un calcul difficile se coupe en calculs faciles.'),
     r3: L('Dans un calcul, certaines opérations passent **avant** les autres, et les **parenthèses** passent avant tout.',
-      [['Priorité', 'L’ordre dans lequel on calcule.'], ['Parenthèses', 'Ce qui est entre parenthèses se calcule en premier.'], ['Produit', 'Le résultat d’une multiplication.']],
-      [['$$3+4\\times5=3+20=23$$', 'La multiplication passe avant l’addition.'], ['$$(3+4)\\times5=7\\times5=35$$', 'Les parenthèses passent avant tout.']],
-      ['Je calcule d’abord les parenthèses.', 'Puis les multiplications et les divisions.', 'Enfin les additions et les soustractions, de gauche à droite.'],
+      [['Priorité', 'L’ordre dans lequel on calcule.'], ['Parenthèses', 'Ce qui est entre parenthèses se calcule en premier.'], ['Produit', 'Le résultat d’une multiplication.'], ['Parenthèses imbriquées', 'Une parenthèse dans une autre : on commence par celle qui est le plus à l’intérieur.']],
+      [['$$3+4\\times5=3+20=23$$', 'La multiplication passe avant l’addition.'], ['$$(3+4)\\times5=7\\times5=35$$', 'Les parenthèses passent avant tout.'], ['$$2\\times(3+(4+1))=2\\times(3+5)=2\\times8=16$$', 'Parenthèses dans des parenthèses : d’abord la plus intérieure (4 + 1), puis l’autre (3 + 5), puis la multiplication.'], ['$$(8-(2+1))\\times4=(8-3)\\times4=5\\times4=20$$', 'Même méthode : je descends d’un niveau à chaque étape, de l’intérieur vers l’extérieur.']],
+      ['Je repère les parenthèses, la plus intérieure en premier.', 'Puis les multiplications et les divisions.', 'Enfin les additions et les soustractions, de gauche à droite.'],
       'On ne calcule pas de gauche à droite sans réfléchir : $3+4\\times5$ ne vaut pas 35.',
       'Parenthèses, puis × ÷, puis + −.'),
     r4: L('Les nombres relatifs se placent sur une **droite graduée** : additionner, c’est avancer, soustraire, c’est reculer.',
@@ -4296,13 +4300,17 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     return ctl + '<p style="margin:0" aria-live="polite">' + rich('$' + a + '\\times' + b + '=' + (a * b) + '$') + '</p>' + repTabs('arr', w) + view;
   }
   function prioW() {
-    var w = wstate('prio', { s: 0, p: 0 }), s = w.s, par = w.p === 1, ctl = adj('prio', 's', 'Étape', s, 0, 2), view;
-    var tog = '<div class="ctl"><span class="lab">Parenthèses</span><div class="tabs" role="group" aria-label="Avec ou sans parenthèses"><button type="button" data-act="prio-par" data-p="0" aria-pressed="' + !par + '">Sans</button><button type="button" data-act="prio-par" data-p="1" aria-pressed="' + par + '">Avec</button></div></div>';
-    var L = par ? ['(3+4)\\times5', '7\\times5', '35'] : ['3+4\\times5', '3+20', '23'];
-    var notes = par ? ['Tom achète 3 gommes et 4 crayons, tous à 5 € l’unité.', 'Les parenthèses d’abord : 3 + 4 = 7 articles.', 'Puis 7 × 5 = 35 € : on multiplie le nombre d’articles par le prix.'] : ['1 cahier à 3 € et 4 stylos à 5 € l’unité.', 'Les 4 stylos coûtent 4 × 5 = 20 € : on calcule la multiplication d’abord.', 'Total : 3 + 20 = 23 €.'];
-    var names = par ? ['Départ', 'Je calcule la parenthèse', 'Je multiplie'] : ['Départ', 'Je calcule la multiplication', 'J’additionne'];
-    if (w.rep === 'calcul') view = '<div class="card" style="gap:.2rem">' + L.slice(0, s + 1).map(function (l) { return rich('$$' + l + '$$'); }).join('') + '<p class="small muted">' + rich(par ? 'Sans les parenthèses, $3+4\\times5$ ne vaudrait que $23$ : les parenthèses changent le résultat.' : 'Avec des parenthèses autour de $3+4$, on obtiendrait $(3+4)\\times5=35$ : ce n’est pas le prix de l’histoire.') + '</p></div>';
+    var w = wstate('prio', { s: 0, p: 0 }), dbl = w.p === 2, s = Math.min(w.s, dbl ? 3 : 2), par = w.p === 1, ctl = adj('prio', 's', 'Étape', s, 0, dbl ? 3 : 2), view;
+    var tog = '<div class="ctl"><span class="lab">Parenthèses</span><div class="tabs" role="group" aria-label="Avec ou sans parenthèses"><button type="button" data-act="prio-par" data-p="0" aria-pressed="' + !par + '">Sans</button><button type="button" data-act="prio-par" data-p="1" aria-pressed="' + par + '">Avec</button><button type="button" data-act="prio-par" data-p="2" aria-pressed="' + dbl + '">Doubles</button></div></div>';
+    var L = dbl ? ['2\\times(3+(4+1))', '2\\times(3+5)', '2\\times8', '16'] : par ? ['(3+4)\\times5', '7\\times5', '35'] : ['3+4\\times5', '3+20', '23'];
+    var notes = dbl ? ['Deux couples de parenthèses : l’une est dans l’autre.', 'La parenthèse la plus à l’intérieur d’abord : 4 + 1 = 5.', 'Puis l’autre parenthèse : 3 + 5 = 8.', 'Enfin la multiplication : 2 × 8 = 16.'] : par ? ['Tom achète 3 gommes et 4 crayons, tous à 5 € l’unité.', 'Les parenthèses d’abord : 3 + 4 = 7 articles.', 'Puis 7 × 5 = 35 € : on multiplie le nombre d’articles par le prix.'] : ['1 cahier à 3 € et 4 stylos à 5 € l’unité.', 'Les 4 stylos coûtent 4 × 5 = 20 € : on calcule la multiplication d’abord.', 'Total : 3 + 20 = 23 €.'];
+    var names = dbl ? ['Départ', 'Parenthèse intérieure', 'Parenthèse extérieure', 'Je multiplie'] : par ? ['Départ', 'Je calcule la parenthèse', 'Je multiplie'] : ['Départ', 'Je calcule la multiplication', 'J’additionne'];
+    if (w.rep === 'calcul') view = '<div class="card" style="gap:.2rem">' + L.slice(0, s + 1).map(function (l) { return rich('$$' + l + '$$'); }).join('') + '<p class="small muted">' + rich(dbl ? 'On part de la parenthèse la plus à l’intérieur, comme on ouvre des poupées russes à l’envers.' : par ? 'Sans les parenthèses, $3+4\\times5$ ne vaudrait que $23$ : les parenthèses changent le résultat.' : 'Avec des parenthèses autour de $3+4$, on obtiendrait $(3+4)\\times5=35$ : ce n’est pas le prix de l’histoire.') + '</p></div>';
     else if (w.rep === 'schema') view = tbl('Étapes', L.slice(0, s + 1).map(function (l, i) { return '<tr><th scope="row">' + names[i] + '</th><td>' + rich('$' + l + '$') + '</td></tr>'; }).join(''));
+    else if (dbl) {
+      var ex = ['2 × ( 3 + ( 4 + 1 ) )', '2 × ( 3 + 5 )', '2 × 8', '16'];
+      view = '<svg viewBox="0 0 600 150" role="img" aria-label="Parenthèses doubles : ' + esc(notes[s]) + '"><text class="svgtxt a" x="300" y="46" text-anchor="middle" style="font-size:1.5em">' + ex[s] + '</text>' + (s === 0 ? '<path class="tick" fill="none" d="M 330 60 V 68 H 396 V 60"/><text class="svgtxt sm" x="363" y="88" text-anchor="middle">① intérieure</text><path class="tick" fill="none" d="M 262 100 V 108 H 412 V 100"/><text class="svgtxt sm" x="337" y="128" text-anchor="middle">② extérieure</text>' : s === 1 ? '<path class="tick" fill="none" d="M 308 60 V 68 H 388 V 60"/><text class="svgtxt sm" x="348" y="88" text-anchor="middle">② maintenant</text>' : '') + '</svg>';
+    }
     else {
       var svg = '<svg viewBox="0 0 600 150" role="img" aria-label="' + (par ? 'Trois gommes et quatre crayons à 5 euros chacun' : 'Un cahier à 3 euros et quatre stylos à 5 euros chacun') + '">', i;
       if (par) {
@@ -4379,10 +4387,49 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     }
     return ctl + '<p style="margin:0" aria-live="polite">' + rich('$' + a + '^{' + n + '}=' + val + '$') + (n >= 2 ? ' ' + rich('(et non $' + a + '\\times' + n + '=' + a * n + '$)') : '') + '</p>' + repTabs('pow', w) + view;
   }
+
+  function fnum(v, d) { return v.toFixed(d).replace('.', ','); }
+  function roundW() {
+    var w = wstate('round', { u: 7, d: 8, c: 6, p: 0 }), p = w.p, v = w.u + w.d / 10 + w.c / 100, lo, hi, mid, vv, res, rule, dd = p ? 1 : 0, step = p ? 0.1 : 1;
+    lo = p ? w.u + w.d / 10 : w.u; hi = lo + step; mid = lo + step / 2; vv = p ? v : v;
+    var up = vv >= mid - 1e-9; res = up ? hi : lo;
+    var chiffre = p ? w.c : w.d;
+    rule = chiffre >= 5 ? 'Le chiffre ' + chiffre + ' est 5 ou plus : j’augmente.' : 'Le chiffre ' + chiffre + ' est inférieur à 5 : je garde.';
+    var ctl = adj('round', 'u', 'Unités', w.u, 0, 9) + adj('round', 'd', 'Dixièmes', w.d, 0, 9) + adj('round', 'c', 'Centièmes', w.c, 0, 9) + adj('round', 'p', 'Arrondir', p, 0, 1, p ? ' (au dixième)' : ' (à l’unité)');
+    var X = function (t) { return 40 + (t - lo) / step * 520; }, svg = '<svg viewBox="0 0 600 150" role="img" aria-label="Droite graduée entre ' + fnum(lo, dd) + ' et ' + fnum(hi, dd) + ' : le nombre ' + fnum(v, 2) + ' est plus proche de ' + fnum(res, dd) + '">';
+    svg += '<line class="tick" x1="40" y1="70" x2="560" y2="70"/>';
+    [[lo, 'on'], [hi, 'on']].forEach(function (e) { svg += '<line class="tick" x1="' + X(e[0]) + '" y1="58" x2="' + X(e[0]) + '" y2="82"/><text class="svgtxt" x="' + X(e[0]) + '" y="106" text-anchor="middle">' + fnum(e[0], dd) + '</text>'; });
+    svg += '<line class="tick" x1="' + X(mid) + '" y1="62" x2="' + X(mid) + '" y2="78" stroke-dasharray="3 3"/><text class="svgtxt sm" x="' + X(mid) + '" y="124" text-anchor="middle">milieu ' + fnum(mid, p ? 2 : 1) + '</text>';
+    svg += '<circle class="seg" cx="' + X(res) + '" cy="70" r="13" style="fill:none;stroke-width:3"/><circle class="seg on" cx="' + X(v) + '" cy="70" r="8"/><text class="svgtxt a" x="' + X(v) + '" y="40" text-anchor="middle">' + fnum(v, 2) + '</text>';
+    svg += '</svg>';
+    return ctl + '<p style="margin:0" aria-live="polite">' + rich('$' + fnum(v, 2) + '\\approx' + fnum(res, dd) + '$') + ' — ' + esc(rule) + '</p>' + svg + '<p class="small muted" style="margin:0">Le nombre est entre ' + fnum(lo, dd) + ' et ' + fnum(hi, dd) + '. On garde le plus proche : le point entouré. Le milieu est le cas du « 5 ».</p>';
+  }
+  function signW() {
+    var w = wstate('sign', { a: -3, b: 4, o: 1 }), a = w.a, b = w.b, o = w.o, r, txt, why, sg = function (t) { return t < 0 ? '(' + t + ')' : String(t); };
+    if (o === 0) { r = a - b; txt = a + '-' + sg(b) + '=' + a + (b < 0 ? '+' + (-b) : '-' + b) + '=' + r; why = b < 0 ? 'Soustraire un nombre négatif, c’est ajouter son opposé : on avance.' : 'Soustraire un nombre positif : on recule.'; }
+    else if (o === 1) { r = a * b; txt = sg(a) + '\\times' + sg(b) + '=' + r; why = (a === 0 || b === 0) ? 'Un facteur nul donne 0.' : (a < 0) === (b < 0) ? 'Signes identiques : le résultat est positif.' : 'Signes différents : le résultat est négatif.'; }
+    else { var bb = b === 0 ? 1 : b; r = a * bb; txt = sg(r) + '\\div' + sg(bb) + '=' + a; why = (r === 0) ? 'Zéro divisé par un nombre donne 0.' : (r < 0) === (bb < 0) ? 'Signes identiques : le résultat est positif.' : 'Signes différents : le résultat est négatif.'; b = bb; }
+    var nm = ['Soustraire', 'Multiplier', 'Diviser'];
+    var ctl = adj('sign', 'a', o === 2 ? 'Résultat voulu' : 'Premier nombre', a, -5, 5) + adj('sign', 'b', o === 2 ? 'Diviseur' : 'Second nombre', o === 2 ? w.b : b, o === 2 ? -5 : -5, 5) + adj('sign', 'o', 'Opération', o, 0, 2, ' (' + nm[o].toLowerCase() + ')');
+    var tex = o === 0 ? a + '-' + sg(b) + '=' + (b < 0 ? a + '+' + (-b) : a + '-' + b) : txt;
+    var rep = o === 2 ? '$' + sg(r) + '\\div' + sg(b) + '=' + a + '$' : '$' + (o === 0 ? sg(a) + '-' + sg(b) : sg(a) + '\\times' + sg(b)) + '=' + r + '$';
+    if (o === 0) rep = '$' + sg(a) + '-' + sg(b) + '=' + r + '$';
+    var X = function (t) { return 300 + t * 20; }, svg = '<svg viewBox="0 0 600 110" role="img" aria-label="' + esc(why) + '"><line class="tick" x1="' + X(-14) + '" y1="55" x2="' + X(14) + '" y2="55"/>';
+    for (var t = -14; t <= 14; t++) { svg += '<line class="tick" x1="' + X(t) + '" y1="' + (t === 0 ? 46 : 50) + '" x2="' + X(t) + '" y2="' + (t === 0 ? 64 : 60) + '"/>'; if (t % 5 === 0) svg += '<text class="svgtxt sm" x="' + X(t) + '" y="84" text-anchor="middle">' + (t < 0 ? '−' + (-t) : t) + '</text>'; }
+    if (o === 0) { svg += '<circle class="seg on" cx="' + X(a) + '" cy="55" r="7"/><circle class="seg" cx="' + X(r) + '" cy="55" r="9"/><text class="svgtxt a sm" x="' + X(a) + '" y="30" text-anchor="middle">départ</text><text class="svgtxt sm" x="' + X(r) + '" y="30" text-anchor="middle">arrivée</text>'; }
+    else svg += '<circle class="seg" cx="' + X(o === 1 ? r : a) + '" cy="55" r="9"/><text class="svgtxt a sm" x="' + X(o === 1 ? r : a) + '" y="30" text-anchor="middle">' + (o === 1 ? 'produit' : 'quotient') + ' ' + (o === 1 ? r : a) + '</text>';
+    svg += '</svg>';
+    return ctl + '<p style="margin:0" aria-live="polite">' + rich(rep) + ' — ' + esc(why) + '</p>' + svg + '<p class="small muted" style="margin:0">' + esc(o === 0 ? 'Soustraire un négatif revient à ajouter son opposé.' : 'Mêmes signes : positif. Signes différents : négatif.') + '</p>';
+  }
+  function extraManip(id) {
+    var h = { r1: ['Arrondir un nombre', 'Choisis un nombre, puis regarde sur la droite quel entier ou quel dixième est le plus proche.', roundW], r4: ['Soustraire, multiplier, diviser avec des signes', 'Change les nombres et l’opération : observe le signe du résultat.', signW] }[id];
+    if (!h) return '';
+    return '<section class="card" aria-labelledby="mx-t"><h2 id="mx-t" style="margin:0">' + h[0] + '</h2><p class="muted" style="margin:0">' + h[1] + '</p><div class="lab-widget lw"><div class="lw-ctl">' + h[2]() + '</div></div></section>';
+  }
   function manipSection(id) {
     var f = { r1: placeW, r2: arrW, r3: prioW, r4: lineW, r5: eqfW, r6: timeW, r7: powW }[id]; if (!f) return '';
     var wnm = { r1: 'place', r2: 'arr', r3: 'prio', r4: 'line', r5: 'eqf', r6: 'time', r7: 'pow' }[id], f0 = f; f = function () { return labWrap(wnm, f0); };
-    return '<section class="card" aria-labelledby="mp-t"><h2 id="mp-t" style="margin:0">Manipuler</h2><p class="muted" style="margin:0">Joue avec les boutons, puis passe de « Manipuler » à « Schéma » et « Calcul » : ce sont les mêmes nombres vus de trois façons.</p><div class="lab-widget lw">' + f() + '</div></section>';
+    return '<section class="card" aria-labelledby="mp-t"><h2 id="mp-t" style="margin:0">Manipuler</h2><p class="muted" style="margin:0">Joue avec les boutons, puis passe de « Manipuler » à « Schéma » et « Calcul » : ce sont les mêmes nombres vus de trois façons.</p><div class="lab-widget lw">' + f() + '</div></section>' + extraManip(id);
   }
 
   /* ---------- Manipulations du module 3 ---------- */
