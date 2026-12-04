@@ -2670,12 +2670,13 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     return svg;
   };
   E.pieSVG = function (parts) {
-    var cx = 130, cy = 110, r = 90, a0 = -Math.PI / 2, svg = '<svg viewBox="0 0 520 220" role="img" aria-label="Diagramme circulaire. ' + parts.map(function (p) { return p.l + ' : ' + p.deg + ' degrés'; }).join(', ') + '. Le cercle complet fait 360 degrés.">', i;
+    var FILL = ['#2f5fd0', '#e8903a', '#2a9d8f', '#8e5bb5', '#c2504f', '#6b7a8f'], INK = ['#fff', '#1b2333', '#fff', '#fff', '#fff', '#fff'];
+    var cx = 130, cy = 122, r = 90, a0 = -Math.PI / 2, svg = '<svg viewBox="0 0 520 236" role="img" aria-label="Diagramme circulaire. ' + parts.map(function (p) { return p.l + ' : ' + p.deg + ' degrés'; }).join(', ') + '. Le cercle complet fait 360 degrés.">';
     parts.forEach(function (p, k) {
-      var a1 = a0 + p.deg * Math.PI / 180, x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0), x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
-      svg += '<path class="seg' + (k === 0 ? ' on' : '') + '" d="M ' + cx + ' ' + cy + ' L ' + x0 + ' ' + y0 + ' A ' + r + ' ' + r + ' 0 ' + (p.deg > 180 ? 1 : 0) + ' 1 ' + x1 + ' ' + y1 + ' Z"/>';
-      svg += '<text class="svgtxt' + (k === 0 ? ' on' : '') + '" x="' + (cx + r * 0.6 * Math.cos((a0 + a1) / 2)) + '" y="' + (cy + r * 0.6 * Math.sin((a0 + a1) / 2) + 6) + '" text-anchor="middle">' + p.deg + '°</text>';
-      svg += '<rect class="seg' + (k === 0 ? ' on' : '') + '" x="280" y="' + (40 + k * 34) + '" width="20" height="20"/><text class="svgtxt" x="310" y="' + (56 + k * 34) + '">' + p.l + '</text>';
+      var a1 = a0 + p.deg * Math.PI / 180, am = (a0 + a1) / 2, x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0), x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1), small = p.deg < 40, rr = small ? 1.14 : .62;
+      svg += '<path d="M ' + cx + ' ' + cy + ' L ' + x0 + ' ' + y0 + ' A ' + r + ' ' + r + ' 0 ' + (p.deg > 180 ? 1 : 0) + ' 1 ' + x1 + ' ' + y1 + ' Z" fill="' + FILL[k % 6] + '" stroke="#1b2333" stroke-width="2"/>';
+      svg += '<text class="svgtxt" style="font-weight:700;fill:' + (small ? '#1b2333' : INK[k % 6]) + '" x="' + (cx + r * rr * Math.cos(am)) + '" y="' + (cy + r * rr * Math.sin(am) + 6) + '" text-anchor="middle">' + p.deg + '°</text>';
+      svg += '<rect x="280" y="' + (40 + k * 34) + '" width="20" height="20" rx="3" fill="' + FILL[k % 6] + '" stroke="#1b2333" stroke-width="2"/><text class="svgtxt" x="310" y="' + (56 + k * 34) + '">' + p.l + '</text>';
       a0 = a1;
     });
     return svg + '</svg>';
@@ -3200,7 +3201,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     s2: L('Un pourcentage est une fraction de **dénominateur 100** : « pour cent ».',
       [['Pourcentage', '$25\\,\\%$ veut dire $\\frac{25}{100}$ : 25 parts sur 100.'], ['Taux', 'Le pourcentage donné dans la situation, par exemple « 20 % de réduction ».'], ['Valeur de départ', 'Le nombre auquel on applique le pourcentage.']],
       [['$$p\\,\\%\\text{ de }N=\\frac{p}{100}\\times N$$', 'Raccourcis utiles : $10\\,\\%\\to\\div10$ ; $50\\,\\%\\to\\div2$ ; $25\\,\\%\\to\\div4$.']],
-      ['Je repère la valeur de départ $N$ et le pourcentage $p$.', 'Je calcule 10 % si c’est plus simple : 10 % de 80, c’est $80\\div10=8$.', 'Je multiplie pour obtenir $p\\,\\%$ : $30\\,\\%=3\\times8=24$.'],
+      ['Je repère la valeur de départ $N$ et le pourcentage $p$.', 'Je calcule 10 % si c’est plus simple : 10 % de 80, c’est $80\\div10=8$.', 'Je multiplie pour obtenir $p\\,\\%$. Pour 30 % de 80, je calcule : $30\\,\\%=3\\times8=24$'],
       'Une réduction de 20 % se retire du prix de départ. Prix final = prix de départ − 20 % du prix de départ.',
       '« % » veut dire « pour 100 ».'),
     s3: L('Deux grandeurs sont **proportionnelles** quand on passe de l’une à l’autre en multipliant toujours par le même nombre.',
@@ -3305,7 +3306,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       [['Nombre relatif', 'Un nombre avec un signe : $+3$ ou $-3$.'], ['Opposé', 'Le nombre symétrique par rapport à 0 : l’opposé de $5$ est $-5$.'], ['Distance à zéro', 'Le nombre sans son signe.']],
       [['$$-3+8=5$$', 'Je pars de −3 et j’avance de 8.'], ['$$5-8=-3$$', 'Je pars de 5 et je recule de 8.']],
       ['Je place le premier nombre sur la droite.', 'J’avance pour une addition, je recule pour une soustraction.', 'Je lis le résultat.'],
-      'Soustraire un nombre négatif revient à ajouter son opposé : $5-(-2)=5+2=7$.',
+      'Soustraire un nombre négatif revient à ajouter son opposé. Exemple : $5-(-2)=5+2=7$',
       'Additionner, c’est avancer. Soustraire, c’est reculer.'),
     r5: L('Une fraction partage un tout en parts **égales**. Plusieurs fractions peuvent représenter la même part.',
       [['Fractions égales', 'Elles représentent la même part : $\\frac{1}{2}=\\frac{2}{4}$.'], ['Simplifier', 'Diviser le haut et le bas par le même nombre.'], ['Dénominateur commun', 'Un même nombre en bas, pour pouvoir comparer ou additionner.']],
@@ -3336,7 +3337,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     s12: ['Dans ce triangle rectangle, on regarde l’angle B.', ['Le côté en face de l’angle droit est l’**hypoténuse** : BC.', 'Le côté en face de l’angle B est le côté **opposé** : AC.', 'Le côté qui touche l’angle B est le côté **adjacent** : AB. Cos, sin et tan utilisent ces côtés.']],
     s13: ['Cinq élèves ont comme pointures : 36, 38, 37, 42 et 37.', ['Moyenne : $36+38+37+42+37=190$, puis $190\\div5=38$.', 'Médiane : on range 36 ; 37 ; 37 ; 38 ; 42. La valeur du milieu est 37.', 'Étendue : $42-36=6$.']],
     s14: ['Un sac contient 3 boules rouges et 5 boules bleues. On tire une boule au hasard.', ['Cas possibles : toutes les boules, $3+5=8$.', 'Cas favorables (boule rouge) : 3.', 'Probabilité : $P=\\frac{3}{8}$.']],
-    s15: ['Un diagramme circulaire montre comment 40 élèves viennent au collège.', ['Le disque entier mesure 360° : c’est 100 % des élèves.', 'Le secteur « vélo » mesure 90° : $\\frac{90}{360}=\\frac{1}{4}=25\\,\\%$.', 'Un quart de 40 élèves, c’est $40\\div4=10$ élèves.']],
+    s15: ['Un diagramme circulaire montre comment 40 élèves viennent au collège.', ['Le disque entier mesure 360° : c’est 100 % des élèves.', 'Le secteur « vélo » mesure 90°. Sa part du disque : $\\frac{90}{360}=\\frac{1}{4}=25\\,\\%$', 'Un quart de 40 élèves, c’est $40\\div4=10$ élèves.']],
     r1: ['Pourquoi 0,5 est-il plus grand que 0,45 ?', ['0,5 a 5 **dixièmes** et rien dans les centièmes.', '0,45 a 4 dixièmes et 5 **centièmes**.', 'On compare d’abord les dixièmes : 5 est plus grand que 4, donc 0,5 est plus grand que 0,45.']],
     r2: ['Comment calculer $7\\times8$ si on a oublié la table de 8 ?', ['On sait multiplier par 10 : $7\\times10=70$.', 'Il y a 2 de trop : on retire $7\\times2=14$.', '$70-14=56$, donc $7\\times8=56$.']],
     r3: ['Léa achète 1 cahier à 3 € et 4 stylos à 5 € l’unité. Combien paie-t-elle ?', ['Les 4 stylos coûtent $4\\times5=20$ € : la multiplication passe en premier.', 'Puis on ajoute le cahier : $3+20=23$ €.', 'On écrit $3+4\\times5=23$. Avec des parenthèses, $(3+4)\\times5=35$ : ce n’est pas le même calcul.']],
@@ -4789,8 +4790,30 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     h += '<p class="small muted" style="margin:0">' + rich('Quand la division ne tombe pas juste (par exemple 10 min : $10\\div60=0,1666\\ldots$), on arrondit, ou on garde les minutes.') + '</p>';
     return h + '</section>';
   }
+
+  /* Optionnel (s15) : construire un diagramme circulaire */
+  var PB_N = ['Vélo', 'Marche', 'Bus', 'Voiture'], PB_K = ['a', 'b', 'c', 'd'];
+  function pbRow(label, f, v) {
+    return '<div class="ctl"><span class="lab">' + label + '</span><button type="button" class="btn alt small" data-act="w-adj" data-w="pb" data-f="' + f + '" data-d="-2" data-min="2" data-max="30"' + (v <= 2 ? ' disabled' : '') + ' aria-label="Moins">−</button><span class="val" aria-live="polite">' + v + '</span><button type="button" class="btn alt small" data-act="w-adj" data-w="pb" data-f="' + f + '" data-d="2" data-min="2" data-max="30"' + (v >= 30 ? ' disabled' : '') + ' aria-label="Plus">+</button></div>';
+  }
+  function pieBuildCard() {
+    var open = !!ui.pbOpen, h = '<section class="card" aria-labelledby="pb-t" style="border-style:dashed"><div class="row"><h2 id="pb-t" class="grow" style="margin:0;font-size:1.05rem">Optionnel : construire un diagramme circulaire</h2><button type="button" class="btn quiet small" data-act="pb-toggle" aria-expanded="' + open + '">' + (open ? 'Fermer' : 'Besoin d’aide ? Ouvrir') + '</button></div>';
+    if (!open) return h + '<p class="small muted" style="margin:0">Comment passer d’un tableau d’effectifs à un diagramme tracé au rapporteur.</p></section>';
+    var w = ui.w.pb || (ui.w.pb = { a: 10, b: 20, c: 6, d: 4 }), vals = PB_K.map(function (k) { return w[k]; }), tot = vals.reduce(function (x, y) { return x + y; }, 0), u = 360 / tot, exact = Math.abs(u - Math.round(u * 100) / 100) < 1e-9 && tot > 0;
+    var uTxt = String(Math.round(u * 100) / 100).replace('.', ','), angs = vals.map(function (v) { return Math.round(v * u); }), sum = angs.reduce(function (x, y) { return x + y; }, 0);
+    if (sum !== 360) angs[angs.indexOf(Math.max.apply(null, angs))] += 360 - sum;
+    h += '<p style="margin:0">' + rich('Un cercle entier mesure 360°. Chaque secteur reçoit une part de ces 360°, **proportionnelle à son effectif**.') + '</p>';
+    h += '<h3 style="margin:.4rem 0 0">1. Je règle les effectifs</h3>' + PB_N.map(function (n, i) { return pbRow(n, PB_K[i], vals[i]); }).join('');
+    h += '<h3 style="margin:.4rem 0 0">2. Je calcule les angles</h3><ol class="exlines"><li>' + rich('Le total : $' + vals.join('+') + '=' + tot + '$ élèves.') + '</li>';
+    h += '<li>' + rich(exact ? 'Les 360° sont partagés entre les $' + tot + '$ élèves : $360\\div' + tot + '=' + uTxt + '$ degrés par élève.' : 'Les 360° sont partagés entre les $' + tot + '$ élèves : $360\\div' + tot + '\\approx' + uTxt + '$ degrés par élève (on arrondit au degré près).') + '</li>';
+    h += '<li class="last">Chaque angle = effectif × degrés par élève.</li></ol>';
+    h += tbl('Calcul des angles', '<tr><th scope="col">Catégorie</th><th scope="col">Effectif</th><th scope="col">Calcul</th><th scope="col">Angle</th></tr>' + PB_N.map(function (n, i) { return '<tr><th scope="row">' + n + '</th><td>' + vals[i] + '</td><td>' + vals[i] + ' × ' + uTxt + '</td><td><strong>' + angs[i] + '°</strong></td></tr>'; }).join('') + '<tr><th scope="row">Total</th><td>' + tot + '</td><td></td><td><strong>360°</strong></td></tr>');
+    h += '<h3 style="margin:.4rem 0 0">3. Je trace</h3><ol class="exlines"><li>Je trace un cercle au compas et un rayon vertical.</li><li>Avec le rapporteur, je mesure le premier angle à partir de ce rayon et je trace le deuxième rayon.</li><li>Je repars de ce rayon pour le secteur suivant, et ainsi de suite.</li><li class="last">Je vérifie : le dernier secteur doit retomber exactement sur le premier rayon (somme = 360°).</li></ol>';
+    h += '<figure class="fig">' + E.pieSVG(PB_N.map(function (n, i) { return { l: n, deg: angs[i] }; })) + '</figure>';
+    return h + '</section>';
+  }
   function manipCard(sq, st, letter) {
-    return '<section class="card" aria-labelledby="mp-t"><div class="row"><h2 id="mp-t" class="grow" style="margin:0">' + letter + '. Je manipule</h2>' + (st.cpa ? pill('good', 'Fait') : pill('off', 'À faire')) + '</div>' + (sq.id === 's5' ? balIntro() : '') + modeHTML(sq.id) + '' + widgetHTML(sq.id) + (sq.id === 's3' ? '</section>' + timeConvCard() + '<section class="card" style="border:0;padding:0;box-shadow:none;background:none">' : '') + (function () { var pg = labProgress(sq.id), full = pg.total === 0 || pg.done === pg.total; return '<div class="row end"><button type="button" class="btn' + (full || st.cpa ? '' : ' quiet') + '" data-act="cpa-done">' + (st.cpa ? 'J’ai tout vu' : full ? 'J’ai compris, continuer' : 'Continuer sans finir les défis') + '</button></div></section>'; })();
+    return '<section class="card" aria-labelledby="mp-t"><div class="row"><h2 id="mp-t" class="grow" style="margin:0">' + letter + '. Je manipule</h2>' + (st.cpa ? pill('good', 'Fait') : pill('off', 'À faire')) + '</div>' + (sq.id === 's5' ? balIntro() : '') + modeHTML(sq.id) + '' + widgetHTML(sq.id) + ((sq.id === 's3' || sq.id === 's15') ? '</section>' + (sq.id === 's3' ? timeConvCard() : pieBuildCard()) + '<section class="card" style="border:0;padding:0;box-shadow:none;background:none">' : '') + (function () { var pg = labProgress(sq.id), full = pg.total === 0 || pg.done === pg.total; return '<div class="row end"><button type="button" class="btn' + (full || st.cpa ? '' : ' quiet') + '" data-act="cpa-done">' + (st.cpa ? 'J’ai tout vu' : full ? 'J’ai compris, continuer' : 'Continuer sans finir les défis') + '</button></div></section>'; })();
   }
   function exampleCard(sq, st, letter, seen) {
     var ex = E.EXAMPLES && E.EXAMPLES[sq.id], exo = ex ? null : E.buildSet(sq.id, variant() === 'easy' ? 'std' : 'easy')[0];
@@ -5311,6 +5334,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       case 'fb-open': var fj = jalons().filter(function (x) { return x.id === d.id; })[0]; if (fj && FORM.url) { S.fb = S.fb || {}; S.fb[fj.id] = true; save(); try { window.open(formLink(fj), '_blank', 'noopener'); } catch (e) { location.href = formLink(fj); } toast('Merci ! Le questionnaire s’ouvre dans un nouvel onglet.'); render(); } break;
       case 'coach-send': S.coachSent = today(); save(); try { window.open(coachLink(), '_blank', 'noopener'); } catch (e) { location.href = coachLink(); } toast('Le formulaire s’ouvre : relis ton message, ajoute ta question et ton e-mail, puis envoie.'); break;
       case 'fb-later': ui.fbHide = true; render(); break;
+      case 'pb-toggle': ui.pbOpen = !ui.pbOpen; render(); break;
       case 'tc-toggle': ui.tcOpen = !ui.tcOpen; render(); break;
       case 'lc-short': S.lcShort = !S.lcShort; save(); render(); break;
       case 'ex-replay': st = seqState(ui.view.split('-')[1]); st.exReplay = true; st.exStep = 0; save(); render(); break;
