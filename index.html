@@ -3597,6 +3597,47 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     ['Un diagramme circulaire représente tout le groupe par un disque. Le tour complet mesure 360 degrés.', 'Le disque entier est colorié : c’est tous les élèves, 100 %.'],
     ['Pour savoir quelle part du disque représente le secteur, on compare son angle à l’angle total.', 'Le secteur bleu est une partie du disque : 90 sur 360.'],
     ['Un quart du disque correspond à un quart des élèves, soit 25 %. On vérifie : $4\\times25\\,\\%=100\\,\\%$.', '90 degrés, c’est un angle droit : un quart de tour.']], scene: XS('s15') };
+
+  E.EXAMPLES.r1 = { prompt: 'Pourquoi 0,5 est-il plus grand que 0,45 ?', lines: ['0,5 a 5 **dixièmes** et rien dans les centièmes.', '0,45 a 4 dixièmes et 5 **centièmes**.', 'On compare d’abord les dixièmes : 5 est plus grand que 4, donc 0,5 est plus grand que 0,45.'], why: [
+    ['Chaque chiffre a une colonne : le premier après la virgule compte les dixièmes. Dans 0,5, il y a un 5 dans cette colonne.', 'Dans le tableau, le 5 est dans la colonne « dixièmes ».'],
+    ['Dans 0,45, le 4 est dans les dixièmes et le 5 est dans la colonne suivante, les centièmes : il vaut dix fois moins.', 'Ne lis pas « quarante-cinq » : lis 4 dixièmes et 5 centièmes.'],
+    ['On compare toujours colonne par colonne, de la gauche vers la droite. La première colonne différente décide.', '5 dixièmes contre 4 dixièmes : 5 l’emporte, on n’a pas besoin de regarder plus loin.']], scene: function (p) { return E.exScene.r1(p); } };
+  E.EXAMPLES.r2 = { prompt: 'Calcule $7\\times8$ si tu as oublié la table de 8.', lines: ['Je connais $7\\times10=70$ : c’est facile.', 'Mais 8 est plus petit que 10 de 2 : il y a 2 groupes de 7 de trop, soit $7\\times2=14$.', 'Je retire : $70-14=56$. Donc $7\\times8=56$.'], why: [
+    ['Multiplier par 10 est simple : on ajoute un zéro. On part donc d’un calcul sûr.', 'Dans le dessin, la case du milieu est le calcul facile.'],
+    ['On a calculé 10 groupes de 7, mais on en voulait 8 : on a pris 2 groupes de trop.', '10 moins 8, ça fait 2 : on enlève 2 groupes de 7.'],
+    ['On enlève ce qu’on avait en trop : 70 moins 14.', 'Vérification par la table de 7 : 7, 14, 21, 28, 35, 42, 49, 56 : le huitième est bien 56.']], scene: function (p) { return E.exScene.r2(p); } };
+  E.EXAMPLES.r3 = { prompt: 'Calcule $3+4\\times5$, puis $(3+4)\\times5$.', lines: ['Sans parenthèses, la multiplication passe d’abord : $4\\times5=20$.', 'Puis j’additionne : $3+20=23$.', 'Avec des parenthèses, on calcule d’abord dedans : $(3+4)\\times5=7\\times5=35$.'], why: [
+    ['Il y a une règle de priorité : × et ÷ se calculent avant + et −, même si l’addition est écrite en premier.', 'Pense à des achats : 4 stylos à 5 € coûtent 20 €, puis on ajoute le cahier à 3 €.'],
+    ['Après la multiplication, il ne reste qu’une addition à faire.', 'C’est le total de l’histoire de Léa : 23 €.'],
+    ['Les parenthèses obligent à calculer d’abord ce qu’elles contiennent. Le même calcul avec ou sans parenthèses donne deux résultats différents.', 'Tom a 7 articles à 5 € : $7\\times5=35$.']], scene: function (p) { return E.exScene.r3(p); } };
+  E.EXAMPLES.r4 = { prompt: 'Il fait −3 °C le matin. L’après-midi, la température monte de 8 °C. Quelle température fait-il ?', lines: ['Je place −3 sur la droite graduée : c’est le départ.', 'Monter de 8, c’est avancer de 8 vers la droite.', 'J’arrive à 5 : $-3+8=5$ °C.'], why: [
+    ['Les nombres négatifs sont à gauche de zéro. −3 est trois pas à gauche de 0.', 'Le point bleu est sur la graduation −3.'],
+    ['Additionner un nombre positif, c’est avancer vers la droite, vers les nombres plus grands. 8 pas.', 'La flèche montre le déplacement de 8 pas.'],
+    ['On compte : −3 à 0, 3 pas ; il en reste 5 pour arriver à 5.', 'Vérification : 5 − 8 = −3, on retombe sur le départ.']], scene: function (p) { return E.exScene.r4(p); } };
+  E.EXAMPLES.r5 = { prompt: 'Une pizza est coupée en 2 parts, une autre pizza identique en 4 parts. Compare une part de la première et deux parts de la seconde.', lines: ['Première pizza : 1 part sur 2 est colorée, c’est $\\frac{1}{2}$.', 'Seconde pizza : 2 parts sur 4 sont colorées, c’est $\\frac{2}{4}$.', 'La partie colorée a la même longueur : $\\frac{1}{2}=\\frac{2}{4}$.'], why: [
+    ['Le nombre du bas dit en combien de parts égales on coupe, le nombre du haut combien on en prend.', 'Sur la barre du haut : 2 parts, 1 colorée.'],
+    ['On coupe la seconde barre en parts plus petites : il en faut 2 pour couvrir la même longueur.', 'Compte les parts colorées de la barre du bas : 2 sur 4.'],
+    ['Les deux barres colorées ont la même longueur : même quantité, deux écritures différentes.', 'Pour passer de 1/2 à 2/4, on a multiplié le haut et le bas par 2.']], scene: function (p) { return E.exScene.r5(p); } };
+  E.EXAMPLES.r6 = { prompt: 'Un film dure 1 h 30. Combien de minutes cela fait-il ?', lines: ['1 heure, c’est 60 minutes.', 'J’ajoute les 30 minutes : $60+30=90$.', 'Le film dure 90 minutes.'], why: [
+    ['L’heure ne se compte pas par 100 mais par 60 : un tour d’horloge dure 60 minutes.', 'La grande case du dessin vaut 60 minutes.'],
+    ['Il reste les 30 minutes qui s’ajoutent à l’heure complète.', 'Sur le dessin, la petite case est la moitié de la grande.'],
+    ['Mettre bout à bout les deux cases donne le total : 90 minutes.', 'Et 1 h 30, c’est 1,5 h : 30 minutes sont la moitié d’une heure.']], scene: function (p) { return E.exScene.r6(p); } };
+  E.EXAMPLES.r7 = { prompt: 'Une feuille est pliée en deux, 4 fois de suite. À chaque pli, le nombre de couches double. Combien de couches obtient-on ?', lines: ['Au départ, 1 couche. Après 1 pli : 2. Après 2 plis : 4.', 'Après 4 plis, on a multiplié 4 fois par 2 : $2\\times2\\times2\\times2=16$.', 'On l’écrit $2^{4}$ : la base 2, l’exposant 4. Résultat : 16 couches.'], why: [
+    ['Plier en deux, c’est mettre une moitié sur l’autre : le nombre de couches double.', 'Sur le dessin, chaque tas est deux fois plus haut que le précédent.'],
+    ['Quatre plis, c’est quatre doublements de suite : on multiplie par 2 quatre fois.', 'Compte les facteurs 2 : il y en a quatre.'],
+    ['Une puissance est une multiplication répétée. L’exposant dit combien de fois on écrit la base.', '$2^{4}$ veut dire $2\\times2\\times2\\times2$, pas $2\\times4$.']], scene: function (p) { return E.exScene.r7(p); } };
+  E.EXAMPLES.r8 = { prompt: 'Un carré a une aire de 36 cm². Quelle est la longueur de son côté ?', lines: ['L’aire d’un carré est côté × côté. Je cherche un nombre qui, multiplié par lui-même, donne 36.', '$6\\times6=36$, donc le côté mesure 6 cm.', 'On l’écrit $\\sqrt{36}=6$ : la racine carrée donne le côté quand on connaît l’aire.'], why: [
+    ['Dans un carré, les quatre côtés sont égaux : l’aire est donc un nombre multiplié par lui-même.', 'Le dessin montre un carré vide : on connaît l’aire, pas le côté.'],
+    ['On essaie des nombres : 5 × 5 = 25 (trop petit), 7 × 7 = 49 (trop grand), 6 × 6 = 36.', 'Le carré se remplit : 6 carreaux sur 6.'],
+    ['La racine carrée défait le carré : elle retrouve le nombre qui, multiplié par lui-même, donne 36.', 'Elle est toujours positive : une longueur ne peut pas être négative.']], scene: function (p) { return E.exScene.r8(p); } };
+  E.EXAMPLES.r9 = { prompt: 'Un jardin rectangulaire mesure 8 m sur 5 m. Quelle longueur de clôture, et quelle surface de gazon ?', lines: ['La clôture suit le tour : $2\\times(8+5)=26$ m. C’est le périmètre.', 'Le gazon couvre la surface : $8\\times5=40$ m². C’est l’aire.', 'Le périmètre se mesure en mètres, l’aire en mètres carrés.'], why: [
+    ['Le tour du jardin comprend deux longueurs et deux largeurs. On additionne puis on double.', 'Le trait orange suit le bord du rectangle.'],
+    ['Pour la surface, on compte les carrés de 1 m² : 8 sur chaque ligne, 5 lignes.', 'Les carrés se colorient : il y en a 40.'],
+    ['Un mètre mesure une longueur, un mètre carré mesure une surface : ce sont deux grandeurs différentes.', 'Une clôture se compte en mètres, du gazon en mètres carrés.']], scene: function (p) { return E.exScene.r9(p); } };
+  E.EXAMPLES.r10 = { prompt: '3 kg de pommes coûtent 7,50 €. Combien coûtent 5 kg ?', lines: ['Je cherche le prix d’un kilo : $7,5\\div3=2,5$ €. C’est le coefficient.', 'Pour 5 kg, je multiplie par le même coefficient : $5\\times2,5$.', '$5\\times2,5=12,5$ €.'], why: [
+    ['Dans une situation proportionnelle, un prix d’un kilo ne change pas. On le trouve en partageant 7,50 € entre 3 kg.', 'La flèche × 2,5 va des kilos aux euros.'],
+    ['Pour passer de la ligne des kilos à la ligne des euros, on multiplie toujours par le même nombre.', 'La même flèche × 2,5 sert pour 3 kg et pour 5 kg.'],
+    ['5 kg coûtent 5 fois le prix d’un kilo : 5 × 2,5.', 'Vérifie : 12,5 ÷ 5 = 2,5, on retrouve bien le coefficient.']], scene: function (p) { return E.exScene.r10(p); } };
 })((typeof window !== 'undefined' ? window : globalThis).Engine);
 
 /* Schémas des leçons : un dessin pour chaque idée. */
@@ -3786,16 +3827,17 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     var g = E.graphSVG(2, 1), add = '';
     if (p >= 1) add += '<line x1="256" y1="256" x2="256" y2="116" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 5"/>';
     if (p >= 2) add += '<line x1="256" y1="116" x2="52" y2="116" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="256" cy="116" r="9" fill="none" stroke="var(--warn)" stroke-width="3.5"/><text class="svgtxt a" x="268" y="106">(3 ; 7)</text>';
+    if (p >= 3) add += '<text class="svgtxt a" x="60" y="100">f(3) = 7</text>';
     return g.replace('</svg>', add + '</svg>');
   };
   E.exScene.s10 = function (p) {
     return E.triSVG({ v: 3, t: 'a = 3' }, { v: 4, t: 'b = 4' }, { t: p === 0 ? '' : p === 1 ? 'c : le plus long côté' : p === 2 ? 'c² = 25' : 'c = 5' });
   };
   E.exScene.s11 = function (p) {
-    return E.thalesSVG(1 / 3, { am: 'AM = 2', mb: 'MB = 4', an: '', nc: '', mn: p >= 3 ? 'MN = 3' : 'MN = ?', bc: 'BC = 9' });
+    return E.thalesSVG(1 / 3, { am: 'AM = 2', mb: 'MB = 4', an: '', nc: '', mn: p >= 3 ? 'MN = 3' : 'MN = ?', bc: 'BC = 9' }).replace('</svg>', (p >= 2 ? '<text class="svgtxt a" x="300" y="60">AM / AB = 2 / 6 = 1 / 3</text>' : '') + (p >= 3 ? '<text class="svgtxt a" x="300" y="84">MN = 9 × 1/3 = 3</text>' : '') + '</svg>');
   };
   E.exScene.s12 = function (p) {
-    return E.triSVG({ v: 3, t: p >= 1 ? 'AB = 3 (adjacent)' : 'AB = 3' }, { v: 4, t: 'AC = 4' }, { t: p >= 1 ? 'BC = 5 (hypoténuse)' : 'BC = 5' }, { angle: true });
+    return E.triSVG({ v: 3, t: p >= 1 ? 'AB = 3 (adjacent)' : 'AB = 3' }, { v: 4, t: 'AC = 4' }, { t: p >= 1 ? 'BC = 5 (hypoténuse)' : 'BC = 5' }, { angle: true }).replace('</svg>', (p >= 2 ? '<text class="svgtxt a" x="230" y="60">cos B = adjacent / hypoténuse</text>' : '') + (p >= 3 ? '<text class="svgtxt a" x="230" y="88">cos B = 3 / 5 = 0,6</text>' : '') + '</svg>');
   };
   E.exScene.s13 = function (p) {
     var v = [4, 6, 8, 10, 12], s = open(600, 210, 'Cinq valeurs : 4, 6, 8, 10, 12. Leur somme est 40, la moyenne est 8.'), i;
@@ -3804,9 +3846,106 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     if (p >= 3) s += '<line x1="50" y1="' + (186 - 8 * 12) + '" x2="570" y2="' + (186 - 8 * 12) + '" stroke="var(--warn)" stroke-width="3" stroke-dasharray="8 5"/>' + T(572, 186 - 8 * 12 - 6, 'moyenne 8', 'a sm', 'end');
     return s + '</svg>';
   };
-  E.exScene.s14 = function (p) { return E.urnSVG(2, 6, 0); };
+  E.exScene.s14 = function (p) {
+    var s = open(560, 200, 'Un sac de 8 boules dont 2 rouges et 6 bleues. Probabilité de tirer une rouge : 2 sur 8.'), i;
+    for (i = 0; i < 8; i++) { var red = i < 2; s += '<circle cx="' + (60 + i * 62) + '" cy="80" r="24" fill="' + (red ? '#d64545' : '#2f5fd0') + '" stroke="#1b2333" stroke-width="2"/>' + T(60 + i * 62, 88, red ? 'R' : 'B', '', 'middle').replace('class="svgtxt"', 'class="svgtxt" style="fill:#fff;font-weight:700"'); if (p >= 3 && red) s += '<circle cx="' + (60 + i * 62) + '" cy="80" r="31" fill="none" stroke="var(--warn)" stroke-width="3.5"/>'; }
+    if (p >= 1) s += brace(30, 530, 130, true) + T(280, 166, '8 boules en tout : cas possibles', 'a', 'middle');
+    if (p >= 2) s += T(280, 28, '2 boules rouges : cas favorables', 'a', 'middle');
+    if (p >= 3) s += T(280, 196, 'P(rouge) = 2 / 8 = 1 / 4', 'a', 'middle');
+    return s + '</svg>';
+  };
   E.exScene.s15 = function (p) {
-    return p <= 1 ? E.pieSVG([{ l: 'Tous les élèves', deg: 360 }]) : E.pieSVG([{ l: 'Vélo', deg: 90 }, { l: 'Autres', deg: 270 }]);
+    return (p <= 1 ? E.pieSVG([{ l: 'Tous les élèves', deg: 360 }]) : E.pieSVG([{ l: 'Vélo', deg: 90 }, { l: 'Autres', deg: 270 }])).replace('</svg>', (p >= 2 ? '<text class="svgtxt a" x="280" y="220">90 / 360 = 1 / 4</text>' : '') + (p >= 3 ? '<text class="svgtxt a" x="280" y="244">1 / 4 = 25 %</text>' : '') + '</svg>');
+  };
+
+  /* Scènes des exemples de révision */
+  E.exScene.r1 = function (p) {
+    var s = open(560, 230, 'Tableau de numération : 0,5 a 5 dixièmes ; 0,45 a 4 dixièmes et 5 centièmes. On compare les dixièmes : 5 est plus grand que 4.'), cols = ['unités', 'dixièmes', 'centièmes'], rows = [['0', '5', ''], ['0', '4', '5']], i, j;
+    for (j = 0; j < 3; j++) s += T(150 + j * 120 + 50, 30, cols[j], 'sm', 'middle');
+    for (i = 0; i < 2; i++) {
+      if (i === 1 && p < 2) continue;
+      s += T(20, 90 + i * 60, i ? '0,45' : '0,5', '');
+      for (j = 0; j < 3; j++) s += Rc(150 + j * 120, 60 + i * 60, 100, 50, j === 1 && (p >= 1) ? 'on' : '') + T(200 + j * 120, 94 + i * 60, rows[i][j], j === 1 && p >= 1 ? 'on' : '', 'middle');
+    }
+    if (p >= 3) s += T(280, 200, '5 dixièmes > 4 dixièmes, donc 0,5 > 0,45', 'a', 'middle');
+    return s + '</svg>';
+  };
+  E.exScene.r2 = function (p) {
+    var s = open(600, 170, 'Pour calculer 7 fois 8 : 7 fois 10 vaut 70, on retire 7 fois 2 égale 14, il reste 56.'), b = [['7 × 8 = ?', 20, p >= 3 ? '' : 'on', 150], ['7 × 10 = 70', 215, p >= 1 ? 'on' : '', 170], ['70 − 14 = 56', 420, p >= 3 ? 'on' : '', 160]];
+    s += Rc(b[0][1], 40, b[0][3], 56, b[0][2], 8) + T(b[0][1] + 75, 76, b[0][0], b[0][2], 'middle');
+    if (p >= 1) s += Rc(b[1][1], 40, b[1][3], 56, 'on', 8) + T(b[1][1] + 85, 76, b[1][0], 'on', 'middle') + arrow(172, 210, 68);
+    if (p >= 2) s += T(300, 130, 'Il y a 2 groupes de trop : 7 × 2 = 14', 'a sm', 'middle');
+    if (p >= 3) s += Rc(b[2][1], 40, b[2][3], 56, 'on', 8) + T(b[2][1] + 80, 76, b[2][0], 'on', 'middle') + arrow(390, 415, 68);
+    return s + '</svg>';
+  };
+  E.exScene.r3 = function (p) {
+    var s = open(600, 210, 'Sans parenthèses, 3 plus 4 fois 5 vaut 23. Avec parenthèses, 3 plus 4 entre parenthèses fois 5 vaut 35.');
+    s += T(150, 34, '3 + 4 × 5', 'a', 'middle');
+    if (p >= 1) s += '<path class="tick" fill="none" d="M 150 48 V 56 H 190 V 48"/>' + T(170, 78, '① d’abord : 4 × 5 = 20', 'sm', 'middle');
+    if (p >= 2) s += T(150, 118, '= 3 + 20 = 23', 'on', 'middle');
+    s += '<line x1="300" y1="14" x2="300" y2="196" stroke="var(--line)" stroke-width="1.5"/>';
+    if (p >= 3) s += T(450, 34, '(3 + 4) × 5', 'a', 'middle') + '<path class="tick" fill="none" d="M 420 48 V 56 H 470 V 48"/>' + T(445, 78, '① d’abord : 3 + 4 = 7', 'sm', 'middle') + T(450, 118, '= 7 × 5 = 35', 'on', 'middle') + T(450, 170, 'Les parenthèses changent le résultat', 'sm', 'middle');
+    return s + '</svg>';
+  };
+  E.exScene.r4 = function (p) {
+    var s = open(560, 150, 'Droite graduée de moins 5 à 10. On part de moins 3 et on avance de 8 pour arriver à 5.'), i, X = function (v) { return 30 + (v + 5) * 33; };
+    s += '<line class="tick" x1="' + X(-5) + '" y1="90" x2="' + X(10) + '" y2="90"/>';
+    for (i = -5; i <= 10; i++) s += '<line class="tick" x1="' + X(i) + '" y1="84" x2="' + X(i) + '" y2="96"/>' + T(X(i), 116, i < 0 ? '−' + (-i) : i, 'sm', 'middle');
+    if (p >= 1) s += '<circle cx="' + X(-3) + '" cy="90" r="7" fill="var(--accent)"/>' + T(X(-3), 142, 'départ −3', 'a', 'middle');
+    if (p >= 2) s += '<path class="tick" fill="none" d="M ' + X(-3) + ' 76 Q ' + ((X(-3) + X(5)) / 2) + ' 20 ' + (X(5) - 4) + ' 74"/>' + T((X(-3) + X(5)) / 2, 40, '+ 8 (vers la droite)', 'w', 'middle');
+    if (p >= 3) s += '<circle cx="' + X(5) + '" cy="90" r="7" fill="var(--warn)"/>' + T(X(5), 142, 'arrivée 5', 'w', 'middle');
+    return s + '</svg>';
+  };
+  E.exScene.r5 = function (p) {
+    var s = open(560, 170, 'Deux barres égales : la première en 2 parts dont 1 colorée, la seconde en 4 parts dont 2 colorées. Un demi égale deux quarts.'), i;
+    if (p >= 1) { for (i = 0; i < 2; i++) s += Rc(120 + i * 150, 30, 150, 44, i < 1 ? 'on' : ''); s += T(20, 60, '1/2', 'a'); }
+    else s += T(30, 60, 'Deux pizzas identiques, coupées différemment', '');
+    if (p >= 2) { for (i = 0; i < 4; i++) s += Rc(120 + i * 75, 100, 75, 44, i < 2 ? 'on' : ''); s += T(20, 130, '2/4', 'a'); }
+    if (p >= 3) s += T(430, 128, '= même part', 'w') + T(430, 60, '= même part', 'w');
+    return s + '</svg>';
+  };
+  E.exScene.r6 = function (p) {
+    var s = open(600, 150, 'Une barre de 90 minutes : 60 minutes pour 1 heure, puis 30 minutes.');
+    if (p >= 1) s += Rc(30, 40, 360, 50, 'on') + T(210, 72, '1 h = 60 min', 'on', 'middle');
+    if (p >= 2) s += Rc(390, 40, 180, 50, '') + T(480, 72, '30 min', '', 'middle');
+    if (p >= 3) s += brace(30, 570, 108, true) + T(300, 138, '1 h 30 min = 90 min', 'a', 'middle');
+    if (p === 0) s += T(30, 72, 'Un film dure 1 h 30', '');
+    return s + '</svg>';
+  };
+  E.exScene.r7 = function (p) {
+    var s = open(600, 200, 'Une feuille pliée : 1, 2, 4, 8 puis 16 couches après 0, 1, 2, 3 puis 4 plis.'), L = [1, 2, 4, 8, 16], n = p === 0 ? 0 : p === 1 ? 3 : 5, k, i;
+    for (k = 0; k < n; k++) {
+      var x = 24 + k * 114, lay = Math.min(L[k], 8), step = (L[k] > 8 ? 128 : 8 * L[k]) / lay;
+      for (i = 0; i < lay; i++) s += Rc(x, 138 - (i + 1) * step, 78, step - 1, k === 4 ? 'on' : '', 2);
+      s += T(x + 39, 160, k + (k > 1 ? ' plis' : ' pli'), '', 'middle') + T(x + 39, 180, L[k] + ' couche' + (L[k] > 1 ? 's' : ''), k === 4 ? 'a' : 'a sm', 'middle');
+    }
+    if (p >= 3) s += T(300, 20, '2 × 2 × 2 × 2 = 2⁴ = 16', 'a', 'middle');
+    return s + '</svg>';
+  };
+  E.exScene.r8 = function (p) {
+    var s = open(560, 220, 'Un carré d’aire 36 : côté fois côté égale 36, donc le côté mesure 6, racine carrée de 36.'), i, j;
+    if (p < 2) s += Rc(40, 20, 168, 168, '') + T(124, 112, 'aire 36 cm²', 'a', 'middle') + T(250, 100, 'côté × côté = 36', '') + (p >= 1 ? T(250, 140, 'côté = ? cm', 'a') : '');
+    else for (i = 0; i < 6; i++) for (j = 0; j < 6; j++) s += Rc(40 + j * 28, 20 + i * 28, 28, 28, 'on');
+    if (p >= 2) s += brace0f(40, 208, 196) + T(124, 214, 'côté : 6', 'sm', 'middle') + T(250, 100, '6 × 6 = 36', 'a');
+    if (p >= 3) s += T(250, 140, 'côté = √36 = 6', 'a');
+    return s + '</svg>';
+  };
+  E.exScene.r9 = function (p) {
+    var s = open(560, 240, 'Un rectangle de 8 sur 5 : le tour mesure 26, la surface compte 40 carreaux.'), i, j;
+    for (i = 0; i < 5; i++) for (j = 0; j < 8; j++) s += Rc(30 + j * 30, 30 + i * 30, 30, 30, p >= 2 ? 'on' : '');
+    s += T(150, 20, '8 m', 'sm', 'middle') + T(278, 110, '5 m', 'sm');
+    if (p >= 1) s += '<rect x="30" y="30" width="240" height="150" fill="none" stroke="var(--warn)" stroke-width="5"/>' + T(330, 70, 'Tour : 2 × (8 + 5) = 26 m', 'a');
+    if (p >= 2) s += T(330, 110, 'Surface : 8 × 5 = 40 m²', 'a');
+    if (p >= 3) s += T(330, 160, 'Mètres pour le tour,', 'sm') + T(330, 182, 'mètres carrés pour la surface', 'sm');
+    return s + '</svg>';
+  };
+  E.exScene.r10 = function (p) {
+    var s = open(560, 200, 'Tableau : 3 kg coûtent 7,5 euros, 5 kg coûtent 12,5 euros. Coefficient 2,5.');
+    s += T(30, 54, 'kg', 'sm') + T(30, 124, '€', 'sm') + Rc(90, 30, 100, 40, '') + T(140, 57, '3', '', 'middle') + Rc(260, 30, 100, 40, '') + T(310, 57, '5', '', 'middle') + Rc(90, 100, 100, 40, p >= 1 ? 'on' : '') + T(140, 127, '7,5', p >= 1 ? 'on' : '', 'middle') + Rc(260, 100, 100, 40, p >= 3 ? 'on' : '') + T(310, 127, p >= 3 ? '12,5' : '?', p >= 3 ? 'on' : '', 'middle');
+    if (p >= 1) s += '<line class="tick" x1="140" y1="72" x2="140" y2="98"/>' + T(150, 90, '× 2,5', 'a sm');
+    if (p >= 2) s += '<line class="tick" x1="310" y1="72" x2="310" y2="98"/>' + T(320, 90, '× 2,5', 'a sm');
+    if (p >= 1) s += T(30, 180, 'Coefficient : 7,5 ÷ 3 = 2,5 € par kilo', 'a');
+    return s + '</svg>';
   };
   E.SCENE = SC;
 
@@ -4783,10 +4922,56 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     }
     return ctl + '<p style="margin:0" aria-live="polite">' + rich('$' + m + '-' + sb + '=' + res + '$') + '</p>' + repTabs('comp', w) + view;
   }
+  function decW() {
+    var w = wstate('dec', { a: 23, b: 14 }), a = w.a, b = w.b, r = b - 10, view, u = Math.min(14, Math.floor(260 / 20));
+    var ctl = adj('dec', 'a', 'Premier nombre', a, 2, 29) + adj('dec', 'b', 'Second nombre (de 11 à 19)', b, 11, 19);
+    if (w.rep === 'calcul') view = '<div class="card" style="gap:.2rem">' + rich('$$' + a + '\\times' + b + '=' + a + '\\times10+' + a + '\\times' + r + '=' + (a * 10) + '+' + (a * r) + '=' + (a * b) + '$$') + '<p class="small muted">On décompose ' + b + ' en 10 + ' + r + ' : chaque produit est facile à faire.</p></div>';
+    else if (w.rep === 'schema') view = tbl('Décomposition', '<tr><th scope="row">' + a + ' × 10</th><td>' + (a * 10) + '</td></tr><tr><th scope="row">' + a + ' × ' + r + '</th><td>' + (a * r) + '</td></tr><tr><th scope="row">Total</th><td>' + (a * b) + '</td></tr><tr><th scope="row">Vérification</th><td>' + (a * b) + ' ÷ ' + b + ' = ' + a + '</td></tr>');
+    else {
+      var W = 20 + (a * 10 + 40) > 560 ? 560 : 600, k1 = 330 * 10 / b, k2 = 330 * r / b, svg = '<svg viewBox="0 0 600 150" role="img" aria-label="Rectangle de ' + a + ' sur ' + b + ' coupé en un rectangle de ' + a + ' sur 10, aire ' + (a * 10) + ', et un de ' + a + ' sur ' + r + ', aire ' + (a * r) + '">';
+      svg += '<rect class="seg on" x="30" y="30" width="' + k1 + '" height="80" rx="4"/><rect class="seg" x="' + (30 + k1) + '" y="30" width="' + k2 + '" height="80" rx="4"/>';
+      svg += '<text class="svgtxt on" x="' + (30 + k1 / 2) + '" y="76" text-anchor="middle">' + a + ' × 10 = ' + (a * 10) + '</text><text class="svgtxt" x="' + (30 + k1 + k2 / 2) + '" y="76" text-anchor="middle">' + a + ' × ' + r + ' = ' + (a * r) + '</text><text class="svgtxt a" x="30" y="140">Total : ' + (a * 10) + ' + ' + (a * r) + ' = ' + (a * b) + '</text></svg>'; view = svg;
+    }
+    return ctl + '<p style="margin:0" aria-live="polite">' + rich('$' + a + '\\times' + b + '=' + (a * b) + '$') + '</p>' + repTabs('dec', w) + view;
+  }
+  function rsumW() {
+    var w = wstate('rs', { a: 3, b: 4 }), a = w.a, b = w.b, p = a * a, q = b * b, tot = p + q, root = Math.sqrt(tot), rr = Math.round(root * 100) / 100;
+    var ctl = adj('rs', 'a', 'Premier nombre', a, 1, 12) + adj('rs', 'b', 'Second nombre', b, 1, 12);
+    var mx = a + b, H = 150, sc = 100 / mx;
+    var svg = '<svg viewBox="0 0 600 190" role="img" aria-label="Racine de la somme égale ' + rr + ', somme des racines égale ' + mx + ' : ce sont deux nombres différents">';
+    svg += '<rect class="seg on" x="40" y="20" width="' + (rr * 440 / mx) + '" height="44"/><text class="svgtxt on" x="50" y="48">√(' + p + ' + ' + q + ') = ' + fmtc(rr) + '</text><rect class="seg" x="40" y="86" width="440" height="44"/><text class="svgtxt" x="50" y="114">√' + p + ' + √' + q + ' = ' + a + ' + ' + b + ' = ' + mx + '</text><text class="svgtxt a" x="40" y="170">Les deux longueurs ne sont pas égales.</text></svg>';
+    return ctl + '<p style="margin:0" aria-live="polite">' + rich('$\\sqrt{' + p + '+' + q + '}\\approx' + fmtc(rr) + '$') + '<br>' + rich('$\\sqrt{' + p + '}+\\sqrt{' + q + '}=' + mx + '$') + '</p>' + svg + '<p class="small muted" style="margin:0">La racine d’une somme n’est jamais la somme des racines (sauf si un des nombres est 0).</p>';
+  }
+  function discW() {
+    var w = wstate('disc', { r: 5 }), r = w.r, P = 2 * 3.14 * r, A = 3.14 * r * r, c = 10 * r > 130 ? 130 / r * 1 : 10;
+    var ctl = adj('disc', 'r', 'Rayon (cm)', r, 1, 9);
+    var R = 11 * r, svg = '<svg viewBox="0 0 600 ' + (2 * R + 50) + '" role="img" aria-label="Disque de rayon ' + r + ' : périmètre ' + fmtc(P) + ', aire ' + fmtc(A) + '"><circle cx="' + (R + 30) + '" cy="' + (R + 20) + '" r="' + R + '" fill="var(--accent-soft)" stroke="var(--warn)" stroke-width="4"/><line x1="' + (R + 30) + '" y1="' + (R + 20) + '" x2="' + (2 * R + 30) + '" y2="' + (R + 20) + '" stroke="var(--ink)" stroke-width="3"/><text class="svgtxt a sm" x="' + (R + 30 + R / 2) + '" y="' + (R + 12) + '" text-anchor="middle">r = ' + r + '</text>';
+    svg += '<text class="svgtxt a" x="' + (2 * R + 70) + '" y="' + (R - 10) + '">tour : 2 × 3,14 × ' + r + ' = ' + fmtc(P) + ' cm</text><text class="svgtxt" x="' + (2 * R + 70) + '" y="' + (R + 24) + '">surface : 3,14 × ' + r + ' × ' + r + ' = ' + fmtc(A) + ' cm²</text></svg>';
+    return ctl + '<p style="margin:0" aria-live="polite">' + rich('$P=' + fmtc(P) + '\\quad A=' + fmtc(A) + '$') + '</p>' + svg + '<p class="small muted" style="margin:0">On prend π ≈ 3,14. Le périmètre est le tour (cm), l’aire est la surface (cm²).</p>';
+  }
+  function propTestW() {
+    var w = wstate('pt', { s: 0 }), sc = [{ n: 'Prix de pommes', a: ['kg', [1, 2, 3, 4]], b: ['€', [2.5, 5, 7.5, 10]] }, { n: 'Taille d’un enfant', a: ['âge (ans)', [2, 4, 6, 8]], b: ['taille (cm)', [86, 102, 115, 128]] }][w.s], k, same = true, rows = '';
+    var ctl = adj('pt', 's', 'Situation', w.s, 0, 1, ' (' + sc.n.toLowerCase() + ')');
+    var ra = sc.a[1], rb = sc.b[1], q = rb.map(function (v, i) { return Math.round(v / ra[i] * 100) / 100; });
+    for (k = 1; k < q.length; k++) if (Math.abs(q[k] - q[0]) > 1e-9) same = false;
+    var tab = tbl('Tableau', '<tr><th scope="row">' + sc.a[0] + '</th>' + ra.map(function (v) { return '<td>' + v + '</td>'; }).join('') + '</tr><tr><th scope="row">' + sc.b[0] + '</th>' + rb.map(function (v) { return '<td>' + fmtc(v) + '</td>'; }).join('') + '</tr><tr><th scope="row">Quotient</th>' + q.map(function (v) { return '<td style="font-weight:700">' + fmtc(v) + '</td>'; }).join('') + '</tr>');
+    return ctl + tab + '<p style="margin:0" aria-live="polite">' + esc(same ? 'Le quotient est toujours le même : c’est un coefficient, la situation est proportionnelle.' : 'Les quotients sont tous différents : pas de coefficient commun, la situation n’est pas proportionnelle.') + '</p><p class="small muted" style="margin:0">Pour tester, on divise chaque valeur de la deuxième ligne par celle de la première.</p>';
+  }
   function extraManip(id) {
-    var h = { r1: ['Arrondir un nombre', 'Choisis un nombre, puis regarde sur la droite quel entier ou quel dixième est le plus proche.', roundW], r2: ['Soustraire par compensation', 'Règle les nombres : on retire un nombre rond, puis on rend ce qu’on a retiré en trop.', compW], r4: ['Soustraire, multiplier, diviser avec des signes', 'Change les nombres et l’opération : observe le signe du résultat.', signW], r5: ['Comparer deux fractions', 'Change les fractions : les deux barres sont découpées en parts de même taille pour les comparer.', cmpW], r6: ['Convertir des longueurs et des masses', 'Choisis les unités, un nombre et le sens de la conversion.', convW] }[id];
-    if (!h) return '';
-    return '<section class="card" aria-labelledby="mx-t"><h2 id="mx-t" style="margin:0">' + h[0] + '</h2><p class="muted" style="margin:0">' + h[1] + '</p><div class="lab-widget lw">' + (id === 'r2' ? labWrap('comp', h[2]) : '<div class="lw-ctl">' + h[2]() + '</div>') + '</div></section>';
+    var list = {
+      r1: [['Arrondir un nombre', 'Choisis un nombre, puis regarde sur la droite quel entier ou quel dixième est le plus proche.', roundW]],
+      r2: [['Soustraire par compensation', 'Règle les nombres : on retire un nombre rond, puis on rend ce qu’on a retiré en trop.', compW, 'comp'], ['Multiplier en décomposant', 'Un nombre entre 11 et 19 se coupe en 10 et le reste : deux calculs faciles.', decW, 'dec']],
+      r4: [['Soustraire, multiplier, diviser avec des signes', 'Change les nombres et l’opération : observe le signe du résultat.', signW]],
+      r5: [['Comparer deux fractions', 'Change les fractions : les deux barres sont découpées en parts de même taille pour les comparer.', cmpW]],
+      r6: [['Convertir des longueurs et des masses', 'Choisis les unités, un nombre et le sens de la conversion.', convW]],
+      r8: [['Racine d’une somme et somme des racines', 'Choisis deux nombres : compare √(a² + b²) à a + b.', rsumW]],
+      r9: [['Le disque : périmètre et aire', 'Change le rayon et regarde le tour et la surface.', discW]],
+      r10: [['Proportionnel ou pas ?', 'Compare deux situations : un prix et la taille d’un enfant.', propTestW]]
+    }[id];
+    if (!list) return '';
+    return list.map(function (h, k) {
+      return '<section class="card" aria-labelledby="mx-t' + k + '"><h2 id="mx-t' + k + '" style="margin:0">' + h[0] + '</h2><p class="muted" style="margin:0">' + h[1] + '</p><div class="lab-widget lw">' + (h[3] ? labWrap(h[3], h[2]) : '<div class="lw-ctl">' + h[2]() + '</div>') + '</div></section>';
+    }).join('');
   }
 
   function sqrW() {
@@ -5263,7 +5448,9 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     return h;
   }
   function revoirLecon(id) { return E.LECONS && E.LECONS[id] ? '<details class="card lecon-rappel"><summary>Revoir la leçon</summary>' + lessonCard(id) + '</details>' : ''; }
+  function rpStatic() { var m = /<svg[\s\S]*<\/svg>/.exec(protractorCard(3)); return m ? '<figure class="fig"><figcaption class="small muted">Le rapporteur : son centre sur le centre du cercle, son zéro sur le rayon, on marque 90°.</figcaption>' + m[0] + '</figure>' : ''; }
   function lessonFig(id) {
+    if (id === 's15') return '<div>' + dlgFigureRaw('s15') + rpStatic() + '</div>';
     var f = E.LECON_FIG && E.LECON_FIG[id];
     if (f) return '<figure class="fig">' + f() + '</figure>';
     return dlgFigure(id) || '';
@@ -5367,8 +5554,8 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     'Je vérifie : 90 + 180 + 54 + 36 = 360. Je colorie chaque secteur et j’écris la légende.'
   ];
   function rpPt(cx, cy, r, a) { var t = a * Math.PI / 180; return [cx + r * Math.sin(t), cy - r * Math.cos(t)]; }
-  function protractorCard() {
-    var st = ui.rp || 0, last = RP_CAP.length - 1, cx = 170, cy = 175, R = 118, Rp = 138, C = 2 * Math.PI * (R / 2), i, a0 = 0, svg;
+  function protractorCard(stIn) {
+    var st = stIn != null ? stIn : (ui.rp || 0), last = RP_CAP.length - 1, cx = 170, cy = 175, R = 118, Rp = 138, C = 2 * Math.PI * (R / 2), i, a0 = 0, svg;
     var starts = [0]; RP_A.forEach(function (a, k) { starts.push(starts[k] + a); });
     var done = st >= 7 ? 4 : Math.max(0, st - 3), cur = st >= 3 && st <= 6 ? st - 3 : -1;
     svg = '<svg viewBox="0 0 600 350" role="img" aria-label="' + esc(RP_CAP[st]) + '">';
@@ -5695,6 +5882,21 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
   /* détour */
   var DSTEPS = ['Comprendre', 'S’entraîner', 'Vérifier'];
   function dDone(ds, i) { return i === 0 ? ds.dlg.done : i === 1 ? ds.k >= 6 : ds.filled; }
+
+  function detExampleCard(id) {
+    var ex = E.EXAMPLES && E.EXAMPLES[id]; if (!ex) return '';
+    var d = (ui.dex || (ui.dex = {}))[id] || (ui.dex[id] = { p: 0, w: 0 }), tot = ex.lines.length, p = Math.min(d.p, tot);
+    var h = '<section class="card" aria-labelledby="dx-t"><div class="row"><h2 id="dx-t" class="grow" style="margin:0">Un exemple, étape par étape</h2>' + pill('off', p + ' sur ' + tot) + '</div><p class="muted" style="margin:0">Appuie sur « Étape suivante » : le dessin change à chaque étape.</p>';
+    h += '<div class="prompt cahier"><p style="margin:0">' + rich(ex.prompt) + '</p></div><figure class="fig">' + ex.scene(p) + '</figure>';
+    if (p) h += '<ol class="exlines" aria-live="polite">' + ex.lines.slice(0, p).map(function (l, k) { return '<li' + (k === p - 1 ? ' class="last"' : '') + '>' + rich(l) + '</li>'; }).join('') + '</ol>';
+    if (p) {
+      var lvl = Math.max(d.w, variant() === 'easy' ? 1 : 0), why = ex.why[p - 1];
+      if (lvl < 2) h += '<div class="row"><button type="button" class="btn quiet small" data-act="dex-why" data-id="' + id + '">' + (lvl ? 'Explique-moi autrement' : 'Je n’ai pas compris cette étape') + '</button></div>';
+      if (lvl >= 1) h += '<div class="callout info" role="status"><p style="margin:0"><strong>' + (lvl >= 2 ? 'Autrement dit :' : 'Pourquoi on fait ça :') + '</strong> ' + rich(why[Math.min(lvl, 2) - 1]) + '</p></div>';
+    }
+    h += '<div class="row end">' + (p ? '<button type="button" class="btn quiet" data-act="dex-go" data-id="' + id + '" data-d="-1">Étape précédente</button>' : '') + (p < tot ? '<button type="button" class="btn" data-act="dex-go" data-id="' + id + '" data-d="1">' + (p ? 'Étape suivante' : 'Commencer') + '</button>' : '<button type="button" class="btn quiet" data-act="dex-go" data-id="' + id + '" data-d="-9">Recommencer</button>') + '</div></section>';
+    return h;
+  }
   function viewDetour(id) {
     var det = detOf(id), ds = dstate(det), d = E.DIALOGUES[id];
     var h = '<h1 id="h1" tabindex="-1">Remise à niveau : ' + esc(det.titre) + '</h1><p>' + esc(det.intro) + '</p>';
@@ -5702,7 +5904,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       return '<li><button type="button" data-act="step" data-i="' + i + '"' + (ds.step === i ? ' aria-current="step"' : '') + '><span class="' + (dDone(ds, i) ? 'done' : '') + '">' + (i + 1) + '. ' + s + ' </span></button></li>';
     }).join('') + '</ol>';
     if (ds.step === 0) {
-      h += lessonCard(id) + '<section class="card" aria-labelledby="dl-t"><div class="row"><h2 id="dl-t" class="grow" style="margin:0">Un problème pour démarrer</h2>' + (ds.dlg.done ? pill('good', 'Fait') : pill('off', 'En cours')) + '</div><div class="prompt cahier"><p style="margin:0">' + rich(d.probleme) + '</p></div>' + sayBtn(d.probleme);
+      h += lessonCard(id) + detExampleCard(id) + '<section class="card" aria-labelledby="dl-t"><div class="row"><h2 id="dl-t" class="grow" style="margin:0">Un problème pour démarrer</h2>' + (ds.dlg.done ? pill('good', 'Fait') : pill('off', 'En cours')) + '</div><div class="prompt cahier"><p style="margin:0">' + rich(d.probleme) + '</p></div>' + sayBtn(d.probleme);
       if (ds.dlg.log.length) h += '<ul class="small" style="margin:0">' + ds.dlg.log.map(function (l) { return '<li>' + rich(l.q) + ' → <strong>' + rich(l.a) + '</strong></li>'; }).join('') + '</ul>';
       if (ui.dlgFb) h += '<div id="fb" role="status" aria-live="polite" tabindex="-1">' + ui.dlgFb + '</div>';
       if (!ds.dlg.done) {
@@ -5932,6 +6134,8 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       case 'coach-send': S.coachSent = today(); save(); try { window.open(coachLink(), '_blank', 'noopener'); } catch (e) { location.href = coachLink(); } toast('Le formulaire s’ouvre : relis ton message, ajoute ta question et ton e-mail, puis envoie.'); break;
       case 'fb-later': ui.fbHide = true; render(); break;
       case 'prio-par': ui.w.prio.p = +d.p; ui.w.prio.s = 0; render(); break;
+      case 'dex-go': var dd = (ui.dex || (ui.dex = {}))[d.id] || (ui.dex[d.id] = { p: 0, w: 0 }); dd.p = +d.d === -9 ? 0 : Math.max(0, dd.p + (+d.d)); dd.w = 0; render(); break;
+      case 'dex-why': var d2 = (ui.dex || (ui.dex = {}))[d.id] || (ui.dex[d.id] = { p: 0, w: 0 }); d2.w = Math.min(2, Math.max(d2.w, variant() === 'easy' ? 1 : 0) + 1); render(); break;
       case 'rp-go': ui.rp = +d.s; if (ui.rpTimer) { clearInterval(ui.rpTimer); ui.rpTimer = null; ui.rpPlay = false; } render(); break;
       case 'rp-play':
         if (ui.rpPlay) { clearInterval(ui.rpTimer); ui.rpTimer = null; ui.rpPlay = false; render(); break; }
