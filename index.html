@@ -3196,7 +3196,8 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
   E.DIALOGUES.r3 = dl('Léa achète 1 cahier à 3 € et 4 stylos à 5 € l’unité. Combien paie-t-elle ?', [
     st('Que paie-t-elle pour les 4 stylos ?', R('4\\times5=20') + ' €', [['9 €', '4 + 5 n’a pas de sens ici : les stylos coûtent 5 € chacun.'], ['5 €', 'Elle achète 4 stylos, pas un seul.']], 'Les 4 stylos coûtent ' + R('4\\times5=20') + ' €.'),
     st('Combien paie-t-elle en tout ?', R('3+20=23') + ' €', [['35 €', 'Le cahier ne coûte pas 5 € l’unité : est-ce que (3 + 4) × 5 représente la situation ?'], ['12 €', 'Tu as additionné 3, 4 et 5.']], 'Le total est ' + R('3+4\\times5=3+20=23') + ' €.'),
-    st('Dans ' + R('3+4\\times5') + ', quelle opération fait-on en premier ?', 'La multiplication', [['L’addition, car elle est écrite en premier', 'Reviens à l’histoire : fallait-il d’abord payer les stylos ou additionner 3 et 4 ?'], ['De gauche à droite', 'Reviens à l’histoire : ' + R('3+4') + ' a-t-il un sens ?']], 'La multiplication est prioritaire sur l’addition et la soustraction. Les parenthèses sont prioritaires sur tout.')
+    st('Dans ' + R('3+4\\times5') + ', quelle opération fait-on en premier ?', 'La multiplication', [['L’addition, car elle est écrite en premier', 'Reviens à l’histoire : fallait-il d’abord payer les stylos ou additionner 3 et 4 ?'], ['De gauche à droite', 'Reviens à l’histoire : ' + R('3+4') + ' a-t-il un sens ?']], 'La multiplication est prioritaire sur l’addition et la soustraction. Les parenthèses sont prioritaires sur tout.'),
+    st('Tom achète 3 gommes et 4 crayons, tous à 5 €. Quel calcul donne son prix ?', R('(3+4)\\times5'), [[R('3+4\\times5'), 'Ce calcul fait payer 5 € seulement les 4 derniers articles. Ici, les 7 articles coûtent 5 €.'], [R('3\\times4+5'), 'Les 3 gommes et les 4 crayons ont le même prix : 5 €.']], 'On compte d’abord les articles : ' + R('(3+4)\\times5=7\\times5=35') + ' €. Sans parenthèses, ' + R('3+4\\times5') + ' vaudrait 23 : les parenthèses changent le résultat.')
   ], 'Priorités : parenthèses, puis multiplications et divisions, puis additions et soustractions.');
   E.DIALOGUES.r4 = dl('Il fait ' + R('-3') + ' °C le matin. L’après-midi, la température monte de 8 °C. Quelle température fait-il ?', [
     st('Pour passer de ' + R('-3') + ' à 0, de combien faut-il monter ?', '3 degrés', [['−3 degrés', 'Une montée est un nombre positif de pas. Combien de pas jusqu’à 0 ?'], ['8 degrés', '8 est la montée totale. Combien en faut-il pour arriver à 0 ?']], 'De −3 à 0, il y a 3 pas.'),
@@ -3333,7 +3334,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       ['Je cherche un calcul plus simple (×10, ×2, ×5).', 'Je décompose le nombre.', 'Je vérifie avec un ordre de grandeur.'],
       'Pose bien les colonnes : unités sous unités, dizaines sous dizaines.',
       'Un calcul difficile se coupe en calculs faciles.'),
-    r3: L('Dans un calcul, certaines opérations passent **avant** les autres.',
+    r3: L('Dans un calcul, certaines opérations passent **avant** les autres, et les **parenthèses** passent avant tout.',
       [['Priorité', 'L’ordre dans lequel on calcule.'], ['Parenthèses', 'Ce qui est entre parenthèses se calcule en premier.'], ['Produit', 'Le résultat d’une multiplication.']],
       [['$$3+4\\times5=3+20=23$$', 'La multiplication passe avant l’addition.'], ['$$(3+4)\\times5=7\\times5=35$$', 'Les parenthèses passent avant tout.']],
       ['Je calcule d’abord les parenthèses.', 'Puis les multiplications et les divisions.', 'Enfin les additions et les soustractions, de gauche à droite.'],
@@ -3383,7 +3384,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     s15: ['Un diagramme circulaire montre comment 40 élèves viennent au collège.', ['Le disque entier mesure 360° : c’est 100 % des élèves.', 'Le secteur « vélo » mesure 90°. Sa part du disque : $\\frac{90}{360}=\\frac{1}{4}=25\\,\\%$', 'Un quart de 40 élèves, c’est $40\\div4=10$ élèves.']],
     r1: ['Pourquoi 0,5 est-il plus grand que 0,45 ?', ['0,5 a 5 **dixièmes** et rien dans les centièmes.', '0,45 a 4 dixièmes et 5 **centièmes**.', 'On compare d’abord les dixièmes : 5 est plus grand que 4, donc 0,5 est plus grand que 0,45.']],
     r2: ['Comment calculer $7\\times8$ si on a oublié la table de 8 ?', ['On sait multiplier par 10 : $7\\times10=70$.', 'Il y a 2 de trop : on retire $7\\times2=14$.', '$70-14=56$, donc $7\\times8=56$.']],
-    r3: ['Léa achète 1 cahier à 3 € et 4 stylos à 5 € l’unité. Combien paie-t-elle ?', ['Les 4 stylos coûtent $4\\times5=20$ € : la multiplication passe en premier.', 'Puis on ajoute le cahier : $3+20=23$ €.', 'On écrit $3+4\\times5=23$. Avec des parenthèses, $(3+4)\\times5=35$ : ce n’est pas le même calcul.']],
+    r3: ['Léa achète 1 cahier à 3 € et 4 stylos à 5 € l’unité. Tom achète 3 gommes et 4 crayons, tous à 5 € l’unité. Combien paient-ils ?', ['Léa : les 4 stylos coûtent $4\\times5=20$ €, la multiplication passe en premier. Puis le cahier : $3+20=23$ €. On écrit $3+4\\times5=23$.', 'Tom : ses 7 articles coûtent chacun 5 €. On commence par compter les articles, avec des **parenthèses** : $(3+4)\\times5$.', 'Dans la parenthèse : $3+4=7$. Puis $7\\times5=35$ €.', 'Mêmes nombres, mais le résultat change (23 ou 35) : l’ordre des calculs dépend des parenthèses.']],
     r4: ['Il fait −3 °C le matin. L’après-midi, la température monte de 8 °C.', ['On place −3 sur la droite graduée.', 'Monter de 8, c’est avancer de 8 vers la droite.', 'On arrive à 5 : $-3+8=5$ °C.']],
     r5: ['Une pizza est coupée en 2 parts, une autre pizza identique en 4 parts.', ['Dans la première, 1 part sur 2 est colorée : c’est $\\frac{1}{2}$ de pizza.', 'Dans la seconde, 2 parts sur 4 sont colorées : c’est $\\frac{2}{4}$ de pizza.', 'La partie colorée a la même longueur : $\\frac{1}{2}=\\frac{2}{4}$.']],
     r7: ['Une feuille de papier est pliée en deux, puis encore en deux, puis encore, 4 fois en tout. À chaque pli, le nombre de couches double. Combien de couches obtient-on ?', ['Au départ, il y a 1 couche. Après 1 pli : 2 couches, après 2 plis : 4 couches.', 'Après 4 plis, on a multiplié 4 fois par 2 : $2\\times2\\times2\\times2=16$ couches.', 'On l’écrit $2^{4}$ : la base 2 est répétée 4 fois, 4 est l’exposant.']],
@@ -3588,8 +3589,10 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     return s + T(300, 140, 'Un calcul difficile se coupe en calculs faciles', 'a', 'middle') + '</svg>';
   };
   F.r3 = function () {
-    var s = open(560, 170, 'Le calcul 3 plus 4 fois 5 : on calcule d’abord 4 fois 5 égale 20, puis 3 plus 20 égale 23.');
-    s += T(280, 60, '3 + 4 × 5', '', 'middle').replace('class="svgtxt"', 'class="svgtxt big"') + '<path class="tick" fill="none" d="M 262 74 V 84 H 330 V 74"/>' + T(296, 106, '① d’abord', 'a', 'middle') + T(280, 146, '= 3 + 20 = 23   ② ensuite', 'w', 'middle');
+    var s = open(560, 270, 'Deux calculs. Sans parenthèses : 3 plus 4 fois 5, on calcule d’abord 4 fois 5 égale 20, puis 3 plus 20 égale 23. Avec parenthèses : 3 plus 4 entre parenthèses fois 5, on calcule d’abord 3 plus 4 égale 7, puis 7 fois 5 égale 35.');
+    s += T(280, 40, 'Léa : 3 + 4 × 5', 'a', 'middle') + '<path class="tick" fill="none" d="M 296 54 V 62 H 348 V 54"/>' + T(322, 82, '① d’abord', 'a sm', 'middle') + T(280, 112, '= 3 + 20 = 23', '', 'middle');
+    s += '<line x1="40" y1="132" x2="520" y2="132" stroke="var(--line)" stroke-width="1.5"/>';
+    s += T(280, 172, 'Tom : (3 + 4) × 5', 'a', 'middle') + '<path class="tick" fill="none" d="M 238 186 V 194 H 318 V 186"/>' + T(278, 214, '① d’abord', 'a sm', 'middle') + T(280, 250, '= 7 × 5 = 35', '', 'middle');
     return s + '</svg>';
   };
   F.r4 = function () {
@@ -4293,19 +4296,29 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     return ctl + '<p style="margin:0" aria-live="polite">' + rich('$' + a + '\\times' + b + '=' + (a * b) + '$') + '</p>' + repTabs('arr', w) + view;
   }
   function prioW() {
-    var w = wstate('prio', { s: 0 }), s = w.s, ctl = adj('prio', 's', 'Étape', s, 0, 2), view;
-    var L = ['3+4\\times5', '3+20', '23'], notes = ['1 cahier à 3 € et 4 stylos à 5 € l’unité.', 'Les 4 stylos coûtent 4 × 5 = 20 € : on calcule la multiplication d’abord.', 'Total : 3 + 20 = 23 €.'];
-    if (w.rep === 'calcul') view = '<div class="card" style="gap:.2rem">' + L.slice(0, s + 1).map(function (l) { return rich('$$' + l + '$$'); }).join('') + '<p class="small muted">De gauche à droite, on obtiendrait ' + rich('$(3+4)\\times5=35$') + ' : ce n’est pas le prix de l’histoire.</p></div>';
-    else if (w.rep === 'schema') view = tbl('Étapes', L.slice(0, s + 1).map(function (l, i) { return '<tr><th scope="row">' + ['Départ', 'Je calcule la multiplication', 'J’additionne'][i] + '</th><td>' + rich('$' + l + '$') + '</td></tr>'; }).join(''));
+    var w = wstate('prio', { s: 0, p: 0 }), s = w.s, par = w.p === 1, ctl = adj('prio', 's', 'Étape', s, 0, 2), view;
+    var tog = '<div class="ctl"><span class="lab">Parenthèses</span><div class="tabs" role="group" aria-label="Avec ou sans parenthèses"><button type="button" data-act="prio-par" data-p="0" aria-pressed="' + !par + '">Sans</button><button type="button" data-act="prio-par" data-p="1" aria-pressed="' + par + '">Avec</button></div></div>';
+    var L = par ? ['(3+4)\\times5', '7\\times5', '35'] : ['3+4\\times5', '3+20', '23'];
+    var notes = par ? ['Tom achète 3 gommes et 4 crayons, tous à 5 € l’unité.', 'Les parenthèses d’abord : 3 + 4 = 7 articles.', 'Puis 7 × 5 = 35 € : on multiplie le nombre d’articles par le prix.'] : ['1 cahier à 3 € et 4 stylos à 5 € l’unité.', 'Les 4 stylos coûtent 4 × 5 = 20 € : on calcule la multiplication d’abord.', 'Total : 3 + 20 = 23 €.'];
+    var names = par ? ['Départ', 'Je calcule la parenthèse', 'Je multiplie'] : ['Départ', 'Je calcule la multiplication', 'J’additionne'];
+    if (w.rep === 'calcul') view = '<div class="card" style="gap:.2rem">' + L.slice(0, s + 1).map(function (l) { return rich('$$' + l + '$$'); }).join('') + '<p class="small muted">' + rich(par ? 'Sans les parenthèses, $3+4\\times5$ ne vaudrait que $23$ : les parenthèses changent le résultat.' : 'Avec des parenthèses autour de $3+4$, on obtiendrait $(3+4)\\times5=35$ : ce n’est pas le prix de l’histoire.') + '</p></div>';
+    else if (w.rep === 'schema') view = tbl('Étapes', L.slice(0, s + 1).map(function (l, i) { return '<tr><th scope="row">' + names[i] + '</th><td>' + rich('$' + l + '$') + '</td></tr>'; }).join(''));
     else {
-      var svg = '<svg viewBox="0 0 600 130" role="img" aria-label="Un cahier à 3 euros et quatre stylos à 5 euros chacun">';
-      svg += '<rect class="seg on" x="20" y="40" width="48" height="40"/><text class="svgtxt on" x="44" y="66" text-anchor="middle">3 €</text>';
-      for (var i = 0; i < 4; i++) svg += '<rect class="seg' + (s >= 1 ? ' on' : '') + '" x="' + (90 + i * 60) + '" y="40" width="56" height="40"/><text class="svgtxt' + (s >= 1 ? ' on' : '') + '" x="' + (118 + i * 60) + '" y="66" text-anchor="middle">5 €</text>';
-      if (s >= 1) svg += '<line class="tick" x1="90" y1="95" x2="326" y2="95"/><text class="svgtxt" x="208" y="118" text-anchor="middle">4 × 5 = 20 €</text>';
-      if (s >= 2) svg += '<text class="svgtxt" x="20" y="22">Total : 3 + 20 = 23 €</text>';
+      var svg = '<svg viewBox="0 0 600 150" role="img" aria-label="' + (par ? 'Trois gommes et quatre crayons à 5 euros chacun' : 'Un cahier à 3 euros et quatre stylos à 5 euros chacun') + '">', i;
+      if (par) {
+        for (i = 0; i < 7; i++) svg += '<rect class="seg' + (i < 3 ? ' on' : '') + '" x="' + (30 + i * 62) + '" y="44" width="56" height="40"/><text class="svgtxt' + (i < 3 ? ' on' : '') + '" x="' + (58 + i * 62) + '" y="70" text-anchor="middle">5 €</text>';
+        svg += '<text class="svgtxt a sm" x="' + (30 + 3 * 31) + '" y="36" text-anchor="middle">3 gommes</text><text class="svgtxt a sm" x="' + (30 + 3 * 62 + 2 * 62) + '" y="36" text-anchor="middle">4 crayons</text>';
+        if (s >= 1) svg += '<path class="tick" fill="none" d="M 30 100 V 108 H 458 V 100"/><text class="svgtxt" x="244" y="132" text-anchor="middle">(3 + 4) = 7 articles</text>';
+        if (s >= 2) svg += '<text class="svgtxt a" x="30" y="20">7 × 5 = 35 €</text>';
+      } else {
+        svg += '<rect class="seg on" x="20" y="44" width="48" height="40"/><text class="svgtxt on" x="44" y="70" text-anchor="middle">3 €</text>';
+        for (i = 0; i < 4; i++) svg += '<rect class="seg' + (s >= 1 ? ' on' : '') + '" x="' + (90 + i * 60) + '" y="44" width="56" height="40"/><text class="svgtxt' + (s >= 1 ? ' on' : '') + '" x="' + (118 + i * 60) + '" y="70" text-anchor="middle">5 €</text>';
+        if (s >= 1) svg += '<path class="tick" fill="none" d="M 90 100 V 108 H 326 V 100"/><text class="svgtxt" x="208" y="132" text-anchor="middle">4 × 5 = 20 €</text>';
+        if (s >= 2) svg += '<text class="svgtxt a" x="20" y="24">Total : 3 + 20 = 23 €</text>';
+      }
       view = svg + '</svg>';
     }
-    return ctl + '<p style="margin:0" aria-live="polite">' + rich('$' + L[s] + '$') + ' — ' + esc(notes[s]) + '</p>' + repTabs('prio', w) + view;
+    return ctl + tog + '<p style="margin:0" aria-live="polite">' + rich('$' + L[s] + '$') + ' — ' + esc(notes[s]) + '</p>' + repTabs('prio', w) + view;
   }
   function lineW() {
     var w = wstate('line', { s: -3, m: 8 }), s = w.s, m = w.m, e = s + m, ctl = adj('line', 's', 'Départ', s, -5, 5) + adj('line', 'm', 'Avancer (+) ou reculer (−)', m, -6, 6);
@@ -5421,6 +5434,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       case 'fb-open': var fj = jalons().filter(function (x) { return x.id === d.id; })[0]; if (fj && FORM.url) { S.fb = S.fb || {}; S.fb[fj.id] = true; save(); try { window.open(formLink(fj), '_blank', 'noopener'); } catch (e) { location.href = formLink(fj); } toast('Merci ! Le questionnaire s’ouvre dans un nouvel onglet.'); render(); } break;
       case 'coach-send': S.coachSent = today(); save(); try { window.open(coachLink(), '_blank', 'noopener'); } catch (e) { location.href = coachLink(); } toast('Le formulaire s’ouvre : relis ton message, ajoute ta question et ton e-mail, puis envoie.'); break;
       case 'fb-later': ui.fbHide = true; render(); break;
+      case 'prio-par': ui.w.prio.p = +d.p; ui.w.prio.s = 0; render(); break;
       case 'pb-toggle': ui.pbOpen = !ui.pbOpen; render(); break;
       case 'tc-toggle': ui.tcOpen = !ui.tcOpen; render(); break;
       case 'lc-short': S.lcShort = !S.lcShort; save(); render(); break;
