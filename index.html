@@ -370,6 +370,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
 @keyframes rpfade{from{opacity:0}to{opacity:1}}
 .rp-proto{animation:rpfade .6s ease-out}
 @media (prefers-reduced-motion:reduce){.rp-sweep,.rp-proto{animation:none}.rp-sweep{stroke-dasharray:var(--len) var(--c)}}
+@media (min-width: 40rem) and (max-width: 56rem) { .top-in nav { order: 3; flex: 1 1 100%; } .brand span { display: inline; } }
 
 </style>
 </head>
@@ -3542,6 +3543,60 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       ['On cherchait 25 %, c’est-à-dire **un seul morceau** de la barre : 20 €. Pour vérifier, on remet les 4 morceaux : $4\\times20=80$. C’est bien le prix de départ.', 'Un morceau sur les quatre est colorié : c’est lui qui vaut 25 %. Son prix est celui qu’on vient de calculer, 20 €.']
     ], prompt: 'Calcule 25 % de 80 €.', lines: ['100 %, c’est tout le prix : 80 €.', 'Il faut 4 parts de 25 % pour faire 100 % : 25 %, c’est donc un quart. Je coupe en 4 parts égales : $80\\div4=20$.', 'Réponse : 25 % de 80 €, c’est **20 €**.'], scene: function (p) { var L = ['25 %', '25 %', '25 %', '25 %']; return p <= 1 ? E.barModelSVG(1, 0, '100 % = 80 €', [''], ['80 €']) : p === 2 ? E.barModelSVG(4, 0, '100 % = 80 €', L, ['20 €', '20 €', '20 €', '20 €']) : E.barModelSVG(4, 1, '100 % = 80 €', L, ['20 €', '', '', '']); } }
   };
+
+  function XS(k) { return function (p) { return E.exScene[k](p); }; }
+  E.EXAMPLES.s3 = { prompt: 'Une voiture roule à vitesse constante : 60 km en 1 heure. Quelle distance parcourt-elle en 3 heures ?', lines: ['En 1 h, elle parcourt 60 km. On rassemble ces deux nombres dans un tableau.', 'En 3 h, elle roule 3 fois plus longtemps : on multiplie les heures par 3, donc aussi les kilomètres par 3.', '$3\\times60=180$. Réponse : **180 km**.'], why: [
+    ['Une vitesse constante, c’est toujours la même distance chaque heure. Le tableau relie une durée à une distance : 1 h correspond à 60 km.', 'Pense à marcher d’un pas régulier : en 1 minute tu fais toujours le même nombre de mètres.'],
+    ['Si le temps est multiplié par 3, la distance l’est aussi : c’est ça, la proportionnalité. On multiplie les deux lignes par le même nombre.', 'Regarde le tableau : la flèche du haut dit × 3 pour les heures, la flèche du bas dit × 3 pour les kilomètres.'],
+    ['On applique la multiplication à la distance : $3\\times60$. On vérifie : 180 ÷ 3 = 60, on retrouve bien la distance d’une heure.', 'La case « ? km » est remplacée par le résultat du calcul : 180.']], scene: XS('s3') };
+  E.EXAMPLES.s4 = { prompt: 'Un rectangle a pour largeur 3 et pour longueur $(x+4)$. Écris son aire sans parenthèses.', lines: ['Je coupe le rectangle en deux : un morceau de longueur $x$ et un morceau de longueur 4.', 'Chaque morceau a pour largeur 3 : leurs aires sont $3\\times x=3x$ et $3\\times4=12$.', 'L’aire totale est la somme : $3(x+4)=3x+12$.'], why: [
+    ['La longueur $x+4$ est faite de deux morceaux : $x$ et 4. Couper le rectangle en deux rend le calcul de chaque aire facile.', 'Imagine une tablette de chocolat : on casse un morceau de longueur $x$ et un morceau de longueur 4.'],
+    ['L’aire d’un rectangle, c’est largeur × longueur. On calcule cette aire pour chaque morceau avec la même largeur 3.', 'Sur le dessin, chaque morceau a sa propre case d’aire : $3x$ et $12$.'],
+    ['L’aire du grand rectangle est la somme des aires des deux morceaux. Le 3 a été multiplié par chaque terme de la parenthèse : c’est **développer**.', 'On additionne les deux aires écrites sur le dessin : $3x$ plus 12.']], scene: XS('s4') };
+  E.EXAMPLES.s5 = { prompt: 'Résous l’équation $3x+5=17$.', lines: ['Je vois l’équation comme une balance équilibrée : à gauche 3 sacs de $x$ et 5, à droite 17.', 'Je retire 5 des deux côtés : la balance reste équilibrée. $3x=12$.', 'Je partage en 3 de chaque côté : $x=4$.'], why: [
+    ['Une équation, c’est une égalité : les deux plateaux pèsent autant. On cherche la valeur d’un sac $x$.', 'Sur la balance, les deux côtés ont le même poids : c’est ce qu’il faut garder tout le long.'],
+    ['Pour isoler les sacs, on enlève le 5 de gauche. Si on enlève seulement à gauche, la balance penche : on enlève 5 des deux côtés. $17-5=12$.', 'Le dessin montre maintenant 3 sacs d’un côté et 12 de l’autre.'],
+    ['3 sacs pèsent 12, donc un sac pèse $12\\div3=4$. On divise les deux côtés par 3 : la balance reste équilibrée.', 'Vérifie : $3\\times4+5=17$. Le compte est bon.']], scene: XS('s5') };
+  E.EXAMPLES.s6 = { prompt: 'Une salle de sport demande 5 € d’inscription, puis 4 € par mois. Combien paie-t-on après 6 mois ?', lines: ['Je repère ce qui est payé une seule fois : l’inscription, 5 €.', 'Chaque mois ajoute 4 € : en 6 mois, $6\\times4=24$ €.', 'Le total : $5+24=29$ €.'], why: [
+    ['Dans un problème, on cherche d’abord ce qui ne change pas : l’inscription n’est payée qu’une fois.', 'Sur le dessin, une seule case de 5 €.'],
+    ['Ce qui revient chaque mois se multiplie par le nombre de mois : 4 € par mois pendant 6 mois.', 'Compte les cases de 4 € sur le dessin : il y en a 6.'],
+    ['On additionne ce qui est payé une fois et ce qui est payé chaque mois : 5 + 24.', 'Toutes les cases ajoutées donnent le total payé.']], scene: XS('s6') };
+  E.EXAMPLES.s7 = { prompt: 'Une machine multiplie par 3 puis ajoute 2. Que sort-il quand on met 4 ?', lines: ['On met 4 dans la machine.', 'Elle multiplie par 3 : $3\\times4=12$.', 'Puis elle ajoute 2 : $12+2=14$. On écrit $f(4)=14$.'], why: [
+    ['Une fonction est une machine : elle reçoit un nombre et en rend un autre, toujours par les mêmes étapes.', 'Le nombre 4 entre à gauche de la machine.'],
+    ['La première étape de la machine est « × 3 » : on l’applique d’abord au nombre qui entre.', 'Sur le dessin, la case « × 3 » est allumée et 12 apparaît en dessous.'],
+    ['La deuxième étape ajoute 2 au résultat de la première. Ce qui sort s’appelle l’**image** de 4 : $f(4)=14$.', 'Dans la case de droite, le résultat de toute la machine : 14.']], scene: XS('s7') };
+  E.EXAMPLES.s8 = { prompt: 'Un abonnement coûte 3 € au départ, puis 2 € par mois. Combien après 5 mois ?', lines: ['Au départ, on paie 3 € : c’est le nombre $b$ de la fonction.', 'Chaque mois ajoute 2 € : 5 mois ajoutent $2\\times5=10$ €.', '$f(5)=2\\times5+3=13$ €.'], why: [
+    ['Dans $f(x)=ax+b$, le nombre $b$ est ce qu’on a avant de compter les mois : ici 3 €.', 'La première barre, à 0 mois, mesure 3.'],
+    ['Le nombre $a$ est ce qu’on ajoute à chaque mois : 2 €. Pour 5 mois on ajoute 5 fois 2.', 'Sur le dessin, chaque flèche « + 2 » fait monter la barre suivante.'],
+    ['On additionne le départ et ce qui a été ajouté : $10+3=13$.', 'La dernière barre est celle du mois 5 : elle mesure 13.']], scene: XS('s8') };
+  E.EXAMPLES.s9 = { prompt: 'Sur le graphique de $f(x)=2x+1$, lis la valeur de $f(3)$.', lines: ['Je repère $x=3$ sur l’axe horizontal et je monte tout droit.', 'Je m’arrête sur la droite, puis je vais vers la gauche : je lis 7 sur l’axe vertical.', 'Le point est $(3\\,;\\,7)$ : $f(3)=7$.'], why: [
+    ['L’axe horizontal donne la valeur de $x$ qu’on choisit. On part toujours de là.', 'Le trait pointillé vertical part de la graduation 3.'],
+    ['Quand on rencontre la droite, on a trouvé le point de la courbe. Sa hauteur, lue à gauche, est l’image de 3.', 'Le trait horizontal pointillé arrive sur l’axe vertical au niveau 7.'],
+    ['Les deux nombres lus forment les coordonnées du point : abscisse 3, ordonnée 7. L’ordonnée est $f(3)$.', 'On vérifie par le calcul : $2\\times3+1=7$.']], scene: XS('s9') };
+  E.EXAMPLES.s10 = { prompt: 'Un triangle est rectangle, avec 3 et 4 pour les côtés de l’angle droit. Calcule le troisième côté.', lines: ['Le côté en face de l’angle droit est l’hypoténuse : c’est le plus long. Je cherche sa longueur $c$.', 'Pythagore : $c^{2}=3^{2}+4^{2}=9+16=25$.', 'Donc $c=\\sqrt{25}=5$.'], why: [
+    ['Pythagore ne s’applique que dans un triangle rectangle, et il relie les trois côtés. Avant de calculer, on repère l’hypoténuse.', 'L’hypoténuse est en face du petit carré qui marque l’angle droit.'],
+    ['Le carré de l’hypoténuse est la somme des carrés des deux autres côtés : $3^{2}=9$ et $4^{2}=16$.', 'On additionne les aires des deux petits carrés pour trouver celle du grand.'],
+    ['On connaît le carré de $c$ : 25. Le nombre dont le carré vaut 25 est 5.', 'Vérifie : $5\\times5=25$.']], scene: XS('s10') };
+  E.EXAMPLES.s11 = { prompt: 'Dans le triangle ABC, (MN) est parallèle à (BC). On donne AM = 2, AB = 6 et BC = 9. Calcule MN.', lines: ['(MN) est parallèle à (BC) : le petit triangle AMN est une réduction du grand triangle ABC.', 'Le rapport de réduction est $\\frac{AM}{AB}=\\frac{2}{6}=\\frac{1}{3}$.', 'Donc $MN=\\frac{1}{3}\\times9=3$.'], why: [
+    ['Des droites parallèles donnent deux triangles de même forme : l’un est une réduction de l’autre.', 'Sur le dessin, le petit triangle du haut est le grand triangle rétréci.'],
+    ['Le rapport compare deux longueurs qui se correspondent : AM dans le petit triangle, AB dans le grand.', 'Les deux sont sur le même côté, le côté qui part de A vers B.'],
+    ['Toutes les longueurs du petit triangle sont celles du grand multipliées par $\\frac{1}{3}$. Donc MN est un tiers de BC.', 'Vérifie : $3\\times3=9$.']], scene: XS('s11') };
+  E.EXAMPLES.s12 = { prompt: 'ABC est rectangle en A, avec AB = 3, AC = 4 et BC = 5. Calcule $\\cos B$.', lines: ['Je repère les côtés par rapport à l’angle B : AB touche B, c’est l’adjacent. BC est l’hypoténuse.', 'Le cosinus compare ces deux côtés : $\\cos B=\\frac{\\text{adjacent}}{\\text{hypoténuse}}=\\frac{3}{5}$.', 'Donc $\\cos B=0,6$.'], why: [
+    ['Le côté adjacent et le côté opposé changent selon l’angle qu’on regarde. On commence toujours par choisir l’angle.', 'On regarde l’angle B, en bas à droite. AB le touche : c’est l’adjacent.'],
+    ['Cosinus, sinus et tangente sont des rapports entre deux côtés. Pour le cosinus : adjacent sur hypoténuse.', 'Dans le dessin, ce sont les deux côtés qui touchent l’angle B.'],
+    ['On calcule $3\\div5$. Le cosinus d’un angle aigu est toujours entre 0 et 1.', '3 sur 5 vaut 0,6 : c’est bien entre 0 et 1.']], scene: XS('s12') };
+  E.EXAMPLES.s13 = { prompt: 'Calcule la moyenne des notes 4, 6, 8, 10 et 12.', lines: ['Je repère les valeurs : 4, 6, 8, 10 et 12. Il y en a 5.', 'J’additionne : $4+6+8+10+12=40$.', 'Je divise par le nombre de valeurs : $40\\div5=8$. La moyenne est **8**.'], why: [
+    ['Pour une moyenne, on a besoin de deux choses : toutes les valeurs, et combien il y en a.', 'Compte les barres : 5.'],
+    ['La moyenne répartit le total de façon égale : on commence par obtenir le total.', 'Le total de toutes les barres mises bout à bout : 40.'],
+    ['Si les 5 notes étaient toutes égales et avaient le même total 40, chacune vaudrait $40\\div5=8$.', 'La ligne en pointillé montre la hauteur 8 : les barres plus hautes compensent les barres plus basses.']], scene: XS('s13') };
+  E.EXAMPLES.s14 = { prompt: 'Un sac contient 2 boules rouges et 6 boules bleues. On tire une boule au hasard. Quelle est la probabilité qu’elle soit rouge ?', lines: ['Cas possibles : toutes les boules du sac, $2+6=8$.', 'Cas favorables : les boules rouges, il y en a 2.', '$P(\\text{rouge})=\\frac{2}{8}=\\frac{1}{4}$.'], why: [
+    ['La probabilité compare deux nombres. D’abord, on compte tous les résultats possibles.', 'Compte toutes les boules sur le dessin, rouges et bleues : 8.'],
+    ['Ensuite on compte les résultats qui nous intéressent : les boules rouges.', 'Les boules rouges sont marquées R : il y en a 2.'],
+    ['La probabilité est le rapport cas favorables sur cas possibles. On simplifie $\\frac{2}{8}$ en $\\frac{1}{4}$.', 'Une chance sur quatre : sur 4 tirages, on attend environ 1 boule rouge.']], scene: XS('s14') };
+  E.EXAMPLES.s15 = { prompt: 'Dans un diagramme circulaire, le secteur « vélo » mesure 90 degrés. Quel pourcentage des élèves vient à vélo ?', lines: ['Le disque entier mesure 360 degrés : cela représente 100 % des élèves.', 'Le secteur « vélo » est une partie du disque : $\\frac{90}{360}=\\frac{1}{4}$.', 'Un quart, c’est 25 % : **25 %** des élèves viennent à vélo.'], why: [
+    ['Un diagramme circulaire représente tout le groupe par un disque. Le tour complet mesure 360 degrés.', 'Le disque entier est colorié : c’est tous les élèves, 100 %.'],
+    ['Pour savoir quelle part du disque représente le secteur, on compare son angle à l’angle total.', 'Le secteur bleu est une partie du disque : 90 sur 360.'],
+    ['Un quart du disque correspond à un quart des élèves, soit 25 %. On vérifie : $4\\times25\\,\\%=100\\,\\%$.', '90 degrés, c’est un angle droit : un quart de tour.']], scene: XS('s15') };
 })((typeof window !== 'undefined' ? window : globalThis).Engine);
 
 /* Schémas des leçons : un dessin pour chaque idée. */
@@ -3639,6 +3694,119 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     s += T(N[0] - 14, (N[1] + M[1]) / 2 + 4, 'MN = 2 m', 'a sm', 'end');
     s += T(B[0] - 14, 150, 'BC = ?', 'a sm', 'end');
     return s + '</svg>';
+  };
+  SC.s7 = function () {
+    var s = open(520, 312, 'Situation : une machine reçoit un nombre x, le multiplie par 3, puis ajoute 2, et rend le résultat.'), g, i;
+    s += sky(520) + '<rect x="0" y="236" width="520" height="14" fill="var(--ink)" opacity=".22"/><rect x="0" y="250" width="520" height="62" fill="var(--good-soft)"/>';
+    s += '<rect x="150" y="70" width="230" height="166" rx="14" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><rect x="150" y="70" width="230" height="30" rx="14" fill="var(--accent)"/>' + T(265, 91, 'MACHINE', 'w sm', 'middle').replace('class="svgtxt w sm"', 'class="svgtxt sm" style="fill:#fff;font-weight:700"');
+    [[180, '× 3'], [285, '+ 2']].forEach(function (c, k) {
+      s += '<rect x="' + (c[0] - 10) + '" y="116" width="90" height="62" rx="10" fill="var(--warn-soft)" stroke="var(--ink)" stroke-width="2"/>';
+      s += '<circle cx="' + (c[0] + 35) + '" cy="147" r="20" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="7 4"/>' + T(c[0] + 35, 153, c[1], 'a', 'middle');
+      s += T(c[0] + 35, 198, k ? 'ajoute 2' : 'multiplie par 3', 'sm', 'middle');
+    });
+    s += '<line x1="40" y1="236" x2="150" y2="236" stroke="var(--ink)" stroke-width="3"/><line x1="380" y1="236" x2="500" y2="236" stroke="var(--ink)" stroke-width="3"/>';
+    s += '<circle cx="76" cy="214" r="20" fill="var(--accent)"/>' + T(76, 221, 'x', 'w', 'middle').replace('class="svgtxt w"', 'class="svgtxt" style="fill:#fff;font-weight:700"') + T(76, 270, 'on met x', 'sm', 'middle');
+    s += '<circle cx="450" cy="214" r="20" fill="var(--good)"/>' + T(450, 221, 'f(x)', '', 'middle').replace('class="svgtxt"', 'class="svgtxt" style="fill:#fff;font-weight:700"') + T(450, 270, 'ça sort', 'sm', 'middle');
+    s += '<path class="tick" fill="none" d="M 100 214 H 146"/><path class="tick" fill="none" d="M 384 214 H 426"/>' + T(260, 40, 'x → × 3 → + 2 → f(x)', 'a', 'middle');
+    return s + '</svg>';
+  };
+  SC.s8 = function () {
+    var s = open(520, 312, 'Situation : un abonnement coûte 3 euros au départ, puis 2 euros de plus chaque mois. Après 0, 1, 2, 3 mois on a payé 3, 5, 7, 9 euros.'), k, j;
+    s += sky(520) + ground(520, 250);
+    s += '<rect x="20" y="30" width="480" height="46" rx="8" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>' + T(260, 60, 'Carte d’abonnement : 3 € au départ, + 2 € par mois', 'a', 'middle');
+    for (k = 0; k < 4; k++) {
+      var x = 50 + k * 115;
+      s += T(x + 35, 285, k === 0 ? 'départ' : 'mois ' + k, 'sm', 'middle');
+      for (j = 0; j < (k === 0 ? 1 : k + 1); j++) {
+        var big = (k === 0) || j === 0;
+        s += '<ellipse cx="' + (x + 35) + '" cy="' + (238 - j * 20) + '" rx="' + (big ? 34 : 28) + '" ry="9" fill="' + (big ? 'var(--warn)' : 'var(--accent)') + '" stroke="var(--ink)" stroke-width="1.5"/>';
+      }
+      s += T(x + 35, 238 - (k === 0 ? 1 : k + 1) * 20 - 6, (3 + 2 * k) + ' €', 'a sm', 'middle');
+    }
+    s += T(260, 112, 'La pièce du bas : 3 € au départ. Chaque pièce bleue : 2 € de plus par mois.', 'sm', 'middle');
+    return s + '</svg>';
+  };
+  SC.s9 = function () {
+    var s = open(520, 312, 'Situation : une rampe part de 1 unité de hauteur et monte de 2 unités à chaque unité parcourue. En x égale 3, sa hauteur est 7.');
+    s += sky(520) + ground(520, 250);
+    s += '<polygon points="60,250 60,236 300,68 300,250" fill="var(--warn-soft)" stroke="var(--ink)" stroke-width="2"/><line x1="60" y1="236" x2="300" y2="68" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>';
+    s += '<line x1="180" y1="250" x2="180" y2="152" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 5"/><line x1="60" y1="152" x2="180" y2="152" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 5"/><circle cx="180" cy="152" r="7" fill="var(--accent)"/>';
+    s += T(180, 272, 'x = 3', 'a sm', 'middle') + T(52, 156, 'f(3) = 7', 'a sm', 'end') + T(60, 272, 'départ : 1 de haut', 'sm', 'start').replace('x="60"', 'x="320"').replace('y="272"', 'y="150"') + T(320, 176, 'monte de 2 par unité', 'sm') + T(320, 202, 'f(x) = 2x + 1', 'a');
+    return s + '</svg>';
+  };
+
+  /* Scènes des exemples pas à pas (une image qui change à chaque étape) */
+  E.exScene = {};
+  E.exScene.s3 = function (p) {
+    var s = open(600, 190, 'Tableau de proportionnalité : 1 heure, 60 kilomètres ; 3 heures, 180 kilomètres. On multiplie par 3.');
+    s += T(14, 62, 'heures', 'sm') + T(14, 142, 'km', 'sm') + Rc(130, 36, 120, 38, p >= 1 ? 'on' : '') + T(190, 62, '1 h', p >= 1 ? 'on' : '', 'middle') + Rc(130, 116, 120, 38, p >= 1 ? 'on' : '') + T(190, 142, '60 km', p >= 1 ? 'on' : '', 'middle');
+    s += Rc(400, 36, 120, 38, '') + T(460, 62, '3 h', '', 'middle') + Rc(400, 116, 120, 38, p >= 3 ? 'on' : '') + T(460, 142, p >= 3 ? '180 km' : '? km', p >= 3 ? 'on' : '', 'middle');
+    if (p >= 2) s += arrow(256, 394, 55) + T(325, 46, '× 3', 'a', 'middle') + arrow(256, 394, 135) + T(325, 125, '× 3', 'a', 'middle');
+    return s + '</svg>';
+  };
+  E.exScene.s4 = function (p) {
+    var s = open(600, 210, 'Rectangle de largeur 3 et de longueur x plus 4, coupé en un rectangle de longueur x et un de longueur 4.'), X = 250, A = 130, ox = 70;
+    s += T(ox + (X + A) / 2, 24, 'longueur : x + 4', '', 'middle') + '<line class="tick" x1="' + ox + '" y1="34" x2="' + (ox + X + A) + '" y2="34"/>';
+    s += Rc(ox, 46, X + A, 100, p === 0 ? 'on' : '') + T(ox - 10, 100, 'largeur 3', 'sm', 'end');
+    if (p >= 1) s += Rc(ox, 46, X, 100, 'on') + Rc(ox + X, 46, A, 100, '') + T(ox + X / 2, 84, 'longueur x', 'on', 'middle') + T(ox + X + A / 2, 84, 'longueur 4', '', 'middle');
+    if (p >= 2) s += T(ox + X / 2, 118, 'aire 3 × x = 3x', 'on', 'middle') + T(ox + X + A / 2, 118, 'aire 3 × 4 = 12', '', 'middle');
+    if (p >= 3) s += T(ox + (X + A) / 2, 184, 'Total : 3(x + 4) = 3x + 12', 'a', 'middle');
+    return s + '</svg>';
+  };
+  E.exScene.s5 = function (p) {
+    return p <= 1 ? E.balanceSVG({ L: { bags: 3, w: 5 }, R: { blk: 17 }, lab: { L: '3x + 5', R: '17' } }) : p === 2 ? E.balanceSVG({ L: { bags: 3 }, R: { blk: 12 }, lab: { L: '3x', R: '12' } }) : E.balanceSVG({ L: { bags: 1 }, R: { blk: 4 }, lab: { L: 'x', R: '4' } });
+  };
+  E.exScene.s6 = function (p) {
+    var s = open(600, 150, 'Frais d’inscription de 5 euros, puis 4 euros par mois pendant 6 mois, soit 29 euros en tout.'), i, x = 20;
+    if (p >= 1) { s += Rc(x, 40, 70, 44, 'on') + T(x + 35, 68, '5 €', 'on', 'middle'); x += 74; }
+    if (p >= 2) for (i = 0; i < 6; i++) { s += Rc(x + i * 74, 40, 70, 44, '') + T(x + i * 74 + 35, 68, '4 €', '', 'middle'); }
+    if (p >= 2) s += T(x + 222, 108, '6 mois × 4 € = 24 €', 'a sm', 'middle');
+    if (p >= 1 && p < 2) s += T(20, 108, 'Inscription : payée une seule fois', 'sm');
+    if (p >= 3) s += T(20, 140, 'Total : 5 + 24 = 29 €', 'a');
+    if (p === 0) s += T(20, 68, 'Inscription 5 €, puis 4 € par mois pendant 6 mois', '');
+    return s + '</svg>';
+  };
+  E.exScene.s7 = function (p) {
+    var s = open(600, 150, 'Machine : on met 4, elle multiplie par 3 et donne 12, puis ajoute 2 et donne 14.'), b = [['x = 4', 20, 'on', 110], ['× 3', 170, p >= 2 ? 'on' : '', 110], ['+ 2', 320, p >= 3 ? 'on' : '', 110], ['f(4) = ' + (p >= 3 ? 14 : '?'), 450, p >= 3 ? 'on' : '', 130]];
+    b.forEach(function (c) { s += Rc(c[1], 36, c[3], 46, c[2], 8) + T(c[1] + c[3] / 2, 66, c[0], c[2], 'middle'); });
+    s += arrow(135, 165, 59) + arrow(285, 315, 59) + arrow(435, 445, 59);
+    if (p >= 2) s += T(225, 108, '4 × 3 = 12', 'a sm', 'middle');
+    if (p >= 3) s += T(375, 108, '12 + 2 = 14', 'a sm', 'middle');
+    return s + '</svg>';
+  };
+  E.exScene.s8 = function (p) {
+    var v = [3, 5, 7, 9, 11, 13], s = open(600, 210, 'Barres : 3, 5, 7, 9, 11, 13, après 0 à 5 mois. On part de 3 et on ajoute 2 à chaque mois.'), i, n = p >= 2 ? 6 : 1;
+    for (i = 0; i < n; i++) { var h = v[i] * 11; s += Rc(40 + i * 90, 186 - h, 60, h, (i === 0 && p <= 2) || (i === 5 && p >= 3) ? 'on' : '') + T(70 + i * 90, 180 - h, v[i], '', 'middle') + T(70 + i * 90, 204, 'mois ' + i, 'sm', 'middle'); }
+    if (p >= 2) for (i = 0; i < 5; i++) s += T(115 + i * 90, 40, '+ 2', 'a sm', 'middle');
+    if (p <= 1) s += T(300, 60, 'Au départ (mois 0) : 3 €, c’est b', 'a', 'middle');
+    if (p >= 3) s += T(300, 20, 'Après 5 mois : 2 × 5 + 3 = 13 €', 'a', 'middle');
+    return s + '</svg>';
+  };
+  E.exScene.s9 = function (p) {
+    var g = E.graphSVG(2, 1), add = '';
+    if (p >= 1) add += '<line x1="256" y1="256" x2="256" y2="116" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 5"/>';
+    if (p >= 2) add += '<line x1="256" y1="116" x2="52" y2="116" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="256" cy="116" r="9" fill="none" stroke="var(--warn)" stroke-width="3.5"/><text class="svgtxt a" x="268" y="106">(3 ; 7)</text>';
+    return g.replace('</svg>', add + '</svg>');
+  };
+  E.exScene.s10 = function (p) {
+    return E.triSVG({ v: 3, t: 'a = 3' }, { v: 4, t: 'b = 4' }, { t: p === 0 ? '' : p === 1 ? 'c : le plus long côté' : p === 2 ? 'c² = 25' : 'c = 5' });
+  };
+  E.exScene.s11 = function (p) {
+    return E.thalesSVG(1 / 3, { am: 'AM = 2', mb: 'MB = 4', an: '', nc: '', mn: p >= 3 ? 'MN = 3' : 'MN = ?', bc: 'BC = 9' });
+  };
+  E.exScene.s12 = function (p) {
+    return E.triSVG({ v: 3, t: p >= 1 ? 'AB = 3 (adjacent)' : 'AB = 3' }, { v: 4, t: 'AC = 4' }, { t: p >= 1 ? 'BC = 5 (hypoténuse)' : 'BC = 5' }, { angle: true });
+  };
+  E.exScene.s13 = function (p) {
+    var v = [4, 6, 8, 10, 12], s = open(600, 210, 'Cinq valeurs : 4, 6, 8, 10, 12. Leur somme est 40, la moyenne est 8.'), i;
+    for (i = 0; i < 5; i++) s += Rc(70 + i * 100, 186 - v[i] * 12, 70, v[i] * 12, p >= 3 ? '' : 'on') + T(105 + i * 100, 180 - v[i] * 12, v[i], '', 'middle');
+    if (p >= 2) s += T(300, 24, 'Somme : 4 + 6 + 8 + 10 + 12 = 40', 'a', 'middle');
+    if (p >= 3) s += '<line x1="50" y1="' + (186 - 8 * 12) + '" x2="570" y2="' + (186 - 8 * 12) + '" stroke="var(--warn)" stroke-width="3" stroke-dasharray="8 5"/>' + T(572, 186 - 8 * 12 - 6, 'moyenne 8', 'a sm', 'end');
+    return s + '</svg>';
+  };
+  E.exScene.s14 = function (p) { return E.urnSVG(2, 6, 0); };
+  E.exScene.s15 = function (p) {
+    return p <= 1 ? E.pieSVG([{ l: 'Tous les élèves', deg: 360 }]) : E.pieSVG([{ l: 'Vélo', deg: 90 }, { l: 'Autres', deg: 270 }]);
   };
   E.SCENE = SC;
 
@@ -4327,6 +4495,11 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     return '<div class="sitwrap"><figure class="fig sit"><figcaption>La situation</figcaption>' + sc() + '</figure><p class="sitarrow" aria-hidden="true">' + (arrow || '↓ On schématise : on ne garde que le triangle') + '</p><figure class="fig sit"><figcaption>Le schéma</figcaption>' + model + '</figure></div>';
   }
   function dlgFigure(id) {
+    var r = dlgFigureRaw(id);
+    if ((id === 's7' || id === 's8' || id === 's9') && E.SCENE && E.SCENE[id]) { if (!r && E.LECON_FIG && E.LECON_FIG[id]) r = E.LECON_FIG[id](); return sitFig(id, String(r).replace(/^<figure class="fig">|<\/figure>$/g, ''), '↓ On schématise : on garde les nombres et les étapes'); }
+    return r;
+  }
+  function dlgFigureRaw(id) {
     if (id === 's4') {
       var X = 230, A = 140, H = 90, ox = 60;
       return '<figure class="fig"><svg viewBox="0 0 600 210" role="img" aria-label="Rectangle de largeur 3 cm et de longueur x plus 4 cm, coupé en deux : un morceau de longueur x et un morceau de longueur 4. L’aire de chaque morceau est à calculer.">' +
@@ -4595,10 +4768,25 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     svg += '<text class="svgtxt a" x="20" y="102">' + (rev ? f3(small).replace('\\,', ' ') + ' ' + F[1] + ' → ' + fmtc(big) + ' ' + F[0] : fmtc(big) + ' ' + F[0] + ' → ' + f3(small).replace('\\,', ' ') + ' ' + F[1]) + '</text></svg>';
     return ctl + '<p style="margin:0" aria-live="polite">' + rich('$' + tex + '$') + ' — ' + esc(why) + '</p><p style="margin:0">' + rich('Calcul : $' + calc + '$') + '</p>' + svg + '<p class="small muted" style="margin:0">Le préfixe donne le facteur : kilo = 1 000, centi = 1/100 (un mètre fait 100 centimètres).</p>';
   }
+
+  function compW() {
+    var w = wstate('comp', { h: 5, u: 3, t: 17, e: 8 }), m = w.h * 100 + w.u, sb = 10 * w.t + w.e, rond = w.e ? 10 * (w.t + 1) : sb, corr = rond - sb, mid = m - rond, res = m - sb, view;
+    var ctl = adj('comp', 'h', 'Centaines du nombre de départ', w.h, 3, 9) + adj('comp', 'u', 'Unités du nombre de départ', w.u, 0, 9) + adj('comp', 't', 'Dizaines du nombre retiré', w.t, 5, 19) + adj('comp', 'e', 'Unités du nombre retiré', w.e, 0, 9);
+    var tex = m + '-' + sb + '=' + m + '-' + rond + (corr ? '+' + corr : '') + '=' + res;
+    if (w.rep === 'calcul') view = '<div class="card" style="gap:.2rem">' + rich('$$' + tex + '$$') + '<p class="small muted">' + esc(corr ? 'Je retire un nombre rond (' + rond + '), c’est trop : je rends ' + corr + '.' : 'Le nombre retiré est déjà rond : pas de correction.') + '</p></div>';
+    else if (w.rep === 'schema') view = tbl('Étapes', '<tr><th scope="row">Départ</th><td>' + m + '</td></tr><tr><th scope="row">Je retire le nombre rond</th><td>' + m + ' − ' + rond + ' = ' + mid + '</td></tr>' + (corr ? '<tr><th scope="row">Je rends la différence</th><td>' + mid + ' + ' + corr + ' = ' + res + '</td></tr>' : '') + '<tr><th scope="row">Vérification</th><td>' + res + ' + ' + sb + ' = ' + (res + sb) + '</td></tr>');
+    else {
+      var svg = '<svg viewBox="0 0 600 150" role="img" aria-label="' + m + ' moins ' + sb + ' : je retire ' + rond + ', il reste ' + mid + ', puis je rends ' + corr + ', résultat ' + res + '">';
+      [[m, 20, 'on'], [mid, 230, ''], [res, 440, 'on']].forEach(function (b, i) { svg += '<rect class="seg ' + b[2] + '" x="' + b[1] + '" y="30" width="130" height="46" rx="8"/><text class="svgtxt ' + b[2] + '" x="' + (b[1] + 65) + '" y="60" text-anchor="middle">' + b[0] + '</text>'; });
+      svg += '<line class="tick" x1="152" y1="53" x2="226" y2="53"/><polygon class="arrowhead" points="230,53 220,48 220,58"/><text class="svgtxt a sm" x="190" y="96" text-anchor="middle">− ' + rond + '</text>';
+      svg += '<line class="tick" x1="362" y1="53" x2="436" y2="53"/><polygon class="arrowhead" points="440,53 430,48 430,58"/><text class="svgtxt a sm" x="400" y="96" text-anchor="middle">' + (corr ? '+ ' + corr : 'rien') + '</text><text class="svgtxt" x="20" y="136">' + (corr ? 'J’ai retiré ' + corr + ' de trop : je les rends.' : 'Nombre déjà rond.') + '</text></svg>'; view = svg;
+    }
+    return ctl + '<p style="margin:0" aria-live="polite">' + rich('$' + m + '-' + sb + '=' + res + '$') + '</p>' + repTabs('comp', w) + view;
+  }
   function extraManip(id) {
-    var h = { r1: ['Arrondir un nombre', 'Choisis un nombre, puis regarde sur la droite quel entier ou quel dixième est le plus proche.', roundW], r4: ['Soustraire, multiplier, diviser avec des signes', 'Change les nombres et l’opération : observe le signe du résultat.', signW], r5: ['Comparer deux fractions', 'Change les fractions : les deux barres sont découpées en parts de même taille pour les comparer.', cmpW], r6: ['Convertir des longueurs et des masses', 'Choisis les unités, un nombre et le sens de la conversion.', convW] }[id];
+    var h = { r1: ['Arrondir un nombre', 'Choisis un nombre, puis regarde sur la droite quel entier ou quel dixième est le plus proche.', roundW], r2: ['Soustraire par compensation', 'Règle les nombres : on retire un nombre rond, puis on rend ce qu’on a retiré en trop.', compW], r4: ['Soustraire, multiplier, diviser avec des signes', 'Change les nombres et l’opération : observe le signe du résultat.', signW], r5: ['Comparer deux fractions', 'Change les fractions : les deux barres sont découpées en parts de même taille pour les comparer.', cmpW], r6: ['Convertir des longueurs et des masses', 'Choisis les unités, un nombre et le sens de la conversion.', convW] }[id];
     if (!h) return '';
-    return '<section class="card" aria-labelledby="mx-t"><h2 id="mx-t" style="margin:0">' + h[0] + '</h2><p class="muted" style="margin:0">' + h[1] + '</p><div class="lab-widget lw"><div class="lw-ctl">' + h[2]() + '</div></div></section>';
+    return '<section class="card" aria-labelledby="mx-t"><h2 id="mx-t" style="margin:0">' + h[0] + '</h2><p class="muted" style="margin:0">' + h[1] + '</p><div class="lab-widget lw">' + (id === 'r2' ? labWrap('comp', h[2]) : '<div class="lw-ctl">' + h[2]() + '</div>') + '</div></section>';
   }
 
   function sqrW() {
