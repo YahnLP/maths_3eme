@@ -4421,8 +4421,29 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     svg += '</svg>';
     return ctl + '<p style="margin:0" aria-live="polite">' + rich(rep) + ' — ' + esc(why) + '</p>' + svg + '<p class="small muted" style="margin:0">' + esc(o === 0 ? 'Soustraire un négatif revient à ajouter son opposé.' : 'Mêmes signes : positif. Signes différents : négatif.') + '</p>';
   }
+
+  function gcd2(a, b) { return b ? gcd2(b, a % b) : a; }
+  function cmpW() {
+    var w = wstate('cmp', { n1: 3, d1: 4, n2: 2, d2: 3 }), d1 = w.d1, d2 = w.d2, n1 = Math.min(w.n1, d1), n2 = Math.min(w.n2, d2), L = d1 * d2 / gcd2(d1, d2), a = n1 * L / d1, b = n2 * L / d2;
+    var ctl = adj('cmp', 'n1', 'Première fraction : numérateur', n1, 1, d1) + adj('cmp', 'd1', 'dénominateur', d1, 2, 6) + adj('cmp', 'n2', 'Seconde fraction : numérateur', n2, 1, d2) + adj('cmp', 'd2', 'dénominateur', d2, 2, 6);
+    var sym = a > b ? '>' : a < b ? '<' : '=', fr = function (n, d) { return '\\frac{' + n + '}{' + d + '}'; };
+    var svg = '<svg viewBox="0 0 600 170" role="img" aria-label="Deux barres découpées en ' + L + ' parts égales : ' + a + ' parts colorées pour la première fraction, ' + b + ' pour la seconde">';
+    [[a, 20, '' + n1 + '/' + d1], [b, 92, '' + n2 + '/' + d2]].forEach(function (r) { for (var i = 0; i < L; i++) svg += '<rect class="seg' + (i < r[0] ? ' on' : '') + '" x="' + (70 + i * 500 / L) + '" y="' + r[1] + '" width="' + (500 / L) + '" height="40"/>'; svg += '<text class="svgtxt" x="62" y="' + (r[1] + 26) + '" text-anchor="end">' + r[2] + '</text>'; });
+    svg += '<text class="svgtxt a" x="70" y="164">Même dénominateur ' + L + ' : ' + a + ' parts contre ' + b + ' parts</text></svg>';
+    return ctl + '<p style="margin:0" aria-live="polite">' + rich('$' + fr(n1, d1) + '=' + fr(a, L) + '\\quad' + fr(n2, d2) + '=' + fr(b, L) + '$') + ' ' + rich('Donc $' + fr(n1, d1) + sym + fr(n2, d2) + '$.') + '</p>' + svg + '<p class="small muted" style="margin:0">On découpe les deux barres en parts de même taille, puis on compare le nombre de parts colorées.</p>';
+  }
+  function convW() {
+    var w = wstate('conv', { o: 0, u: 3, t: 2, r: 0 }), F = [['km', 'm', 1000], ['m', 'cm', 100], ['kg', 'g', 1000]][w.o], big = w.u + w.t / 10, small = Math.round(big * F[2]), rev = w.r === 1, f3 = function (x) { return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '\\,').replace('.', ','); };
+    var nom = ['km et m', 'm et cm', 'kg et g'][w.o];
+    var ctl = adj('conv', 'o', 'Unités', w.o, 0, 2, ' (' + nom + ')') + adj('conv', 'u', 'Entier', w.u, 0, 9) + adj('conv', 't', 'Dixièmes', w.t, 0, 9) + adj('conv', 'r', 'Sens', w.r, 0, 1, rev ? ' (petite → grande, ÷)' : ' (grande → petite, ×)');
+    var tex = rev ? f3(small) + '\\unit{' + F[1] + '}=' + fmtc(big) + '\\unit{' + F[0] + '}' : fmtc(big) + '\\unit{' + F[0] + '}=' + f3(small) + '\\unit{' + F[1] + '}', calc = rev ? f3(small) + '\\div' + f3(F[2]) + '=' + fmtc(big) : fmtc(big) + '\\times' + f3(F[2]) + '=' + f3(small);
+    var why = rev ? 'Vers la plus grande unité, il faut moins de morceaux : on divise.' : 'Vers la plus petite unité, il faut plus de morceaux : on multiplie.';
+    var svg = '<svg viewBox="0 0 600 120" role="img" aria-label="' + esc(fmtc(big) + ' ' + F[0] + ' égale ' + small + ' ' + F[1]) + '"><rect class="seg on" x="20" y="24" width="' + (rev ? 120 : 120) + '" height="40"/><text class="svgtxt on" x="80" y="50" text-anchor="middle">1 ' + F[0] + '</text><text class="svgtxt" x="160" y="50">= ' + f3(F[2]).replace('\\,', ' ') + ' ' + F[1] + '</text>';
+    svg += '<text class="svgtxt a" x="20" y="102">' + (rev ? f3(small).replace('\\,', ' ') + ' ' + F[1] + ' → ' + fmtc(big) + ' ' + F[0] : fmtc(big) + ' ' + F[0] + ' → ' + f3(small).replace('\\,', ' ') + ' ' + F[1]) + '</text></svg>';
+    return ctl + '<p style="margin:0" aria-live="polite">' + rich('$' + tex + '$') + ' — ' + esc(why) + '</p><p style="margin:0">' + rich('Calcul : $' + calc + '$') + '</p>' + svg + '<p class="small muted" style="margin:0">Le préfixe donne le facteur : kilo = 1 000, centi = 1/100 (un mètre fait 100 centimètres).</p>';
+  }
   function extraManip(id) {
-    var h = { r1: ['Arrondir un nombre', 'Choisis un nombre, puis regarde sur la droite quel entier ou quel dixième est le plus proche.', roundW], r4: ['Soustraire, multiplier, diviser avec des signes', 'Change les nombres et l’opération : observe le signe du résultat.', signW] }[id];
+    var h = { r1: ['Arrondir un nombre', 'Choisis un nombre, puis regarde sur la droite quel entier ou quel dixième est le plus proche.', roundW], r4: ['Soustraire, multiplier, diviser avec des signes', 'Change les nombres et l’opération : observe le signe du résultat.', signW], r5: ['Comparer deux fractions', 'Change les fractions : les deux barres sont découpées en parts de même taille pour les comparer.', cmpW], r6: ['Convertir des longueurs et des masses', 'Choisis les unités, un nombre et le sens de la conversion.', convW] }[id];
     if (!h) return '';
     return '<section class="card" aria-labelledby="mx-t"><h2 id="mx-t" style="margin:0">' + h[0] + '</h2><p class="muted" style="margin:0">' + h[1] + '</p><div class="lab-widget lw"><div class="lw-ctl">' + h[2]() + '</div></div></section>';
   }
