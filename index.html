@@ -339,14 +339,24 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
   .lw:not(.all) > .lw-panel { grid-column: 1; grid-row: 2; margin-top: var(--gap); }
   .lw:not(.all) > .lw-view { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 5.2rem; }
   .lw.all .lviews { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .lk-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .6rem 1.6rem; align-items: start; }
+  .lk-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(3, min-content) 1fr; gap: .6rem 1.6rem; align-items: start; }
   .lk-body > .lc-situ, .lk-body > .lc-voir, .lk-body > .lc-idee { grid-column: 1; }
-  .lk-body > figure { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
+  .lk-body > figure, .lk-body > .sitwrap { grid-column: 2; grid-row: 1 / span 4; margin: 0; }
   .balsim { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: .5rem 1.4rem; align-items: start; }
   .balsim > * { grid-column: 1; }
   .balsim > figure { grid-column: 2; grid-row: 1 / span 7; position: sticky; top: 5.2rem; }
 }
 @media (max-width: 999px) { .lk-body { display: flex; flex-direction: column; gap: .6rem; } }
+.lw-view, .lw-ctl { min-width: 0; max-width: 100%; }
+.lw-view:has(.ptable) { overflow-x: auto; }
+@media (max-width: 600px) {
+  .ptable th, .ptable td { padding: .35rem .3rem; min-width: 0; font-size: .95em; }
+  .ptable th { white-space: nowrap; }
+}
+.lw-view .ptable th, .lw-view .ptable td { padding: .4rem .5rem; min-width: 0; }
+.lw-view .ptable th { white-space: nowrap; }
+
+.sitwrap { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
 
 </style>
 </head>
@@ -3199,7 +3209,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       'Le facteur multiplie tout ce qu’il y a dans la parenthèse.'),
     s5: L('Une équation est une égalité avec une **inconnue**. Résoudre, c’est trouver la valeur qui rend l’égalité vraie.',
       [['Inconnue', 'La lettre dont on cherche la valeur, souvent $x$.'], ['Solution', 'La valeur de $x$ qui rend l’égalité vraie.'], ['Opération inverse', 'L’opération qui défait une autre : $+$ et $-$, $\\times$ et $\\div$.']],
-      [['$$3x+5=17\\ \\to\\ 3x=12\\ \\to\\ x=4$$', 'On fait la même opération des deux côtés du signe $=$.']],
+      [['$$3x+5-5=17-5$$', 'On fait la même opération des deux côtés du signe $=$ : ici on retire 5, puis on divise par 3.']],
       ['Je retire le nombre seul des deux côtés : $3x+5-5=17-5$.', 'Je divise par le nombre devant $x$ des deux côtés : $3x\\div3=12\\div3$.', 'Je vérifie en remplaçant : $3\\times4+5=17$.'],
       'Ce qu’on fait à gauche, on le fait à droite. Sinon, l’équilibre est cassé.',
       'Une équation, c’est une balance en équilibre.'),
@@ -4058,7 +4068,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
   /* ---------- Illustrations des problèmes d'entrée ---------- */
   function sitFig(id, model) {
     var sc = E.SCENE && E.SCENE[id]; if (!sc) return model;
-    return '<figure class="fig sit"><figcaption>La situation</figcaption>' + sc() + '</figure><p class="sitarrow" aria-hidden="true">↓ On schématise : on ne garde que le triangle</p><figure class="fig sit"><figcaption>Le schéma</figcaption>' + model + '</figure>';
+    return '<div class="sitwrap"><figure class="fig sit"><figcaption>La situation</figcaption>' + sc() + '</figure><p class="sitarrow" aria-hidden="true">↓ On schématise : on ne garde que le triangle</p><figure class="fig sit"><figcaption>Le schéma</figcaption>' + model + '</figure></div>';
   }
   function dlgFigure(id) {
     if (id === 's4') {
@@ -4076,7 +4086,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     if (id === 's14') return '<figure class="fig">' + E.urnSVG(3, 5, 0) + '</figure>';
     if (id === 's15') return '<figure class="fig">' + E.pieSVG([{ l: 'Vélo', deg: 90 }, { l: 'Marche', deg: 180 }, { l: 'Bus', deg: 60 }, { l: 'Voiture', deg: 30 }]) + '</figure>';
     if (id === 's10') return sitFig('s10', E.triSVG({ v: 3, t: 'sol 3 m' }, { v: 4, t: 'mur h ?' }, { t: 'échelle 5 m' }));
-    if (id === 's11') return sitFig('s11', E.thalesSVG(0.25, { am: '', an: '', mn: 'bâton 2 m', bc: 'arbre ?' }));
+    if (id === 's11') return sitFig('s11', E.thalesSVG(0.25, { am: '', an: '', mn: '2 m', bc: '?' }));
     if (id === 's12') return sitFig('s12', E.triSVG({ v: 3, t: 'AB = 3' }, { v: 4, t: 'AC = 4' }, { t: 'BC = 5' }, { angle: true }));
     if (id === 's9') return '<figure class="fig">' + E.graphSVG(2, 1) + '</figure>';
     if (id === 's5') return '<figure class="fig">' + E.balanceSVG({ L: { bags: 1, w: 5 }, R: { blk: 17 }, lab: { L: 'x + 5', R: '17' } }) + '</figure>';
