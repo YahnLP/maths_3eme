@@ -311,6 +311,19 @@ figure.fig svg { width: 100%; height: auto; display: block; }
 
 @media (min-width: 1000px) { main:not(.wide) { max-width: 56rem; } .top-in { max-width: 56rem; } .is-wide .top-in { max-width: 76rem; } }
 
+.rng { flex: 1 1 8rem; min-width: 6rem; accent-color: var(--accent); height: 2.2rem; cursor: pointer; }
+.mode { margin: .2rem 0 .4rem; padding-left: 1.3rem; display: grid; gap: .3rem; }
+
+main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; height: auto; max-height: min(58vh, 26rem); margin-inline: auto; }
+
+.pyl { flex-wrap: wrap; justify-content: space-between; }
+.pyl .sl { flex: 1 1 100%; display: flex; align-items: center; gap: .6rem; }
+.pyl .rng { flex: 1 1 auto; }
+
+.fig.sit { margin: 0; }
+.fig.sit figcaption { font-family: var(--font-head); font-weight: 700; font-size: .95rem; margin-bottom: .3rem; color: var(--muted); }
+.sitarrow { text-align: center; font-weight: 700; color: var(--accent); margin: .2rem 0; max-width: none; }
+
 </style>
 </head>
 <body>
@@ -517,7 +530,35 @@ figure.fig svg { width: 100%; height: auto; display: block; }
 
   var cache = {};
   function get(src) { return cache[src] || (cache[src] = parse(src)); }
+  /* Une seule égalité par ligne : les chaînes a = b = c sont écrites sur plusieurs lignes. */
+  function splitEq(src) {
+    var parts = [], depth = 0, cur = '', i, ch;
+    for (i = 0; i < src.length; i++) {
+      ch = src.charAt(i);
+      if (ch === '{') depth++; else if (ch === '}') depth--;
+      if (ch === '=' && depth === 0) { parts.push(cur); cur = ''; } else cur += ch;
+    }
+    parts.push(cur);
+    return parts;
+  }
+  function chainRows(src) {
+    if (/\\quad|\\qquad|\\;|;|\\text\{\s*(et|ou)\b/.test(src)) return null;
+    var parts = splitEq(src);
+    if (parts.length < 3 || parts.some(function (x) { return !x.trim(); })) return null;
+    var fr = /^\s*\\frac\{[^{}]*\}\{[^{}]*\}\s*$/;
+    if (parts.every(function (x) { return fr.test(x); })) return null;
+    return parts;
+  }
   function ml(src, display) {
+    var rows = chainRows(src);
+    if (rows) {
+      var left = rows[0].trim(), named = /[A-Za-z]/.test(left.replace(/\\text\{[^}]*\}/g, '').replace(/\\[a-zA-Z]+/g, ''));
+      var spoken0 = say(src), body = '', k;
+      for (k = 1; k < rows.length; k++) {
+        body += '<mtr><mtd>' + (named || k === 1 ? toML(get(left)) : '') + '</mtd><mtd><mo>=</mo>' + toML(get(rows[k].trim())) + '</mtd></mtr>';
+      }
+      return '<math display="block" aria-label="' + esc(spoken0) + '"><mtable columnalign="right left" columnspacing="0.3em" rowspacing="0.35em">' + body + '</mtable></math>';
+    }
     var ast = get(src);
     var spoken = speakNode(ast).replace(/\s+/g, ' ').trim();
     return '<math' + (display ? ' display="block"' : '') + ' aria-label="' + esc(spoken) + '">' + toML(ast) + '</math>';
@@ -3298,6 +3339,50 @@ figure.fig svg { width: 100%; height: auto; display: block; }
     for (i = 0; i < parts; i++) s += Rc(30 + i * pw, 46, pw, 52, i < hi ? 'on' : '') + T(30 + i * pw + pw / 2, 80, inLabels[i] || '', i < hi ? 'on' : '', 'middle') + T(30 + i * pw + pw / 2, 126, underLabels[i] || '', 'a', 'middle');
     return s + '</svg>';
   };
+
+  /* Situations réelles (avant la schématisation) */
+  var SC = {};
+  function ground(w, y) { return '<rect x="0" y="' + y + '" width="' + w + '" height="' + (312 - y) + '" fill="var(--good-soft)"/><line x1="0" y1="' + y + '" x2="' + w + '" y2="' + y + '" stroke="var(--good)" stroke-width="3"/>'; }
+  function sky(w) { return '<rect x="0" y="0" width="' + w + '" height="312" fill="var(--accent-soft)" opacity=".45"/>'; }
+  SC.s10 = function () {
+    var s = open(520, 312, 'Situation : une échelle de 5 mètres est posée contre un mur vertical. Son pied est à 3 mètres du mur. On cherche la hauteur atteinte sur le mur.');
+    s += sky(520) + ground(520, 250);
+    s += '<rect x="330" y="30" width="190" height="220" fill="var(--warn-soft)" stroke="var(--ink)" stroke-width="2"/>';
+    for (var r = 0; r < 7; r++) s += '<line x1="330" y1="' + (30 + r * 31.4) + '" x2="520" y2="' + (30 + r * 31.4) + '" stroke="var(--ink)" stroke-width="1" opacity=".25"/>';
+    var fx = 210, fy = 250, tx = 330, ty = 90, dx = tx - fx, dy = ty - fy, L = Math.sqrt(dx * dx + dy * dy), nx = -dy / L * 8, ny = dx / L * 8, i;
+    s += '<line x1="' + (fx + nx) + '" y1="' + (fy + ny) + '" x2="' + (tx + nx) + '" y2="' + (ty + ny) + '" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><line x1="' + (fx - nx) + '" y1="' + (fy - ny) + '" x2="' + (tx - nx) + '" y2="' + (ty - ny) + '" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>';
+    for (i = 1; i < 10; i++) { var u = i / 10; s += '<line x1="' + (fx + dx * u + nx) + '" y1="' + (fy + dy * u + ny) + '" x2="' + (fx + dx * u - nx) + '" y2="' + (fy + dy * u - ny) + '" stroke="var(--ink)" stroke-width="3"/>'; }
+    s += '<path class="tick" fill="none" d="M 210 272 V 280 H 330 V 272"/>' + T(270, 300, '3 m', 'a sm', 'middle');
+    s += '<text class="svgtxt a sm" transform="translate(' + (fx + dx / 2 - 30) + ' ' + (fy + dy / 2 - 6) + ') rotate(-53)" text-anchor="middle">échelle 5 m</text>';
+    s += '<path class="tick" fill="none" d="M 362 250 H 370 V 90 H 362"/><rect x="376" y="154" width="104" height="32" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/>' + T(428, 176, 'hauteur ?', 'a sm', 'middle');
+    return s + '</svg>';
+  };
+  SC.s11 = function () {
+    var s = open(520, 312, 'Situation : au même moment, un bâton de 2 mètres donne une ombre de 3 mètres et un arbre donne une ombre de 12 mètres. On cherche la hauteur de l’arbre.');
+    s += sky(520) + ground(520, 250);
+    s += '<circle cx="40" cy="42" r="20" fill="var(--warn)"/>';
+    [[0, 1], [1, 1], [1, 0], [1, -.4]].forEach(function (d) { s += '<line x1="' + (40 + d[0] * 30) + '" y1="' + (42 + d[1] * 30) + '" x2="' + (40 + d[0] * 44) + '" y2="' + (42 + d[1] * 44) + '" stroke="var(--warn)" stroke-width="3" stroke-linecap="round"/>'; });
+    s += '<line x1="60" y1="206" x2="130" y2="250" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="5 5"/>';
+    s += '<line x1="110" y1="206" x2="110" y2="250" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>' + '<line x1="110" y1="250" x2="176" y2="250" stroke="var(--ink)" stroke-width="7" opacity=".4"/>';
+    s += T(96, 200, '2 m', 'a sm', 'end') + '<path class="tick" fill="none" d="M 110 262 V 270 H 176 V 262"/>' + T(143, 298, '3 m', 'a sm', 'middle');
+    s += '<line x1="260" y1="74" x2="260" y2="250" stroke="var(--ink)" stroke-width="12" stroke-linecap="round" opacity=".8"/><circle cx="260" cy="62" r="38" fill="var(--good)" opacity=".75" stroke="var(--ink)" stroke-width="2"/>';
+    s += '<line x1="260" y1="250" x2="500" y2="250" stroke="var(--ink)" stroke-width="7" opacity=".4"/>' + '<rect x="276" y="138" width="104" height="32" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/>' + T(328, 160, 'hauteur ?', 'a sm', 'middle');
+    s += '<path class="tick" fill="none" d="M 260 262 V 270 H 500 V 262"/>' + T(380, 298, '12 m', 'a sm', 'middle');
+    return s + '</svg>';
+  };
+  SC.s12 = function () {
+    var s = open(520, 312, 'Situation : une rampe de 5 mètres monte jusqu’à une plate-forme haute de 4 mètres. Au sol, elle s’étend sur 3 mètres. On veut décrire sa pente avec l’angle en bas.');
+    s += sky(520) + ground(520, 250);
+    s += '<polygon points="170,250 170,90 290,250" fill="var(--warn-soft)" stroke="var(--ink)" stroke-width="2"/>';
+    s += '<line x1="170" y1="90" x2="290" y2="250" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><rect x="120" y="82" width="50" height="10" fill="var(--ink)"/>';
+    s += '<path d="M 262 250 A 28 28 0 0 0 268 233" fill="none" stroke="var(--accent)" stroke-width="3"/>' + T(300, 244, 'angle B', 'a sm');
+    s += '<polyline points="170,238 182,238 182,250" fill="none" stroke="var(--ink)" stroke-width="2"/>';
+    s += '<text class="svgtxt a sm" transform="translate(' + 252 + ' ' + 146 + ') rotate(53)" text-anchor="middle">rampe 5 m</text>';
+    s += '<path class="tick" fill="none" d="M 170 272 V 280 H 290 V 272"/>' + T(230, 300, 'sol 3 m', 'a sm', 'middle');
+    s += '<path class="tick" fill="none" d="M 150 250 H 142 V 90 H 150"/>' + T(134, 174, 'hauteur 4 m', 'a sm', 'end');
+    return s + '</svg>';
+  };
+  E.SCENE = SC;
   var F = {};
   F.s1 = function () { return E.shareSVG(36, 4, 1, { counts: true }); };
   F.s2 = function () {
@@ -3326,7 +3411,7 @@ figure.fig svg { width: 100%; height: auto; display: block; }
     s += '<rect class="seg" x="' + (ox - b) + '" y="' + (oy - b) + '" width="' + b + '" height="' + b + '"/>' + T(ox - b / 2, oy - b / 2 + 7, 16, '', 'middle');
     s += '<polygon class="seg on" points="' + Bx + ',' + By + ' ' + Cx + ',' + Cy + ' ' + (Cx + nx) + ',' + (Cy + ny) + ' ' + (Bx + nx) + ',' + (By + ny) + '"/>' + T((Bx + Cx) / 2 + nx / 2, (By + Cy) / 2 + ny / 2 + 7, 25, 'on', 'middle');
     s += '<rect x="' + ox + '" y="' + (oy - 12) + '" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"/>';
-    s += T(ox + a / 2, oy - 8, '3', 'sm', 'middle') + T(ox + 16, oy - b / 2, '4', 'sm') + T(Bx + 6, Cy + 40, 'hypoténuse', 'sm');
+    s += T(ox + a / 2, oy - 8, '3', 'sm', 'middle') + T(ox + 16, oy - b / 2, '4', 'sm') + T((Bx + Cx) / 2 + nx / 2, (By + Cy) / 2 + ny / 2 + 26, 'hypoténuse', 'on sm', 'middle');
     return s + T(220, 288, '9 + 16 = 25', 'a', 'middle') + '</svg>';
   };
   F.s12 = function () {
@@ -3542,7 +3627,7 @@ figure.fig svg { width: 100%; height: auto; display: block; }
   }
 
   /* ---------- Manipulations (concret, schéma, calcul) ---------- */
-  function wstate(name, init) { if (!ui.w[name]) { ui.w[name] = init; ui.w[name].rep = P().calc || P().dys ? 'concret' : 'schema'; } return ui.w[name]; }
+  function wstate(name, init) { if (!ui.w[name]) { ui.w[name] = init; ui.w[name].rep = init.rep || (P().calc || P().dys ? 'concret' : 'schema'); } return ui.w[name]; }
   function repTabs(name, w) {
     var reps = [['concret', 'Manipuler'], ['schema', 'Schéma'], ['calcul', 'Calcul']];
     return '<div class="tabs" role="group" aria-label="Façon de voir">' + reps.map(function (r) {
@@ -3671,9 +3756,9 @@ figure.fig svg { width: 100%; height: auto; display: block; }
     s9: [{ t: 'Règle a = 2, b = 1 et x = 4.', d: function (w) { return w.a === 2 && w.b === 1 && w.x === 4; }, a: Q('Quel est le point du graphique ?', ['(4 ; 9)', '(9 ; 4)', '(4 ; 4)'], 0, 'x est l’abscisse, f(x) l’ordonnée : f(4) = 2 × 4 + 1 = 9.') },
       { t: 'Mets b = 0.', d: function (w) { return w.b === 0; }, a: Q('Où passe alors la droite ?', ['Par l’origine (0 ; 0)', 'Par (0 ; 1)', 'Par (1 ; 0)'], 0, 'f(0) = b = 0 : la droite passe par l’origine.') },
       { t: 'Cherche un réglage où le point lu est (3 ; 10).', d: function (w) { return w.x === 3 && w.a * 3 + w.b === 10; }, a: Q('Comment s’écrit ce point ?', ['(3 ; 10)', '(10 ; 3)'], 0, 'On écrit toujours (x ; f(x)) : (3 ; 10).') }],
-    s10: [{ t: 'Choisis le triangle 5 ; 12 ; 13.', d: function (w) { return w.t === 1; }, a: Q('Quel côté est l’hypoténuse ?', ['13, le plus long', '5', '12'], 0, 'L’hypoténuse est en face de l’angle droit : c’est le plus long côté.') },
-      { t: 'Choisis le triangle 6 ; 8 ; 10.', d: function (w) { return w.t === 2; }, a: Q('6 ; 8 ; 10 est 3 ; 4 ; 5 multiplié par…', ['2', '3', '1,5'], 0, 'Tous les côtés sont doublés : le triangle reste rectangle.') },
-      { t: 'Choisis le triangle 8 ; 15 ; 17.', d: function (w) { return w.t === 3; }, a: Q('Combien vaut 8² + 15² ?', ['289, soit 17²', '23', '161'], 0, '64 + 225 = 289 = 17² : on retrouve le carré de l’hypoténuse.') }],
+    s10: [{ t: 'Mets le côté a à 3 et le côté b à 4.', d: function (w) { return w.a === 3 && w.b === 4; }, a: Q('Quelle est l’aire du grand carré bleu ?', ['25', '12', '7'], 0, '9 + 16 = 25 : le grand carré a autant d’aire que les deux petits ensemble.') },
+      { t: 'Mets a = 6 et b = 8 : tous les carrés grandissent.', d: function (w) { return w.a === 6 && w.b === 8; }, a: Q('Combien mesure le plus long côté c ?', ['10', '14', '100'], 0, '36 + 64 = 100, et 10 × 10 = 100, donc c = 10.') },
+      { t: 'Cherche deux côtés a et b pour lesquels c n’est pas un nombre entier.', d: function (w) { var c = Math.sqrt(w.a * w.a + w.b * w.b); return Math.abs(c - Math.round(c)) > 1e-9; }, a: Q('Dans tous les cas, que vaut c² ?', ['a² + b²', 'a + b', 'a × b'], 0, 'C’est la règle de Pythagore : c² = a² + b². Quand ce n’est pas un carré parfait, on écrit c avec une racine carrée.') }],
     s11: [{ t: 'Règle k = 3 (AB est 3 fois AM).', d: function (w) { return w.k === 3; }, a: Q('Alors AC est égal à… × AN.', ['3', '2', '$\\frac{1}{3}$'], 0, 'Les deux triangles sont proportionnels : tous les rapports valent le même nombre.') },
       { t: 'Règle k = 4.', d: function (w) { return w.k === 4; }, a: Q('Les rapports AM/AB, AN/AC et MN/BC sont-ils égaux ?', ['Oui, ils valent tous ' + fr(1, 4), 'Non, ils sont différents'], 0, 'C’est le théorème de Thalès : les trois rapports sont égaux.') }],
     s12: [{ t: 'Choisis le triangle 5 ; 12 ; 13.', d: function (w) { return w.t === 1; }, a: Q('Que vaut cos B ?', [fr(5, 13), fr(12, 13), fr(5, 12)], 0, 'cosinus = côté adjacent ÷ hypoténuse = AB ÷ BC = ' + fr(5, 13) + '.') },
@@ -3921,6 +4006,10 @@ figure.fig svg { width: 100%; height: auto; display: block; }
     for (var q = 0; q < right; q++) svg += '<circle class="seg" cx="' + (404 + (q % 9) * 15) + '" cy="' + (150 - Math.floor(q / 9) * 20) + '" r="7"/>';
     return svg + '<text class="svgtxt" x="300" y="215" text-anchor="middle">Cercles = poids de 1 kg · carré x = le sac</text></svg>';
   }
+  function sitFig(id, model) {
+    var sc = E.SCENE && E.SCENE[id]; if (!sc) return model;
+    return '<figure class="fig sit"><figcaption>La situation</figcaption>' + sc() + '</figure><p class="sitarrow" aria-hidden="true">↓ On schématise : on ne garde que le triangle</p><figure class="fig sit"><figcaption>Le schéma</figcaption>' + model + '</figure>';
+  }
   function dlgFigure(id) {
     if (id === 's4') {
       var X = 230, A = 140, H = 90, ox = 60;
@@ -3936,9 +4025,9 @@ figure.fig svg { width: 100%; height: auto; display: block; }
     if (id === 's13') return '<figure class="fig">' + E.barSVG(['36', '37', '38', '42'], [1, 2, 1, 1], 'pointures : effectif de chaque pointure') + '</figure>';
     if (id === 's14') return '<figure class="fig">' + E.urnSVG(3, 5, 0) + '</figure>';
     if (id === 's15') return '<figure class="fig">' + E.pieSVG([{ l: 'Vélo', deg: 90 }, { l: 'Marche', deg: 180 }, { l: 'Bus', deg: 60 }, { l: 'Voiture', deg: 30 }]) + '</figure>';
-    if (id === 's10') return '<figure class="fig">' + E.triSVG({ v: 3, t: 'sol 3 m' }, { v: 4, t: 'mur h ?' }, { t: 'échelle 5 m' }) + '</figure>';
-    if (id === 's11') return '<figure class="fig">' + E.thalesSVG(0.25, { am: '', an: '', mn: 'bâton 2 m', bc: 'arbre ?' }) + '</figure>';
-    if (id === 's12') return '<figure class="fig">' + E.triSVG({ v: 3, t: 'AB = 3' }, { v: 4, t: 'AC = 4' }, { t: 'BC = 5' }, { angle: true }) + '</figure>';
+    if (id === 's10') return sitFig('s10', E.triSVG({ v: 3, t: 'sol 3 m' }, { v: 4, t: 'mur h ?' }, { t: 'échelle 5 m' }));
+    if (id === 's11') return sitFig('s11', E.thalesSVG(0.25, { am: '', an: '', mn: 'bâton 2 m', bc: 'arbre ?' }));
+    if (id === 's12') return sitFig('s12', E.triSVG({ v: 3, t: 'AB = 3' }, { v: 4, t: 'AC = 4' }, { t: 'BC = 5' }, { angle: true }));
     if (id === 's9') return '<figure class="fig">' + E.graphSVG(2, 1) + '</figure>';
     if (id === 's5') return '<figure class="fig">' + balSVG(1, 5, 17, 'Balance en équilibre : à gauche un sac de masse x et 5 poids de 1 kilogramme, à droite 17 kilogrammes') + '</figure>';
     if (id === 's6') {
@@ -4141,18 +4230,48 @@ figure.fig svg { width: 100%; height: auto; display: block; }
 
   /* ---------- Manipulations du module 4 ---------- */
   var TRIP = [[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17]];
+  function pythPts(a, b) {
+    var sc = Math.min(440 / (a + 2 * b), 320 / (2 * a + b), 34), ox = 20 + (440 - sc * (a + 2 * b)) / 2 + sc * b, oy = 20 + (320 - sc * (2 * a + b)) / 2 + sc * (a + b);
+    var P = function (x, y) { return [ox + sc * x, oy - sc * y]; };
+    return { sc: sc, O: P(0, 0), A: P(a, 0), C: P(0, b), sqA: [P(0, 0), P(a, 0), P(a, -a), P(0, -a)], sqB: [P(0, 0), P(0, b), P(-b, b), P(-b, 0)], sqH: [P(a, 0), P(0, b), P(b, a + b), P(a + b, a)] };
+  }
+  function pythSVG(a, b) {
+    var g = pythPts(a, b), sc = g.sc, pts = function (q) { return q.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); };
+    var ra = Math.round(a), rb = Math.round(b), cc = a * a + b * b, ctr = function (q) { return [(q[0][0] + q[2][0]) / 2, (q[0][1] + q[2][1]) / 2]; };
+    var s = '<svg viewBox="0 0 480 360" role="img" aria-label="Triangle rectangle de côtés ' + ra + ' et ' + rb + '. Un carré est dessiné sur chaque côté. Les aires des deux petits carrés sont ' + ra * ra + ' et ' + rb * rb + ', celle du grand carré est ' + Math.round(cc) + '.">';
+    s += '<polygon class="seg" points="' + pts(g.sqA) + '"/><polygon class="seg" points="' + pts(g.sqB) + '"/><polygon class="seg on" points="' + pts(g.sqH) + '"/>';
+    s += '<polygon class="seg" style="fill:var(--paper)" points="' + pts([g.O, g.A, g.C]) + '"/>';
+    var m = Math.min(12, sc * Math.min(a, b) / 3);
+    s += '<polyline fill="none" stroke="currentColor" stroke-width="2" points="' + (g.O[0] + m) + ',' + g.O[1] + ' ' + (g.O[0] + m) + ',' + (g.O[1] - m) + ' ' + g.O[0] + ',' + (g.O[1] - m) + '"/>';
+    var tx = function (q, txt, cls, dy) { var c = ctr(q); return '<text class="svgtxt ' + cls + '" x="' + c[0].toFixed(1) + '" y="' + (c[1] + (dy || 6)).toFixed(1) + '" text-anchor="middle">' + txt + '</text>'; };
+    if (sc * a > 26) s += tx(g.sqA, ra * ra, '', 6); if (sc * b > 26) s += tx(g.sqB, rb * rb, '', 6);
+    s += tx(g.sqH, Math.round(cc), 'on', sc * Math.sqrt(cc) > 90 ? -2 : 6) + (sc * Math.sqrt(cc) > 90 ? tx(g.sqH, 'hypoténuse', 'on sm', 18) : '');
+    s += '<text class="svgtxt a" x="' + ((g.O[0] + g.A[0]) / 2).toFixed(1) + '" y="' + (g.O[1] + (sc * a > 40 ? 20 : -4)).toFixed(1) + '" text-anchor="middle" style="display:none">a</text>';
+    return s + '</svg>';
+  }
+  function pythEq(a, b) {
+    var cc = a * a + b * b, c = Math.sqrt(cc), ent = Math.abs(c - Math.round(c)) < 1e-9;
+    return rich('$' + a + '^{2}+' + b + '^{2}=' + (a * a) + '+' + (b * b) + '=' + cc + '$') + '<br>' + (ent ? rich('$c^{2}=' + cc + '$, donc $c=' + Math.round(c) + '$.') + ' <strong>Les trois côtés sont des nombres entiers.</strong>' : rich('$c^{2}=' + cc + '$, donc $c=\\sqrt{' + cc + '}\\approx' + (Math.round(c * 100) / 100).toString().replace('.', ',') + '$.'));
+  }
+  function pythSlider(f, label, val) {
+    return '<div class="ctl pyl"><span class="lab">' + label + '</span><span class="val" id="pv-' + f + '" aria-live="polite">' + val + '</span><div class="sl"><button type="button" class="btn alt small" data-act="w-adj" data-w="pyth" data-f="' + f + '" data-d="-1" data-min="1" data-max="12"' + (val <= 1 ? ' disabled' : '') + ' aria-label="Moins">−</button><input type="range" class="rng" min="1" max="12" step="1" value="' + val + '" data-input="pyth" data-f="' + f + '" aria-label="' + label + '"><button type="button" class="btn alt small" data-act="w-adj" data-w="pyth" data-f="' + f + '" data-d="1" data-min="1" data-max="12"' + (val >= 12 ? ' disabled' : '') + ' aria-label="Plus">+</button></div></div>';
+  }
   function pythW() {
-    var w = wstate('pyth', { t: 0 }), T = TRIP[w.t], a = T[0], b = T[1], c = T[2], view;
-    var ctl = adj('pyth', 't', 'Triangle n°', w.t + 1, 1, 4).replace('data-f="t"', 'data-f="t"');
-    ctl = '<div class="ctl"><span class="lab">Triangle</span>' + TRIP.map(function (t, i) { return '<button type="button" class="btn ' + (i === w.t ? '' : 'alt ') + 'small" data-act="w-adj" data-w="pyth" data-f="t" data-d="' + (i - w.t) + '" data-min="0" data-max="3"' + (i === w.t ? ' aria-pressed="true"' : '') + '>' + t.join(' ; ') + '</button>'; }).join(' ') + '</div>';
-    if (w.rep === 'calcul') view = '<div class="card" style="gap:.2rem">' + rich('$$' + a + '^{2}+' + b + '^{2}=' + (a * a) + '+' + (b * b) + '=' + (c * c) + '$$') + rich('$$' + c + '^{2}=' + (c * c) + '$$') + '<p class="small muted">Les deux sommes sont égales : le triangle est rectangle.</p></div>';
-    else if (w.rep === 'schema') view = tbl('Carrés des côtés', '<tr><th scope="row">Côté</th><td>' + a + '</td><td>' + b + '</td><td>' + c + ' (hypoténuse)</td></tr><tr><th scope="row">Carré</th><td>' + (a * a) + '</td><td>' + (b * b) + '</td><td>' + (c * c) + '</td></tr><tr><th scope="row">Somme</th><td colspan="2">' + (a * a) + ' + ' + (b * b) + ' = ' + (a * a + b * b) + '</td><td>' + (c * c) + '</td></tr>');
-    else {
-      var s = 6, svg = '<svg viewBox="0 0 600 ' + (c * s + 60) + '" role="img" aria-label="Trois carrés dont les côtés mesurent ' + a + ', ' + b + ' et ' + c + ' : les aires sont ' + (a * a) + ', ' + (b * b) + ' et ' + (c * c) + '">';
-      var x = 20; [[a, 'on'], [b, 'on'], [c, '']].forEach(function (q) { svg += '<rect class="seg ' + q[1] + '" x="' + x + '" y="20" width="' + (q[0] * s) + '" height="' + (q[0] * s) + '"/><text class="svgtxt ' + q[1] + '" x="' + (x + q[0] * s / 2) + '" y="' + (20 + q[0] * s / 2 + 6) + '" text-anchor="middle">' + (q[0] * q[0]) + '</text><text class="svgtxt" x="' + (x + q[0] * s / 2) + '" y="' + (20 + c * s + 28) + '" text-anchor="middle">côté ' + q[0] + '</text>'; x += q[0] * s + 30; });
-      view = svg + '</svg>';
-    }
-    return ctl + '<p style="margin:0" aria-live="polite">' + rich('$' + a + '^{2}+' + b + '^{2}=' + (a * a + b * b) + '=' + c + '^{2}$') + '</p>' + repTabs('pyth', w) + view;
+    var w = wstate('pyth', { a: 3, b: 4, rep: 'concret' }), a = w.a, b = w.b, cc = a * a + b * b, view;
+    var ctl = pythSlider('a', 'Côté a', a) + pythSlider('b', 'Côté b', b);
+    if (w.rep === 'calcul') view = '<div class="card" style="gap:.2rem">' + rich('$$a^{2}+b^{2}=c^{2}$$') + rich('$$' + a + '^{2}+' + b + '^{2}=' + (a * a) + '+' + (b * b) + '=' + cc + '$$') + '<p class="small muted">c² est la somme des carrés des deux autres côtés.</p></div>';
+    else if (w.rep === 'schema') view = tbl('Carrés des côtés', '<tr><th scope="row">Côté</th><td>' + a + '</td><td>' + b + '</td><td>c</td></tr><tr><th scope="row">Carré (aire)</th><td>' + (a * a) + '</td><td>' + (b * b) + '</td><td>' + cc + '</td></tr><tr><th scope="row">Somme</th><td colspan="2">' + (a * a) + ' + ' + (b * b) + ' = ' + cc + '</td><td>' + cc + '</td></tr>');
+    else view = '<figure class="fig" data-pyth data-fa="' + (w.pa == null ? a : w.pa) + '" data-fb="' + (w.pb == null ? b : w.pb) + '" data-ta="' + a + '" data-tb="' + b + '">' + pythSVG(w.pa == null ? a : w.pa, w.pb == null ? b : w.pb) + '</figure>';
+    return ctl + '<p style="margin:0" id="pyth-eq" aria-live="polite">' + pythEq(a, b) + '</p>' + repTabs('pyth', w) + view;
+  }
+  function animPyth() {
+    var el = document.querySelector('[data-pyth]'); if (!el) return;
+    var fa = +el.dataset.fa, fb = +el.dataset.fb, ta = +el.dataset.ta, tb = +el.dataset.tb, w = ui.w.pyth;
+    if (w) { w.pa = ta; w.pb = tb; }
+    if (fa === ta && fb === tb) return;
+    var t0 = null, d = 320;
+    function step(t) { if (t0 === null) t0 = t; var k = Math.min(1, (t - t0) / d), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; if (!document.body.contains(el)) return; el.innerHTML = pythSVG(fa + (ta - fa) * e, fb + (tb - fb) * e); if (k < 1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
   }
   function thalesW() {
     var w = wstate('thal', { k: 2 }), k = w.k, ctl = adj('thal', 'k', 'AB est AM multiplié par', k, 2, 4), view;
@@ -4518,8 +4637,18 @@ figure.fig svg { width: 100%; height: auto; display: block; }
     return h + '<p class="lc-retenir"><strong>À retenir :</strong> ' + rich(Lc.retenir) + '</p></section>';
   }
   function lessonCard(id) { return lessonLook(id) + lessonKeep(id); }
+  var MODE = {
+    s1: ['Choisis en combien de groupes on partage les 36 élèves.', 'Avec − et +, choisis combien de groupes tu prends.', 'Regarde le dessin, le schéma et le calcul : ils disent la même chose.'],
+    s10: ['Déplace le curseur ou utilise − et + pour changer les côtés a et b.', 'Regarde les carrés grandir : les deux petits carrés ensemble valent le grand carré bleu.', 'Relève les défis en bas.'],
+    s12: ['Choisis un triangle avec les boutons.', 'Regarde quel côté est l’opposé, l’adjacent et l’hypoténuse pour l’angle marqué.', 'Relève les défis en bas.'],
+    s13: ['Choisis une série de nombres avec les boutons.', 'Regarde comment la moyenne, la médiane et l’étendue se calculent.', 'Relève les défis en bas.']
+  };
+  function modeHTML(id) {
+    var m = MODE[id] || ['Change les nombres avec − et +.', 'Regarde ce qui bouge : le dessin, le schéma et le calcul montrent les mêmes nombres.', 'Relève les défis en bas.'];
+    return '<ol class="mode muted">' + m.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>';
+  }
   function manipCard(sq, st, letter) {
-    return '<section class="card" aria-labelledby="mp-t"><div class="row"><h2 id="mp-t" class="grow" style="margin:0">' + letter + '. Je manipule</h2>' + (st.cpa ? pill('good', 'Fait') : pill('off', 'À faire')) + '</div><p class="muted" style="margin:0">Mode d’emploi : 1. Change les nombres avec − et +. 2. Regarde ce qui bouge dans les trois vues, qui montrent les mêmes nombres. 3. Relève les défis en bas.</p>' + widgetHTML(sq.id) + (function () { var pg = labProgress(sq.id), full = pg.total === 0 || pg.done === pg.total; return '<div class="row end"><button type="button" class="btn' + (full || st.cpa ? '' : ' quiet') + '" data-act="cpa-done">' + (st.cpa ? 'J’ai tout vu' : full ? 'J’ai compris, continuer' : 'Continuer sans finir les défis') + '</button></div></section>'; })();
+    return '<section class="card" aria-labelledby="mp-t"><div class="row"><h2 id="mp-t" class="grow" style="margin:0">' + letter + '. Je manipule</h2>' + (st.cpa ? pill('good', 'Fait') : pill('off', 'À faire')) + '</div>' + modeHTML(sq.id) + '' + widgetHTML(sq.id) + (function () { var pg = labProgress(sq.id), full = pg.total === 0 || pg.done === pg.total; return '<div class="row end"><button type="button" class="btn' + (full || st.cpa ? '' : ' quiet') + '" data-act="cpa-done">' + (st.cpa ? 'J’ai tout vu' : full ? 'J’ai compris, continuer' : 'Continuer sans finir les défis') + '</button></div></section>'; })();
   }
   function exampleCard(sq, st, letter, seen) {
     var ex = E.EXAMPLES && E.EXAMPLES[sq.id], exo = ex ? null : E.buildSet(sq.id, variant() === 'easy' ? 'std' : 'easy')[0];
@@ -4952,6 +5081,7 @@ figure.fig svg { width: 100%; height: auto; display: block; }
         }
       }
     })();
+    animPyth();
     var f = ui.panel ? '#ptitle' : ui.focus; ui.focus = null;
     if (f) { var el = document.querySelector(f); if (el) { try { el.focus({ preventScroll: f !== '#h1' && f !== '#ptitle' ? false : true }); } catch (e) { el.focus(); } } }
   }
@@ -5128,7 +5258,12 @@ figure.fig svg { width: 100%; height: auto; display: block; }
   }
   function onInput(e) {
     var t = e.target;
-    if (t.getAttribute('data-input') === 'synth') seqState(ui.view.split('-')[1]).synth = t.value;
+    if (t.getAttribute('data-input') === 'pyth') {
+      var pw = ui.w.pyth, pf = t.getAttribute('data-f'); pw[pf] = +t.value; pw.pa = pw.a; pw.pb = pw.b;
+      var fg = document.querySelector('[data-pyth]'); if (fg) fg.innerHTML = pythSVG(pw.a, pw.b);
+      var eq = document.getElementById('pyth-eq'); if (eq) eq.innerHTML = pythEq(pw.a, pw.b);
+      var pv = document.getElementById('pv-' + pf); if (pv) pv.textContent = t.value;
+    } else if (t.getAttribute('data-input') === 'synth') seqState(ui.view.split('-')[1]).synth = t.value;
     else if (t.getAttribute('data-input') === 'bilan-txt') seqState(ui.view.split('-')[1]).bilan.txt = t.value;
     else if (t.id === 'ans' || t.id === 'ansd') { syncLast(); }
     else return;
@@ -5136,6 +5271,7 @@ figure.fig svg { width: 100%; height: auto; display: block; }
   }
   function onChange(e) {
     var t = e.target;
+    if (t.getAttribute('data-input') === 'pyth') { render(); return; }
     if (t.hasAttribute('data-toggle')) { P()[t.getAttribute('data-toggle')] = t.checked; save(); ui.focus = null; applyProfile(); render(); var el = document.querySelector('[data-toggle=' + t.getAttribute('data-toggle') + ']'); if (el) el.focus(); }
     else if (t.getAttribute('data-select') === 'cur') { S.cur = t.value; save(); ui.focus = S.cur ? '#chap-focus' : null; render(); if (S.cur && sqOf(S.cur)) toast('Chapitre noté : ' + sqOf(S.cur).titre); }
     else if (t.getAttribute('data-select') === 'skin') { P().skin = t.value; save(); applyProfile(); }
