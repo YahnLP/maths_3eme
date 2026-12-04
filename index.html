@@ -3695,7 +3695,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
   }
 
   /* ---------- Manipulations (concret, schéma, calcul) ---------- */
-  function wstate(name, init) { if (!ui.w[name]) { ui.w[name] = init; ui.w[name].rep = init.rep || (P().calc || P().dys ? 'concret' : 'schema'); } return ui.w[name]; }
+  function wstate(name, init) { if (!ui.w[name]) { ui.w[name] = init; ui.w[name].rep = init.rep || 'concret'; } return ui.w[name]; }
   function repTabs(name, w) {
     var reps = [['concret', 'Manipuler'], ['schema', 'Schéma'], ['calcul', 'Calcul']];
     return '<div class="tabs" role="group" aria-label="Façon de voir">' + reps.map(function (r) {
@@ -4145,11 +4145,12 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     var w = wstate('mod', { x: 3 }), x = w.x, T = 5 + 4 * x, ctl = adj('mod', 'x', 'Mois x', x, 0, 8), view;
     var verdict = T === 29 ? 'C’est égal à 29 : x = 6 mois.' : T < 29 ? 'Il manque ' + (29 - T) + ' €.' : 'Il y a ' + (T - 29) + ' € de trop.';
     if (w.rep === 'concret') {
-      var sc = 16, svg = '<svg viewBox="0 0 600 150" role="img" aria-label="Après ' + x + ' mois : 5 euros d’inscription et ' + x + ' fois 4 euros, soit ' + T + ' euros. Objectif : 29 euros">';
+      var sc = 16, svg = '<svg viewBox="0 0 600 136" role="img" aria-label="Après ' + x + ' mois : 5 euros d’inscription et ' + x + ' fois 4 euros, soit ' + T + ' euros. Objectif : 29 euros">';
       svg += '<rect class="seg on" x="20" y="40" width="' + (5 * sc) + '" height="40"/><text class="svgtxt on" x="' + (20 + 5 * sc / 2) + '" y="65" text-anchor="middle">5</text>';
       for (var i = 0; i < x; i++) svg += '<rect class="seg" x="' + (20 + 5 * sc + i * 4 * sc) + '" y="40" width="' + (4 * sc) + '" height="40"/><text class="svgtxt" x="' + (20 + 5 * sc + i * 4 * sc + 2 * sc) + '" y="65" text-anchor="middle">4</text>';
-      svg += '<line class="tick" x1="' + (20 + 29 * sc) + '" y1="28" x2="' + (20 + 29 * sc) + '" y2="96"/><text class="svgtxt" x="' + (20 + 29 * sc) + '" y="22" text-anchor="middle">29 €</text>';
-      svg += '<text class="svgtxt" x="20" y="125">Inscription 5 € + ' + x + ' × 4 € = ' + T + ' €</text></svg>';
+      var gx = 20, gw = 29 * sc;
+      svg += '<line class="tick" x1="' + gx + '" y1="100" x2="' + (gx + gw) + '" y2="100"/><line class="tick" x1="' + gx + '" y1="94" x2="' + gx + '" y2="106"/><line class="tick" x1="' + (gx + gw) + '" y1="94" x2="' + (gx + gw) + '" y2="106"/><text class="svgtxt" x="' + (gx + gw / 2) + '" y="124" text-anchor="middle">objectif : 29 €</text>';
+      svg += '<text class="svgtxt" x="20" y="24">Payé : 5 € + ' + x + ' × 4 € = ' + T + ' €</text></svg>';
       view = svg;
     } else if (w.rep === 'schema') {
       view = '<table class="ptable"><caption class="sr">Prix payé selon le nombre de mois</caption><tbody><tr><th scope="row">Mois x</th>' + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (m) { return '<td' + (m === x ? ' style="font-weight:700;text-decoration:underline"' : '') + '>' + m + '</td>'; }).join('') + '</tr><tr><th scope="row">Prix (€)</th>' + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (m) { return '<td' + (m === x ? ' style="font-weight:700;text-decoration:underline"' : '') + '>' + (5 + 4 * m) + '</td>'; }).join('') + '</tr></tbody></table>';
@@ -4161,6 +4162,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
 
   /* ---------- Widgets des détours ---------- */
   function fmtc(x) { return String(parseFloat(x.toFixed(4))).replace('.', ','); }
+  function prEq(r, T) { var a = '\\frac{' + r + '}{' + T + '}', c = ftx(r, T); return a === c ? a : a + '=' + c; }
   function tbl(cap, rows) { return '<table class="ptable"><caption class="sr">' + cap + '</caption><tbody>' + rows + '</tbody></table>'; }
   function placeW() {
     var w = wstate('place', { k: 1 }), k = w.k, val = 3.45 * Math.pow(10, k), cols = ['C', 'D', 'U', 'd', 'c', 'm', 'dm'];
@@ -4371,10 +4373,10 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
   }
   function probaW() {
     var w = wstate('prb', { r: 3, b: 5 }), r = w.r, b = w.b, T = r + b, ctl = adj('prb', 'r', 'Boules rouges', r, 1, 8) + adj('prb', 'b', 'Boules bleues', b, 1, 8), view;
-    if (w.rep === 'calcul') view = '<div class="card" style="gap:.2rem">' + rich('$$P(\\text{rouge})=\\frac{' + r + '}{' + T + '}=' + ftx(r, T) + '$$') + rich('$$P(\\text{bleue})=1-\\frac{' + r + '}{' + T + '}=' + ftx(b, T) + '$$') + '<p class="small muted">Les deux probabilités s’additionnent pour donner 1.</p></div>';
+    if (w.rep === 'calcul') view = '<div class="card" style="gap:.2rem">' + rich('$$P(\\text{rouge})=' + prEq(r, T) + '$$') + rich('$$P(\\text{bleue})=1-\\frac{' + r + '}{' + T + '}=' + ftx(b, T) + '$$') + '<p class="small muted">Les deux probabilités s’additionnent pour donner 1.</p></div>';
     else if (w.rep === 'schema') view = tbl('Cas favorables et cas possibles', '<tr><th scope="row">Rouges (favorables)</th><td>' + r + '</td></tr><tr><th scope="row">Bleues</th><td>' + b + '</td></tr><tr><th scope="row">Total (cas possibles)</th><td>' + T + '</td></tr><tr><th scope="row">P(rouge)</th><td>' + rich('$\\frac{' + r + '}{' + T + '}$') + '</td></tr>');
     else view = E.urnSVG(r, b, 0);
-    return ctl + '<p style="margin:0" aria-live="polite">' + rich('$P(\\text{rouge})=\\frac{' + r + '}{' + T + '}=' + ftx(r, T) + '$') + '</p>' + repTabs('prb', w) + view;
+    return ctl + '<p style="margin:0" aria-live="polite">' + rich('$P(\\text{rouge})=' + prEq(r, T) + '$') + '</p>' + repTabs('prb', w) + view;
   }
   function diagW() {
     var w = wstate('dgm', { a: 6, b: 3, c: 1 }), a = w.a, b = w.b, c = w.c, T = a + b + c, view;
