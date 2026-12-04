@@ -309,7 +309,7 @@ figure.fig svg { width: 100%; height: auto; display: block; }
 .compgrid { display: flex; flex-direction: column; gap: var(--gap); }
 @media (min-width: 1000px) { .compgrid { display: grid; } }
 
-@media (min-width: 1000px) { main:not(.wide) { max-width: 56rem; } .top-in { max-width: 56rem; } .is-wide .top-in { max-width: 76rem; } }
+@media (min-width: 1000px) { main:not(.wide) { max-width: 56rem; } .top-in { max-width: 62rem; } .is-wide .top-in { max-width: 76rem; } }
 
 .rng { flex: 1 1 8rem; min-width: 6rem; accent-color: var(--accent); height: 2.2rem; cursor: pointer; }
 .mode { margin: .2rem 0 .4rem; padding-left: 1.3rem; display: grid; gap: .3rem; }
@@ -357,6 +357,8 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
 .lw-view .ptable th { white-space: nowrap; }
 
 .sitwrap { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+@media (min-width: 40rem) { .top-in nav button { padding-left: .65rem; padding-right: .65rem; } .top-in { gap: .5rem .6rem; } }
+@media (min-width: 40rem) and (max-width: 1099px) { .brand span { display: none; } }
 
 </style>
 </head>
@@ -4436,7 +4438,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
   }
 
   /* ---------- Navigation ---------- */
-  var VIEWS = ['sequence-s13', 'sequence-s14', 'sequence-s15', 'controle5', 'sequence-s10', 'sequence-s11', 'sequence-s12', 'controle4', 'examen', 'auto-A', 'auto-B', 'sequence-s7', 'sequence-s8', 'sequence-s9', 'controle3', 'sonde', 'detour-r1', 'detour-r2', 'detour-r3', 'detour-r4', 'detour-r5', 'detour-r6', 'accueil', 'contrat', 'diagnostic', 'parcours', 'sequence-s1', 'sequence-s2', 'sequence-s3', 'sequence-s4', 'sequence-s5', 'sequence-s6', 'controle', 'controle2', 'notes', 'coach'];
+  var VIEWS = ['sequence-s13', 'sequence-s14', 'sequence-s15', 'controle5', 'sequence-s10', 'sequence-s11', 'sequence-s12', 'controle4', 'examen', 'auto-A', 'auto-B', 'sequence-s7', 'sequence-s8', 'sequence-s9', 'controle3', 'sonde', 'detour-r1', 'detour-r2', 'detour-r3', 'detour-r4', 'detour-r5', 'detour-r6', 'reviser', 'accueil', 'contrat', 'diagnostic', 'parcours', 'sequence-s1', 'sequence-s2', 'sequence-s3', 'sequence-s4', 'sequence-s5', 'sequence-s6', 'controle', 'controle2', 'notes', 'coach'];
   function go(v, keepScroll) {
     if (VIEWS.indexOf(v) < 0) v = 'accueil';
     ui.view = v; ui.focus = '#h1'; ui.dlgFb = null;
@@ -4444,9 +4446,9 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     render();
     if (!keepScroll) window.scrollTo(0, 0);
   }
-  function navActive() { return ui.view.indexOf('sequence') === 0 || ui.view === 'diagnostic' || ui.view.indexOf('controle') === 0 ? 'parcours' : ui.view; }
+  function navActive() { return ui.view.indexOf('detour-') === 0 ? 'reviser' : ui.view.indexOf('sequence') === 0 || ui.view === 'diagnostic' || ui.view.indexOf('controle') === 0 ? 'parcours' : ui.view; }
   function headerHTML() {
-    var items = [['accueil', 'Accueil'], ['parcours', 'Mon parcours'], ['notes', 'Mes notes'], ['examen', 'Examen'], ['coach', 'Mon coach']], cur = navActive();
+    var items = [['accueil', 'Accueil'], ['parcours', 'Mon parcours'], ['reviser', 'Réviser'], ['notes', 'Mes notes'], ['examen', 'Examen'], ['coach', 'Mon coach']], cur = navActive();
     return '<a class="skip" href="#main" data-act="skip-main">Aller au contenu</a><header class="top"><div class="top-in"><div class="brand"><i aria-hidden="true">∑</i><span>Parcours maths 3e</span></div><nav aria-label="Navigation principale">' +
       items.map(function (n) { return '<button type="button" data-act="go" data-v="' + n[0] + '"' + (cur === n[0] ? ' aria-current="page"' : '') + '>' + n[1] + '</button>'; }).join('') +
       '</nav><button type="button" class="btn alt small" data-act="panel-open" aria-haspopup="dialog">' + IC.gear + ' Mes aides</button></div></header>';
@@ -5185,6 +5187,16 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     var pr = t.seqs.reduce(function (s, id) { return s + seqProgress(id); }, 0), tot = 4 * t.seqs.length;
     return { pr: pr, tot: tot, next: t.seqs.filter(function (id) { return seqProgress(id) < 4; })[0] };
   }
+  var REV_NIV = { r1: '6e', r2: '6e – 5e', r3: '5e', r4: '5e', r5: '6e – 5e', r6: '6e' };
+  function viewReviser() {
+    var h = '<h1 id="h1" tabindex="-1">Réviser les classes précédentes</h1><p>Un trou dans les bases ralentit tout le reste. Choisis un thème, à ton rythme : chaque parcours de révision se fait en trois étapes (comprendre, s’entraîner, vérifier) et tu peux y revenir quand tu veux.</p>';
+    h += '<div class="grid">' + E.DETOURS.map(function (d) {
+      var ds = dstate(d), n = [0, 1, 2].filter(function (i) { return dDone(ds, i); }).length;
+      return '<section class="card"><div class="row"><h2 class="grow" style="margin:0;font-size:1.1rem">' + esc(d.titre || E.GAPS[d.gap].titre) + '</h2>' + pill(n === 3 ? 'good' : 'off', n === 3 ? 'Fait' : n + ' sur 3') + '</div><p class="small muted" style="margin:0">Niveau ' + REV_NIV[d.id] + '</p><p style="margin:0">' + esc(d.intro) + '</p><div class="row end"><button type="button" class="btn' + (n ? ' quiet' : '') + '" data-act="go" data-v="detour-' + d.id + '">' + (n === 3 ? 'Revoir' : n ? 'Continuer' : 'Commencer') + '</button></div></section>';
+    }).join('') + '</div>';
+    h += '<section class="card" style="border-style:dashed"><h2 style="margin:0;font-size:1.05rem">Bientôt</h2><p style="margin:0">D’autres révisions sont en préparation : les puissances, les racines carrées, les périmètres et les aires, la proportionnalité de 5e. Dis-le à ton coach si un thème te manque.</p></section>';
+    return h;
+  }
   function viewExamen() {
     var h = '<h1 id="h1" tabindex="-1">Je me prépare à l’examen</h1>';
     h += '<section class="card"><h2>L’épreuve de maths du brevet</h2><ul><li>2 heures, notée sur 20 (format en vigueur depuis la session 2026).</li><li><strong>Partie 1, automatismes :</strong> 20 minutes, 6 points, questions courtes, sans calculatrice, sans justification.</li><li><strong>Partie 2, raisonnement et problèmes :</strong> 1 h 40, 14 points, avec calculatrice, réponses à justifier.</li></ul><p class="small muted">Les anciens sujets n’ont pas la partie automatismes : entraîne-toi ici et sur les sujets zéro du ministère.</p></section>';
@@ -5229,6 +5241,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       case 'controle3': body = viewControle(3); break;
       case 'sonde': body = viewSonde(); break;
       case 'detour-r1': case 'detour-r2': case 'detour-r3': case 'detour-r4': case 'detour-r5': case 'detour-r6': body = viewDetour(ui.view.split('-')[1]); break;
+      case 'reviser': body = viewReviser(); break;
       case 'notes': body = viewNotes(); break;
       case 'coach': body = viewCoach(); break;
       default: body = viewAccueil();
@@ -5239,7 +5252,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     applyProfile();
     (function () {
       var m = document.getElementById('main'), app = document.getElementById('app'); if (!m) return;
-      var home = ui.view === 'accueil', dash = { parcours: 1, notes: 1, examen: 1, coach: 1 }[ui.view] === 1, comp = !!m.querySelector(':scope > section #mp-t'), wide = home || dash || comp;
+      var home = ui.view === 'accueil', dash = { parcours: 1, notes: 1, examen: 1, coach: 1 }[ui.view] === 1, comp = !!m.querySelector(':scope > section #mp-t'), wide = home || dash || comp || ui.view === 'reviser';
       app.classList.toggle('is-wide', wide); if (!wide) return;
       m.classList.add('wide');
       Array.prototype.forEach.call(m.querySelectorAll(':scope > section.card'), function (c, i) {
