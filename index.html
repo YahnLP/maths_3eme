@@ -3338,8 +3338,16 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
 
   /* Exemples animés : un schéma qui change à chaque étape. */
   E.EXAMPLES = {
-    s1: { prompt: 'Calcule $\\frac{1}{4}$ de 36 élèves.', lines: ['Je partage les 36 élèves en 4 groupes égaux : $36\\div4=9$ élèves par groupe.', 'Je prends 1 groupe : $9\\times1=9$.', 'Réponse : $\\frac{1}{4}$ de 36, c’est **9 élèves**.'], scene: function (p) { return p === 0 ? E.shareSVG(36, 1, 0) : p === 1 ? E.shareSVG(36, 4, 0, { counts: true }) : E.shareSVG(36, 4, 1, { counts: true }); } },
-    s2: { prompt: 'Calcule 25 % de 80 €.', lines: ['100 %, c’est tout le prix : 80 €.', '25 %, c’est un quart. Je coupe en 4 parts égales : $80\\div4=20$.', 'Réponse : 25 % de 80 €, c’est **20 €**.'], scene: function (p) { return p === 0 ? E.barModelSVG(1, 0, '100 % = 80 €', [''], ['80 €']) : p === 1 ? E.barModelSVG(4, 0, '100 % = 80 €', ['25 %', '25 %', '25 %', '25 %'], ['', '', '', '']) : E.barModelSVG(4, 1, '100 % = 80 €', ['25 %', '25 %', '25 %', '25 %'], ['20 €', '', '', '']); } }
+    s1: { why: [
+      ['Le chiffre du **bas** de la fraction (4) dit en combien de parts égales on partage. On partage donc les 36 élèves en 4 groupes, avec le même nombre dans chaque groupe : $36\\div4=9$.', 'Imagine 36 bonbons à répartir dans 4 assiettes. Pour que ce soit juste, chaque assiette reçoit le même nombre : 9 bonbons.'],
+      ['Le chiffre du **haut** (1) dit combien de parts on garde. Ici on garde 1 groupe sur les 4 : il y a 9 élèves dedans.', 'Sur le dessin, un seul groupe est colorié : c’est celui qu’on garde. Compte les élèves dedans : 9.'],
+      ['On a trouvé le nombre d’élèves d’un groupe. Comme on en garde un seul, la réponse est 9 élèves.', 'Pour vérifier, remets les 4 groupes : $4\\times9=36$. Le compte est bon.']
+    ], prompt: 'Calcule $\\frac{1}{4}$ de 36 élèves.', lines: ['Je partage les 36 élèves en 4 groupes égaux : $36\\div4=9$ élèves par groupe.', 'Je prends 1 groupe : $9\\times1=9$.', 'Réponse : $\\frac{1}{4}$ de 36, c’est **9 élèves**.'], scene: function (p) { return p === 0 ? E.shareSVG(36, 1, 0) : p === 1 ? E.shareSVG(36, 4, 0, { counts: true }) : E.shareSVG(36, 4, 1, { counts: true }); } },
+    s2: { why: [
+      ['Le pourcentage compare une partie à un tout. **100 %**, c’est le tout : ici, le prix complet, 80 €.', 'Comme « toute la tablette de chocolat » : 100 %, c’est la tablette entière, avant d’en manger un morceau.'],
+      ['**25 %** veut dire 25 parts sur 100. Comme 25 + 25 + 25 + 25 = 100, il faut 4 parts de 25 % pour faire le tout. 25 %, c’est donc **un quart**. Pour trouver un quart, on partage en 4 : $80\\div4=20$.', 'Regarde le dessin : la barre entière (100 %) est coupée en 4 morceaux identiques. Chaque morceau vaut 25 %. Les 4 morceaux font 80 €, donc 1 morceau fait 20 € (car $4\\times20=80$).'],
+      ['On cherchait 25 %, c’est-à-dire **un seul morceau** de la barre : 20 €. Pour vérifier, on remet les 4 morceaux : $4\\times20=80$. C’est bien le prix de départ.', 'Un morceau sur les quatre est colorié : c’est lui qui vaut 25 %. Son prix est celui qu’on vient de calculer, 20 €.']
+    ], prompt: 'Calcule 25 % de 80 €.', lines: ['100 %, c’est tout le prix : 80 €.', 'Il faut 4 parts de 25 % pour faire 100 % : 25 %, c’est donc un quart. Je coupe en 4 parts égales : $80\\div4=20$.', 'Réponse : 25 % de 80 €, c’est **20 €**.'], scene: function (p) { return p === 0 ? E.barModelSVG(1, 0, '100 % = 80 €', [''], ['80 €']) : p === 1 ? E.barModelSVG(4, 0, '100 % = 80 €', ['25 %', '25 %', '25 %', '25 %'], ['', '', '', '']) : E.barModelSVG(4, 1, '100 % = 80 €', ['25 %', '25 %', '25 %', '25 %'], ['20 €', '', '', '']); } }
   };
 })((typeof window !== 'undefined' ? window : globalThis).Engine);
 
@@ -4755,8 +4763,16 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     h += '<div class="prompt cahier"><p style="margin:0">' + rich(ex ? ex.prompt : exo.prompt) + '</p></div>';
     h += ex ? '<figure class="fig">' + ex.scene(p) + '</figure>' : (exo.fig ? '<figure class="fig">' + exo.fig + '</figure>' : '') + tableHTML(exo);
     if (p) h += '<ol class="exlines" aria-live="polite">' + lines.slice(0, p).map(function (l, k) { return '<li' + (k === p - 1 && !seen ? ' class="last"' : '') + '>' + rich(l) + '</li>'; }).join('') + '</ol>';
+    if (!seen && p) {
+      var why = ex && ex.why ? ex.why[p - 1] : ['Relis la ligne à voix haute, puis regarde le dessin : repère ce qui a changé depuis l’étape d’avant.', 'Reviens à l’étape précédente et regarde-la encore. Tu peux aussi noter ta question pour ton coach.'],
+        lvl = Math.max(st.exWhy || 0, variant() === 'easy' ? 1 : 0);
+      h += '<div class="row" style="gap:.5rem;flex-wrap:wrap">';
+      if (lvl < 2) h += '<button type="button" class="btn quiet small" data-act="ex-why">' + (lvl ? 'Explique-moi autrement' : 'Je n’ai pas compris cette étape') + '</button>';
+      h += '</div>';
+      if (lvl >= 1) h += '<div class="callout info" role="status"><p style="margin:0"><strong>' + (lvl >= 2 ? 'Autrement dit :' : 'Pourquoi on fait ça :') + '</strong> ' + rich(why[Math.min(lvl, 2) - 1]) + '</p>' + (lvl >= 2 ? '<p class="small muted" style="margin:.4rem 0 0">Toujours pas clair ? Revois l’étape d’avant, ou écris ta question à ton coach (page Mon coach). Ce n’est pas grave de ne pas comprendre du premier coup.</p>' : '') + '</div>';
+    }
     if (seen) h += '<div class="row end"><button type="button" class="btn quiet" data-act="ex-replay">Revoir pas à pas</button></div>';
-    if (!seen) h += '<div class="row end">' + (p < tot ? '<button type="button" class="btn" data-act="ex-next">' + (p ? 'Étape suivante' : 'Commencer') + '</button>' : '<button type="button" class="btn" data-act="ex-read">J’ai compris l’exemple</button>') + '</div>';
+    if (!seen) h += '<div class="row end">' + (p ? '<button type="button" class="btn quiet" data-act="ex-prev">Étape précédente</button>' : '') + (p < tot ? '<button type="button" class="btn" data-act="ex-next">' + (p ? 'Étape suivante' : 'Commencer') + '</button>' : '<button type="button" class="btn" data-act="ex-read">J’ai compris l’exemple</button>') + '</div>';
     return h + '</section>';
   }
   function stepComprendre(sq, st) {
@@ -5261,7 +5277,9 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       case 'fb-later': ui.fbHide = true; render(); break;
       case 'lc-short': S.lcShort = !S.lcShort; save(); render(); break;
       case 'ex-replay': st = seqState(ui.view.split('-')[1]); st.exReplay = true; st.exStep = 0; save(); render(); break;
-      case 'ex-next': st = seqState(ui.view.split('-')[1]); st.exStep = (st.exStep || 0) + 1; save(); render(); break;
+      case 'ex-prev': st = seqState(ui.view.split('-')[1]); st.exStep = Math.max(0, (st.exStep || 0) - 1); st.exWhy = 0; save(); render(); break;
+      case 'ex-why': st = seqState(ui.view.split('-')[1]); st.exWhy = Math.min(2, Math.max(st.exWhy || 0, variant() === 'easy' ? 1 : 0) + 1); save(); render(); break;
+      case 'ex-next': st = seqState(ui.view.split('-')[1]); st.exStep = (st.exStep || 0) + 1; st.exWhy = 0; save(); render(); break;
       case 'ex-read': st = seqState(ui.view.split('-')[1]); st.ex = true; st.exReplay = false; save(); ui.focus = '#dl-t'; render(); break;
       case 'dlg-pick': dlgPick(+d.i); break;
       case 'cmp-pick': cmpPick(d.id); break;
