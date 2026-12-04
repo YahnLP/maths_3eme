@@ -2677,7 +2677,8 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     var items = [], i, svg;
     for (i = 0; i < r; i++) items.push(0); for (i = 0; i < b; i++) items.push(1); for (i = 0; i < (j || 0); i++) items.push(2);
     svg = '<svg viewBox="0 0 520 ' + (30 + Math.ceil(items.length / 10) * 40) + '" role="img" aria-label="Sac contenant ' + r + ' boules rouges, ' + b + ' boules bleues' + (j ? ' et ' + j + ' boules jaunes' : '') + '">';
-    items.forEach(function (c, k) { svg += '<circle class="seg' + (c === 0 ? ' on' : '') + '" cx="' + (30 + (k % 10) * 46) + '" cy="' + (26 + Math.floor(k / 10) * 40) + '" r="16"' + (c === 2 ? ' stroke-dasharray="4 3"' : '') + '/><text class="svgtxt' + (c === 0 ? ' on' : '') + '" x="' + (30 + (k % 10) * 46) + '" y="' + (32 + Math.floor(k / 10) * 40) + '" text-anchor="middle">' + ['R', 'B', 'J'][c] + '</text>'; });
+    var FILL = ['#d64545', '#2f5fd0', '#f0b429'], INK = ['#fff', '#fff', '#1b2333'], LET = ['R', 'B', 'J'];
+    items.forEach(function (c, k) { var cx = 30 + (k % 10) * 46, cy = 26 + Math.floor(k / 10) * 40; svg += '<circle cx="' + cx + '" cy="' + cy + '" r="16" fill="' + FILL[c] + '" stroke="#1b2333" stroke-width="2"/><ellipse cx="' + (cx - 5) + '" cy="' + (cy - 7) + '" rx="5" ry="3" fill="#fff" opacity=".35"/><text class="svgtxt" x="' + cx + '" y="' + (cy + 6) + '" text-anchor="middle" style="fill:' + INK[c] + ';font-weight:700">' + LET[c] + '</text>'; });
     return svg + '</svg>';
   };
 
