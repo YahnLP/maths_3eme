@@ -4753,8 +4753,29 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       '<p class="small muted" style="margin:0">Quand la masse à gauche est égale à la masse à droite, l’aiguille est au milieu : la balance est en <strong>équilibre</strong>.</p></div>' +
       '<h3 style="margin:.8rem 0 .2rem">La balance et les équations</h3><p class="muted" style="margin:0">Les sacs ont tous la même masse x, qu’on ne connaît pas. La balance reste en équilibre : on peut y retrouver x.</p>';
   }
+
+  /* Optionnel (s3) : heures décimales <-> heures et minutes */
+  var TC_MIN = [0, 6, 12, 15, 18, 24, 30, 36, 42, 45, 48, 54];
+  function dtex(n) { return String(n).replace('.', ','); }
+  function tcRow(label, f, valTxt, v, min, max) {
+    return '<div class="ctl"><span class="lab">' + label + '</span><button type="button" class="btn alt small" data-act="w-adj" data-w="tc" data-f="' + f + '" data-d="-1" data-min="' + min + '" data-max="' + max + '"' + (v <= min ? ' disabled' : '') + ' aria-label="Moins">−</button><span class="val" aria-live="polite">' + valTxt + '</span><button type="button" class="btn alt small" data-act="w-adj" data-w="tc" data-f="' + f + '" data-d="1" data-min="' + min + '" data-max="' + max + '"' + (v >= max ? ' disabled' : '') + ' aria-label="Plus">+</button></div>';
+  }
+  function timeConvCard() {
+    var open = !!ui.tcOpen, h = '<section class="card" aria-labelledby="tc-t" style="border-style:dashed"><div class="row"><h2 id="tc-t" class="grow" style="margin:0;font-size:1.05rem">Optionnel : heures décimales et heures-minutes</h2><button type="button" class="btn quiet small" data-act="tc-toggle" aria-expanded="' + open + '">' + (open ? 'Fermer' : 'Besoin d’aide ? Ouvrir') + '</button></div>';
+    if (!open) return h + '<p class="small muted" style="margin:0">2,5 h, est-ce 2 h 50 ou 2 h 30 ? Pour ne plus se tromper.</p></section>';
+    var w = ui.w.tc || (ui.w.tc = { x: 25, i: 3, hh: 2 }), H = Math.floor(w.x / 10), f = w.x % 10, mins = f * 6, x = w.x / 10, mm = TC_MIN[w.i], dec = mm / 60;
+    h += '<p style="margin:0">' + rich('Une heure vaut **60 minutes**. Donc $0,5\\unit{h}$, c’est la moitié de 60 minutes, pas « 50 minutes ».') + '</p>';
+    h += '<h3 style="margin:.4rem 0 0">1. Passer de 2,5 h à heures et minutes</h3>' + tcRow('Durée en heures', 'x', String(x).replace('.', ',') + ' h', w.x, 1, 40);
+    h += '<ol class="exlines">' + (f === 0 ? '<li>' + rich('$' + H + '$ heure(s) pile : il n’y a pas de partie décimale, donc pas de minutes.') + '</li>' :
+      '<li>' + rich('Je sépare : $' + dtex(x) + '\\unit{h}=' + H + '\\unit{h}+' + dtex(f / 10) + '\\unit{h}$.') + '</li><li>' + rich('Je convertis la partie décimale : $' + dtex(f / 10) + '\\times60=' + mins + '$ minutes.') + '</li>') +
+      '<li class="last">' + rich('$' + dtex(x) + '\\unit{h}=' + H + '\\unit{h}\\ ' + mins + '\\unit{min}$') + '</li></ol>';
+    h += '<h3 style="margin:.4rem 0 0">2. Passer de heures et minutes à un nombre décimal</h3>' + tcRow('Heures', 'hh', w.hh + ' h', w.hh, 0, 5) + tcRow('Minutes', 'i', mm + ' min', w.i, 0, TC_MIN.length - 1);
+    h += '<ol class="exlines"><li>' + rich(mm === 0 ? 'Il n’y a pas de minutes : la durée est $' + w.hh + '$ h.' : 'Je divise les minutes par 60 : $' + mm + '\\div60=' + dtex(dec) + '$.') + '</li><li class="last">' + rich('$' + w.hh + '\\unit{h}\\ ' + mm + '\\unit{min}=' + dtex(w.hh + dec) + '\\unit{h}$') + '</li></ol>';
+    h += '<p class="small muted" style="margin:0">' + rich('Quand la division ne tombe pas juste (par exemple 10 min : $10\\div60=0,1666\\ldots$), on arrondit, ou on garde les minutes.') + '</p>';
+    return h + '</section>';
+  }
   function manipCard(sq, st, letter) {
-    return '<section class="card" aria-labelledby="mp-t"><div class="row"><h2 id="mp-t" class="grow" style="margin:0">' + letter + '. Je manipule</h2>' + (st.cpa ? pill('good', 'Fait') : pill('off', 'À faire')) + '</div>' + (sq.id === 's5' ? balIntro() : '') + modeHTML(sq.id) + '' + widgetHTML(sq.id) + (function () { var pg = labProgress(sq.id), full = pg.total === 0 || pg.done === pg.total; return '<div class="row end"><button type="button" class="btn' + (full || st.cpa ? '' : ' quiet') + '" data-act="cpa-done">' + (st.cpa ? 'J’ai tout vu' : full ? 'J’ai compris, continuer' : 'Continuer sans finir les défis') + '</button></div></section>'; })();
+    return '<section class="card" aria-labelledby="mp-t"><div class="row"><h2 id="mp-t" class="grow" style="margin:0">' + letter + '. Je manipule</h2>' + (st.cpa ? pill('good', 'Fait') : pill('off', 'À faire')) + '</div>' + (sq.id === 's5' ? balIntro() : '') + modeHTML(sq.id) + '' + widgetHTML(sq.id) + (sq.id === 's3' ? '</section>' + timeConvCard() + '<section class="card" style="border:0;padding:0;box-shadow:none;background:none">' : '') + (function () { var pg = labProgress(sq.id), full = pg.total === 0 || pg.done === pg.total; return '<div class="row end"><button type="button" class="btn' + (full || st.cpa ? '' : ' quiet') + '" data-act="cpa-done">' + (st.cpa ? 'J’ai tout vu' : full ? 'J’ai compris, continuer' : 'Continuer sans finir les défis') + '</button></div></section>'; })();
   }
   function exampleCard(sq, st, letter, seen) {
     var ex = E.EXAMPLES && E.EXAMPLES[sq.id], exo = ex ? null : E.buildSet(sq.id, variant() === 'easy' ? 'std' : 'easy')[0];
@@ -5275,6 +5296,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       case 'fb-open': var fj = jalons().filter(function (x) { return x.id === d.id; })[0]; if (fj && FORM.url) { S.fb = S.fb || {}; S.fb[fj.id] = true; save(); try { window.open(formLink(fj), '_blank', 'noopener'); } catch (e) { location.href = formLink(fj); } toast('Merci ! Le questionnaire s’ouvre dans un nouvel onglet.'); render(); } break;
       case 'coach-send': S.coachSent = today(); save(); try { window.open(coachLink(), '_blank', 'noopener'); } catch (e) { location.href = coachLink(); } toast('Le formulaire s’ouvre : relis ton message, ajoute ta question et ton e-mail, puis envoie.'); break;
       case 'fb-later': ui.fbHide = true; render(); break;
+      case 'tc-toggle': ui.tcOpen = !ui.tcOpen; render(); break;
       case 'lc-short': S.lcShort = !S.lcShort; save(); render(); break;
       case 'ex-replay': st = seqState(ui.view.split('-')[1]); st.exReplay = true; st.exStep = 0; save(); render(); break;
       case 'ex-prev': st = seqState(ui.view.split('-')[1]); st.exStep = Math.max(0, (st.exStep || 0) - 1); st.exWhy = 0; save(); render(); break;
