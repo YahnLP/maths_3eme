@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Parcours maths 3e</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232347c8'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='44' fill='white'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#2347c8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -359,6 +361,15 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
 .sitwrap { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
 @media (min-width: 40rem) { .top-in nav button { padding-left: .65rem; padding-right: .65rem; } .top-in { gap: .5rem .6rem; } }
 @media (min-width: 40rem) and (max-width: 1099px) { .brand span { display: none; } }
+
+.sitefoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.75rem 1rem;padding:1.25rem 1rem 1.75rem;border-top:1px solid var(--line);margin-top:1.5rem;text-align:center}
+.sitelogo{height:2.6rem;width:auto;max-width:12rem;object-fit:contain}
+
+@keyframes rpsweep{from{stroke-dasharray:0 var(--c)}to{stroke-dasharray:var(--len) var(--c)}}
+.rp-sweep{animation:rpsweep 1.4s ease-out forwards}
+@keyframes rpfade{from{opacity:0}to{opacity:1}}
+.rp-proto{animation:rpfade .6s ease-out}
+@media (prefers-reduced-motion:reduce){.rp-sweep,.rp-proto{animation:none}.rp-sweep{stroke-dasharray:var(--len) var(--c)}}
 
 </style>
 </head>
@@ -3147,6 +3158,88 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       pw('Calcule ' + R('5^{2}') + '.', 25, [[10, 'Tu as calculé 5 × 2.'], [7, 'Tu as additionné.'], [52, 'Tu as juxtaposé.']], ['5 × 5.', '25.'], [R('5^{2}=25') + '.'])]
   };
 
+
+  /* ---------- G8 à G10 : racines carrées, périmètres et aires, proportionnalité ---------- */
+  function q(G, p, a, ws, hs, sol, u) { return g(G, p, a, ws, hs, [sol], u ? { u: u } : {}); }
+  var G8 = {
+    std: [
+      q('G8', 'Calcule ' + R('\\sqrt{49}') + '.', 7, [[24.5, 'Tu as divisé 49 par 2 : on cherche le nombre qui, multiplié par lui-même, donne 49.'], [14, 'Tu as calculé 7 + 7 ?'], [98, 'Tu as doublé 49.']], ['Quel nombre multiplié par lui-même donne 49 ?', '7 × 7.'], R('7\\times7=49') + ', donc ' + R('\\sqrt{49}=7') + '.'),
+      q('G8', 'Calcule ' + R('\\sqrt{81}') + '.', 9, [[40.5, 'Tu as divisé 81 par 2.'], [8, 'Vérifie : 8 × 8 = 64.'], [18, 'Tu as calculé 9 + 9 ?']], ['Quel nombre multiplié par lui-même donne 81 ?', '9 × 9.'], R('9\\times9=81') + '.'),
+      q('G8', 'Calcule ' + R('\\sqrt{144}') + '.', 12, [[72, 'Tu as divisé 144 par 2.'], [14, 'Vérifie : 14 × 14 = 196.'], [11, 'Vérifie : 11 × 11 = 121.']], ['Quel nombre multiplié par lui-même donne 144 ?', '12 × 12.'], R('12\\times12=144') + '.'),
+      q('G8', 'Un carré a une aire de 64 cm². Quelle est la longueur de son côté ?', 8, [[32, 'Tu as divisé l’aire par 2.'], [16, 'Tu as divisé l’aire par 4 : l’aire est côté × côté.'], [256, 'Tu as calculé le carré de l’aire.']], ['L’aire d’un carré est côté × côté.', 'Quel nombre multiplié par lui-même donne 64 ?'], R('\\sqrt{64}=8') + ' cm.', 'cm'),
+      q('G8', 'Calcule ' + R('\\sqrt{9+16}') + '.', 5, [[7, 'La racine d’une somme n’est pas la somme des racines : calcule d’abord 9 + 16.'], [25, 'Tu as oublié la racine : 9 + 16 = 25, puis il faut la racine de 25.'], [12.5, 'Tu as divisé 25 par 2.']], ['Calcule d’abord ce qui est sous la racine.', '9 + 16 = 25.'], R('\\sqrt{9+16}=\\sqrt{25}=5') + '.'),
+      q('G8', 'Quel entier est le plus proche de ' + R('\\sqrt{50}') + ' ?', 7, [[25, 'Tu as divisé 50 par 2 : 25 est la moitié de 50, pas sa racine.'], [8, 'Vérifie : 8 × 8 = 64, c’est trop grand.'], [6, 'Vérifie : 6 × 6 = 36, c’est trop petit.']], ['Cherche le carré parfait le plus proche de 50.', '7 × 7 = 49.'], R('49<50<64') + ' donc ' + R('\\sqrt{50}') + ' est proche de 7.')
+    ],
+    easy: [
+      q('G8', 'Calcule ' + R('\\sqrt{4}') + '.', 2, [[1, 'Vérifie : 1 × 1 = 1.'], [8, 'Tu as multiplié 4 par 2.'], [16, 'Tu as calculé 4 au carré.']], ['Quel nombre multiplié par lui-même donne 4 ?', '2 × 2.'], R('2\\times2=4') + '.'),
+      q('G8', 'Calcule ' + R('\\sqrt{25}') + '.', 5, [[12.5, 'Tu as divisé 25 par 2.'], [10, 'Tu as calculé 5 + 5 ?'], [625, 'Tu as calculé 25 au carré.']], ['Quel nombre multiplié par lui-même donne 25 ?', '5 × 5.'], R('5\\times5=25') + '.'),
+      q('G8', 'Calcule ' + R('\\sqrt{100}') + '.', 10, [[50, 'Tu as divisé 100 par 2.'], [1000, 'Tu as multiplié par 10.'], [20, 'Tu as calculé 10 + 10 ?']], ['Quel nombre multiplié par lui-même donne 100 ?', '10 × 10.'], R('10\\times10=100') + '.'),
+      q('G8', 'Calcule ' + R('\\sqrt{36}') + '.', 6, [[18, 'Tu as divisé 36 par 2.'], [9, 'Vérifie : 9 × 9 = 81.'], [12, 'Tu as calculé 6 + 6 ?']], ['Quel nombre multiplié par lui-même donne 36 ?', '6 × 6.'], R('6\\times6=36') + '.'),
+      q('G8', 'Calcule ' + R('7^{2}') + '.', 49, [[14, 'Tu as calculé 7 × 2.'], [9, 'Tu as additionné.'], [27, 'Tu as calculé 7 + 20.']], ['7 au carré, c’est 7 × 7.', '7 × 7.'], R('7^{2}=49') + '.'),
+      q('G8', 'Un carré a une aire de 16 cm². Quelle est la longueur de son côté ?', 4, [[8, 'Tu as divisé l’aire par 2.'], [64, 'Tu as multiplié 16 par 4.'], [256, 'Tu as calculé 16 au carré.']], ['L’aire d’un carré est côté × côté.', 'Quel nombre multiplié par lui-même donne 16 ?'], R('\\sqrt{16}=4') + ' cm.', 'cm')
+    ]
+  };
+  var G8c = {
+    std: [q('G8', 'Calcule ' + R('\\sqrt{121}') + '.', 11, [[60.5, 'Tu as divisé 121 par 2.'], [12, 'Vérifie : 12 × 12 = 144.'], [22, 'Tu as calculé 11 + 11 ?']], ['Quel nombre multiplié par lui-même donne 121 ?', '11 × 11.'], R('11\\times11=121') + '.'),
+      q('G8', 'Calcule ' + R('\\sqrt{64}') + '.', 8, [[32, 'Tu as divisé 64 par 2.'], [16, 'Tu as calculé 8 + 8 ?'], [7, 'Vérifie : 7 × 7 = 49.']], ['8 × 8.', '64.'], R('8\\times8=64') + '.'),
+      q('G8', 'Un carré a une aire de 100 cm². Quelle est la longueur de son côté ?', 10, [[50, 'Tu as divisé l’aire par 2.'], [25, 'Tu as divisé l’aire par 4.'], [1000, 'Tu as multiplié l’aire par 10.']], ['Côté × côté = 100.', '10 × 10.'], R('\\sqrt{100}=10') + ' cm.', 'cm')],
+    easy: [q('G8', 'Calcule ' + R('\\sqrt{16}') + '.', 4, [[8, 'Tu as divisé 16 par 2.'], [2, 'Vérifie : 2 × 2 = 4.'], [256, 'Tu as calculé 16 au carré.']], ['4 × 4.', '16.'], R('4\\times4=16') + '.'),
+      q('G8', 'Calcule ' + R('\\sqrt{49}') + '.', 7, [[24.5, 'Tu as divisé 49 par 2.'], [14, 'Tu as calculé 7 + 7 ?'], [9, 'Vérifie : 9 × 9 = 81.']], ['7 × 7.', '49.'], R('7\\times7=49') + '.'),
+      q('G8', 'Un carré a une aire de 25 cm². Quelle est la longueur de son côté ?', 5, [[12.5, 'Tu as divisé l’aire par 2.'], [625, 'Tu as calculé 25 au carré.'], [10, 'Tu as calculé 5 + 5 ?']], ['Côté × côté = 25.', '5 × 5.'], R('\\sqrt{25}=5') + ' cm.', 'cm')]
+  };
+  var G9 = {
+    std: [
+      q('G9', 'Un rectangle mesure 12 cm de long et 5 cm de large. Quel est son périmètre ?', 34, [[60, 'Tu as calculé l’aire : le périmètre est le tour.'], [17, 'Tu as additionné 12 et 5 sans doubler.'], [24, 'Tu as doublé seulement la longueur.']], ['Le périmètre est le tour : deux longueurs et deux largeurs.', '2 × (12 + 5).'], R('2\\times(12+5)=34') + ' cm.', 'cm'),
+      q('G9', 'Un rectangle mesure 12 cm de long et 5 cm de large. Quelle est son aire ?', 60, [[34, 'Tu as calculé le périmètre : l’aire est la surface.'], [17, 'Tu as additionné 12 et 5.'], [120, 'Tu as multiplié par 2 en plus.']], ['L’aire d’un rectangle : longueur × largeur.', '12 × 5.'], R('12\\times5=60') + ' cm².', 'cm²'),
+      q('G9', 'Un carré a un côté de 7 cm. Quel est son périmètre ?', 28, [[49, 'Tu as calculé l’aire : le périmètre est le tour.'], [14, 'Tu as compté seulement deux côtés.'], [21, 'Tu as compté trois côtés.']], ['Un carré a 4 côtés égaux.', '4 × 7.'], R('4\\times7=28') + ' cm.', 'cm'),
+      q('G9', 'Un triangle a une base de 8 cm et une hauteur de 5 cm. Quelle est son aire ?', 20, [[40, 'Tu as oublié de diviser par 2 : un triangle est la moitié d’un rectangle.'], [13, 'Tu as additionné 8 et 5.'], [26, 'Tu as calculé 2 × (8 + 5).']], ['Base × hauteur, puis ÷ 2.', '8 × 5 = 40, puis 40 ÷ 2.'], R('\\frac{8\\times5}{2}=20') + ' cm².', 'cm²'),
+      q('G9', 'Un disque a un rayon de 10 cm. Quelle est son aire ? (prends π ≈ 3,14)', 314, [[62.8, 'Tu as calculé le périmètre du cercle : 2 × π × r.'], [31.4, 'Tu as calculé π × r : il faut π × r × r.'], [3140, 'Tu as calculé π × r au cube.']], ['Aire du disque : π × r × r.', '3,14 × 10 × 10.'], R('3,14\\times10\\times10=314') + ' cm².', 'cm²'),
+      q('G9', 'Convertis ' + R('2') + ' m² en cm².', 20000, [[200, 'Pour une aire, on multiplie par 100 × 100 : 1 m² = 10 000 cm².'], [2000, 'Tu as multiplié par 1 000.'], [200000, 'Tu as multiplié par 100 000.']], ['1 m² = 100 cm × 100 cm.', '1 m² = 10 000 cm².'], R('2\\times10\\,000=20\\,000') + ' cm².', 'cm²')
+    ],
+    easy: [
+      q('G9', 'Un rectangle mesure 4 cm de long et 3 cm de large. Quel est son périmètre ?', 14, [[12, 'Tu as calculé l’aire : le périmètre est le tour.'], [7, 'Tu as additionné 4 et 3 sans doubler.'], [8, 'Tu as doublé seulement la longueur.']], ['Deux longueurs et deux largeurs.', '2 × (4 + 3).'], R('2\\times(4+3)=14') + ' cm.', 'cm'),
+      q('G9', 'Un rectangle mesure 4 cm de long et 3 cm de large. Quelle est son aire ?', 12, [[14, 'Tu as calculé le périmètre.'], [7, 'Tu as additionné 4 et 3.'], [24, 'Tu as doublé en trop.']], ['Longueur × largeur.', '4 × 3.'], R('4\\times3=12') + ' cm².', 'cm²'),
+      q('G9', 'Un carré a un côté de 5 cm. Quel est son périmètre ?', 20, [[25, 'Tu as calculé l’aire.'], [10, 'Tu as compté deux côtés.'], [15, 'Tu as compté trois côtés.']], ['4 côtés égaux.', '4 × 5.'], R('4\\times5=20') + ' cm.', 'cm'),
+      q('G9', 'Un carré a un côté de 3 cm. Quelle est son aire ?', 9, [[12, 'Tu as calculé le périmètre.'], [6, 'Tu as calculé 3 + 3.'], [27, 'Tu as calculé 3 × 3 × 3.']], ['Côté × côté.', '3 × 3.'], R('3\\times3=9') + ' cm².', 'cm²'),
+      q('G9', 'Un triangle a une base de 6 cm et une hauteur de 4 cm. Quelle est son aire ?', 12, [[24, 'Tu as oublié de diviser par 2.'], [10, 'Tu as additionné 6 et 4.'], [48, 'Tu as multiplié par 2 au lieu de diviser.']], ['Base × hauteur ÷ 2.', '6 × 4 = 24, puis ÷ 2.'], R('\\frac{6\\times4}{2}=12') + ' cm².', 'cm²'),
+      q('G9', 'Un rectangle a une aire de 12 cm² et une largeur de 3 cm. Quelle est sa longueur ?', 4, [[36, 'Tu as multiplié 12 par 3.'], [9, 'Tu as soustrait 3 de 12.'], [15, 'Tu as additionné 12 et 3.']], ['Aire = longueur × largeur.', '12 ÷ 3.'], R('12\\div3=4') + ' cm.', 'cm')
+    ]
+  };
+  var G9c = {
+    std: [q('G9', 'Un rectangle mesure 9 cm de long et 4 cm de large. Quel est son périmètre ?', 26, [[36, 'Tu as calculé l’aire.'], [13, 'Tu as oublié de doubler.'], [18, 'Tu as doublé seulement la longueur.']], ['2 × (9 + 4).', '26.'], R('2\\times(9+4)=26') + ' cm.', 'cm'),
+      q('G9', 'Le même rectangle (9 cm sur 4 cm) : quelle est son aire ?', 36, [[26, 'Tu as calculé le périmètre.'], [13, 'Tu as additionné.'], [72, 'Tu as doublé en trop.']], ['9 × 4.', '36.'], R('9\\times4=36') + ' cm².', 'cm²'),
+      q('G9', 'Un triangle a une base de 10 cm et une hauteur de 6 cm. Quelle est son aire ?', 30, [[60, 'Tu as oublié de diviser par 2.'], [16, 'Tu as additionné.'], [120, 'Tu as multiplié par 2.']], ['10 × 6 ÷ 2.', '30.'], R('\\frac{10\\times6}{2}=30') + ' cm².', 'cm²')],
+    easy: [q('G9', 'Un rectangle mesure 7 cm de long et 2 cm de large. Quel est son périmètre ?', 18, [[14, 'Tu as calculé l’aire.'], [9, 'Tu as oublié de doubler.'], [16, 'Tu as doublé seulement la longueur.']], ['2 × (7 + 2).', '18.'], R('2\\times(7+2)=18') + ' cm.', 'cm'),
+      q('G9', 'Un carré a un côté de 6 cm. Quelle est son aire ?', 36, [[24, 'Tu as calculé le périmètre.'], [12, 'Tu as calculé 6 + 6.'], [216, 'Tu as calculé 6 × 6 × 6.']], ['6 × 6.', '36.'], R('6\\times6=36') + ' cm².', 'cm²'),
+      q('G9', 'Un triangle a une base de 4 cm et une hauteur de 3 cm. Quelle est son aire ?', 6, [[12, 'Tu as oublié de diviser par 2.'], [7, 'Tu as additionné.'], [24, 'Tu as multiplié par 2.']], ['4 × 3 ÷ 2.', '6.'], R('\\frac{4\\times3}{2}=6') + ' cm².', 'cm²')]
+  };
+  var G10 = {
+    std: [
+      q('G10', '4 stylos coûtent 6 €. Combien coûtent 10 stylos ?', 15, [[60, 'Tu as multiplié 6 par 10 : le prix de 10 stylos dépend du prix d’un stylo.'], [10, 'Tu as ajouté 4 à 6.'], [24, 'Tu as multiplié 6 par 4.']], ['Cherche le prix d’un stylo : 6 ÷ 4.', '1,5 € par stylo, puis × 10.'], R('6\\div4=1,5') + ', puis ' + R('10\\times1,5=15') + ' €.', '€'),
+      q('G10', '5 kg de pommes coûtent 12,50 €. Quel est le prix d’un kilo ?', 2.5, [[62.5, 'Tu as multiplié au lieu de diviser.'], [7.5, 'Tu as soustrait 5 de 12,5.'], [17.5, 'Tu as additionné 5 et 12,5.']], ['Prix d’un kilo : prix ÷ nombre de kilos.', '12,5 ÷ 5.'], R('12,5\\div5=2,5') + ' € le kilo.', '€'),
+      q('G10', 'Une recette pour 4 personnes demande 300 g de farine. Combien de farine pour 10 personnes ?', 750, [[1200, 'Tu as multiplié 300 par 4.'], [306, 'Tu as ajouté 6 à 300.'], [75, 'Tu as divisé au lieu de multiplier.']], ['Farine pour 1 personne : 300 ÷ 4 = 75 g.', '75 × 10.'], R('300\\div4=75') + ', puis ' + R('75\\times10=750') + ' g.', 'g'),
+      q('G10', 'Une voiture consomme 6 L pour 100 km. Combien consomme-t-elle pour 250 km ?', 15, [[1500, 'Tu as multiplié 6 par 250.'], [25, 'Tu as ajouté 19 à 6 ?'], [60, 'Tu as multiplié 6 par 10.']], ['250 km, c’est 2,5 fois 100 km.', '6 × 2,5.'], R('6\\times2,5=15') + ' L.', 'L'),
+      q('G10', '12 m de tissu coûtent 90 €. Combien coûtent 8 m ?', 60, [[720, 'Tu as multiplié 90 par 8.'], [78, 'Tu as soustrait 12 de 90.'], [11.25, 'Tu as divisé 90 par 8.']], ['Prix d’un mètre : 90 ÷ 12 = 7,5 €.', '8 × 7,5.'], R('90\\div12=7,5') + ', puis ' + R('8\\times7,5=60') + ' €.', '€'),
+      q('G10', 'Dans un tableau de proportionnalité, 3 correspond à 12. À quoi correspond 5 ?', 20, [[14, 'Tu as ajouté 9 : on multiplie par le coefficient, on n’ajoute pas.'], [60, 'Tu as multiplié 12 par 5.'], [15, 'Tu as multiplié 3 par 5.']], ['Coefficient : 12 ÷ 3.', '5 × 4.'], R('12\\div3=4') + ', puis ' + R('5\\times4=20') + '.')
+    ],
+    easy: [
+      q('G10', '2 croissants coûtent 3 €. Combien coûtent 6 croissants ?', 9, [[18, 'Tu as multiplié 3 par 6.'], [7, 'Tu as ajouté 4 à 3 (2 → 6).'], [12, 'Tu as multiplié 6 par 2.']], ['6 croissants, c’est 3 fois plus que 2.', '3 × 3.'], R('3\\times3=9') + ' €.', '€'),
+      q('G10', '1 kg de pommes coûte 3 €. Combien coûtent 4 kg ?', 12, [[7, 'Tu as ajouté 3 et 4.'], [1, 'Tu as soustrait 3 de 4.'], [34, 'Tu as juxtaposé.']], ['Prix de 4 kg : 4 × prix d’un kilo.', '4 × 3.'], R('4\\times3=12') + ' €.', '€'),
+      q('G10', 'Un robinet coule 5 L par minute. Combien de litres en 10 minutes ?', 50, [[15, 'Tu as ajouté 5 et 10.'], [2, 'Tu as divisé 10 par 5.'], [510, 'Tu as juxtaposé.']], ['En 10 minutes, 10 fois plus qu’en 1 minute.', '10 × 5.'], R('10\\times5=50') + ' L.', 'L'),
+      q('G10', '5 cahiers coûtent 10 €. Quel est le prix d’un cahier ?', 2, [[50, 'Tu as multiplié au lieu de diviser.'], [5, 'Tu as soustrait 5 de 10.'], [15, 'Tu as additionné.']], ['Prix ÷ nombre de cahiers.', '10 ÷ 5.'], R('10\\div5=2') + ' €.', '€'),
+      q('G10', '5 cahiers coûtent 10 €. Combien coûtent 3 cahiers ?', 6, [[30, 'Tu as multiplié 10 par 3.'], [8, 'Tu as soustrait 2 de 10.'], [13, 'Tu as additionné 3 à 10.']], ['Prix d’un cahier : 10 ÷ 5 = 2 €.', '3 × 2.'], R('3\\times2=6') + ' €.', '€'),
+      q('G10', 'Une recette pour 2 personnes demande 100 g de sucre. Combien de sucre pour 6 personnes ?', 300, [[600, 'Tu as multiplié 100 par 6.'], [104, 'Tu as ajouté 4 à 100.'], [200, 'Tu as multiplié 100 par 2.']], ['6 personnes, c’est 3 fois plus que 2.', '3 × 100.'], R('3\\times100=300') + ' g.', 'g')
+    ]
+  };
+  var G10c = {
+    std: [q('G10', '6 billets coûtent 84 €. Combien coûtent 9 billets ?', 126, [[756, 'Tu as multiplié 84 par 9.'], [93, 'Tu as ajouté 9 à 84.'], [14, 'Tu as calculé le prix d’un billet seulement.']], ['Prix d’un billet : 84 ÷ 6.', '14 × 9.'], R('84\\div6=14') + ', puis ' + R('9\\times14=126') + ' €.', '€'),
+      q('G10', '5 m de corde coûtent 17,50 €. Quel est le prix d’un mètre ?', 3.5, [[87.5, 'Tu as multiplié au lieu de diviser.'], [12.5, 'Tu as soustrait 5 de 17,5.'], [22.5, 'Tu as additionné.']], ['17,5 ÷ 5.', '3,5.'], R('17,5\\div5=3,5') + ' €.', '€'),
+      q('G10', 'Pour 4 personnes, il faut 200 g de riz. Combien pour 6 personnes ?', 300, [[1200, 'Tu as multiplié 200 par 6.'], [202, 'Tu as ajouté 2 à 200.'], [400, 'Tu as doublé 200.']], ['Riz par personne : 200 ÷ 4 = 50 g.', '6 × 50.'], R('200\\div4=50') + ', puis ' + R('6\\times50=300') + ' g.', 'g')],
+    easy: [q('G10', '3 bonbons coûtent 6 centimes. Combien coûtent 5 bonbons ?', 10, [[30, 'Tu as multiplié 6 par 5.'], [8, 'Tu as ajouté 2 à 6.'], [2, 'Tu as calculé le prix d’un bonbon seulement.']], ['Prix d’un bonbon : 6 ÷ 3.', '2 × 5.'], R('6\\div3=2') + ', puis ' + R('5\\times2=10') + ' centimes.', 'centimes'),
+      q('G10', '4 L d’essence coûtent 8 €. Combien coûtent 6 L ?', 12, [[48, 'Tu as multiplié 8 par 6.'], [10, 'Tu as ajouté 2 à 8.'], [2, 'Tu as calculé le prix d’un litre seulement.']], ['Prix d’un litre : 8 ÷ 4.', '6 × 2.'], R('8\\div4=2') + ', puis ' + R('6\\times2=12') + ' €.', '€'),
+      q('G10', '1 pain coûte 2 €. Combien coûtent 5 pains ?', 10, [[7, 'Tu as additionné.'], [3, 'Tu as soustrait.'], [25, 'Tu as juxtaposé.']], ['5 × 2.', '10.'], R('5\\times2=10') + ' €.', '€')]
+  };
+
   /* ---------- Sonde des bases : 2 questions par lacune ---------- */
   function pick(a, i) { return a[i]; }
   var SONDE = { std: [], easy: [] };
@@ -3176,7 +3269,10 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     ['r4', 'G4', 'Les nombres relatifs', 'Signes', 'Les nombres négatifs se placent sur une droite graduée : additionner, c’est avancer, soustraire, c’est reculer.', G4, G4c],
     ['r5', 'G5', 'Fractions : sens et équivalence', 'Fractions', 'Une fraction partage un tout en parts égales. Plusieurs fractions peuvent représenter la même part.', G5, G5c],
     ['r6', 'G6', 'Unités et conversions', 'Unités', 'Une heure compte 60 minutes, un kilomètre 1 000 mètres : convertir, c’est utiliser le bon facteur.', G6, G6c],
-    ['r7', 'G7', 'Les puissances', 'Puissances', 'Une puissance est une multiplication répétée : 2 puissance 4, c’est 2 × 2 × 2 × 2, soit 16.', G7, G7c]
+    ['r7', 'G7', 'Les puissances', 'Puissances', 'Une puissance est une multiplication répétée : 2 puissance 4, c’est 2 × 2 × 2 × 2, soit 16.', G7, G7c],
+    ['r8', 'G8', 'Les racines carrées', 'Racines', 'La racine carrée de 49 est 7, car 7 × 7 = 49. Elle défait le carré.', G8, G8c],
+    ['r9', 'G9', 'Périmètres et aires', 'Périmètres, aires', 'Le périmètre est le tour d’une figure, l’aire est sa surface : deux grandeurs, deux unités.', G9, G9c],
+    ['r10', 'G10', 'La proportionnalité', 'Proportionnalité', 'Quand deux grandeurs sont proportionnelles, on passe de l’une à l’autre en multipliant par le même coefficient.', G10, G10c]
   ];
   E.DETOURS = DET.map(function (d) {
     E.SETS[d[0]] = d[5]; E.SETS[d[0] + 'c'] = d[6];
@@ -3218,6 +3314,22 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     st('Après 4 plis, combien de couches ?', '16 couches', [['8 couches', 'Cela correspond à 3 plis : refais le compte pli par pli.'], ['32 couches', 'Cela correspond à 5 plis.']], R('2\\times2\\times2\\times2=16') + '.'),
     st('Comment écrire ' + R('2\\times2\\times2\\times2') + ' en plus court ?', R('2^{4}'), [[R('2\\times4'), 'Cela donne 8. Dans la multiplication, le 2 est écrit 4 fois.'], [R('4^{2}'), 'La base est le nombre répété : ici 2. L’exposant compte les répétitions.']], R('2^{4}') + ' : base 2, exposant 4, résultat 16.')
   ], 'Une puissance est une multiplication répétée : l’exposant dit combien de fois on écrit la base. $2^{3}$ vaut 8, pas 6.');
+
+  E.DIALOGUES.r8 = dl('Un carré a une aire de 36 cm². Quelle est la longueur de son côté ?', [
+    st('Comment calcule-t-on l’aire d’un carré ?', 'côté × côté', [['côté + côté', 'Cela donne la moitié du périmètre, pas l’aire.'], ['4 × côté', 'C’est le périmètre : le tour du carré.']], 'L’aire d’un carré est ' + R('\\text{côté}\\times\\text{côté}') + '.'),
+    st('Quel nombre, multiplié par lui-même, donne 36 ?', '6', [['18', '18 × 18 est bien plus grand que 36 : 18 est la moitié de 36.'], ['9', '9 × 9 = 81, c’est trop grand.']], R('6\\times6=36') + '.'),
+    st('Comment écrit-on ce résultat avec une racine carrée ?', R('\\sqrt{36}=6'), [[R('\\sqrt{36}=18'), 'La racine carrée n’est pas la moitié du nombre.'], [R('\\sqrt{6}=36'), 'C’est à l’envers : on prend la racine de l’aire, 36.']], 'Le côté du carré est ' + R('\\sqrt{36}=6') + ' cm.')
+  ], 'La racine carrée défait le carré : si $c\\times c=a$ alors $\\sqrt{a}=c$.');
+  E.DIALOGUES.r9 = dl('Un jardin rectangulaire mesure 8 m sur 5 m. Combien de mètres de clôture, et quelle surface de gazon ?', [
+    st('La clôture fait le tour du jardin. Quel calcul donne sa longueur ?', R('2\\times(8+5)'), [[R('8\\times5'), 'Cela donne la surface, pas le tour.'], [R('8+5'), 'Il y a deux longueurs et deux largeurs : il faut doubler.']], R('2\\times(8+5)=26') + ' m : c’est le périmètre.'),
+    st('Pour le gazon, que calcule-t-on ?', 'La surface : 8 × 5', [['Le tour : 2 × (8 + 5)', 'Le gazon couvre l’intérieur, pas le bord.'], ['8 + 5', 'On additionne pour un tour, on multiplie pour une surface.']], R('8\\times5=40') + ' : il y a 40 carrés de 1 m².'),
+    st('Dans quelle unité donne-t-on l’aire ?', 'En mètres carrés (m²)', [['En mètres (m)', 'Les mètres mesurent une longueur, comme le tour.'], ['En mètres cubes (m³)', 'Les m³ mesurent un volume.']], 'Aire : ' + R('40') + ' m². Périmètre : ' + R('26') + ' m.')
+  ], 'Le périmètre mesure un tour (en m), l’aire mesure une surface (en m²).');
+  E.DIALOGUES.r10 = dl('3 kg de pommes coûtent 7,50 €. Combien coûtent 5 kg ?', [
+    st('Combien coûte 1 kg de pommes ?', R('7,5\\div3=2,5') + ' €', [['22,5 €', 'Tu as multiplié : pour un seul kilo, on partage le prix de 3 kg.'], ['4,5 €', 'Tu as soustrait 3 de 7,5.']], 'On divise le prix par le nombre de kilos : ' + R('7,5\\div3=2,5') + ' €.'),
+    st('Combien coûtent alors 5 kg ?', R('5\\times2,5=12,5') + ' €', [['7,5 €', 'C’est le prix de 3 kg.'], ['10,5 €', 'Tu as ajouté 3 à 7,5.']], R('5\\times2,5=12,5') + ' €.'),
+    st('Si on achète 6 kg, le prix est :', 'le double du prix de 3 kg : 15 €', [['9,5 €', 'On n’ajoute pas : doubler les kilos double le prix.'], ['7,5 €', 'Le prix de 6 kg ne peut pas être celui de 3 kg.']], 'Linéarité : 6 kg, c’est 2 fois 3 kg, donc 2 fois 7,5 €.')
+  ], 'Deux grandeurs proportionnelles : on passe de l’une à l’autre en multipliant par le même coefficient.');
   E.DIALOGUES.r6 = dl('Un film dure 1 h 30. Combien de minutes cela fait-il ?', [
     st('Combien de minutes dans 1 heure ?', '60 minutes', [['100 minutes', 'Regarde l’horloge : combien de minutes fait un tour complet ?'], ['10 minutes', 'Un tour d’horloge dure plus que cela.']], '1 h = 60 min.'),
     st('Combien de minutes font 1 h 30 min ?', '90 minutes', [['130 minutes', 'Tu as écrit 1 h 30 comme 100 + 30. Une heure compte 60 minutes.'], ['60 minutes', 'Il manque les 30 minutes.']], R('60+30=90\\unit{min}') + '.'),
@@ -3362,6 +3474,24 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       ['Je repère la base et l’exposant.', 'J’écris la multiplication avec autant de facteurs que l’exposant.', 'Je calcule de gauche à droite, deux facteurs à la fois.'],
       '$2^{3}$ ne veut pas dire $2\\times3$. C’est $2\\times2\\times2=8$, pas 6.',
       'L’exposant compte les facteurs, il ne multiplie pas.'),
+    r8: L('La **racine carrée** de $a$ est le nombre positif qui, multiplié par lui-même, donne $a$.',
+      [['Carré', 'Le carré de $a$ est $a\\times a$ : $5^{2}=25$.'], ['Racine carrée', '$\\sqrt{25}=5$ car $5\\times5=25$. Elle est toujours positive.'], ['Carré parfait', 'Un nombre dont la racine est entière : 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144.'], ['Valeur approchée', 'Une écriture décimale proche d’une racine qui n’est pas entière.']],
+      [['$$\\sqrt{49}=7\\quad\\text{car}\\quad7\\times7=49$$', 'La racine carrée défait le carré.'], ['$$\\sqrt{a}\\times\\sqrt{a}=a$$', 'Multiplier une racine par elle-même redonne le nombre.'], ['$$16<20<25\\quad\\text{donc}\\quad4<\\sqrt{20}<5$$', 'Si ce n’est pas un carré parfait, on encadre entre deux carrés parfaits.'], ['$$\\sqrt{9+16}=5\\quad\\text{mais}\\quad\\sqrt{9}+\\sqrt{16}=7$$', 'La racine d’une somme n’est pas la somme des racines.']],
+      ['Je cherche le nombre qui, multiplié par lui-même, donne le nombre sous la racine.', 'Je connais mes carrés parfaits jusqu’à 12 au carré, soit 144.', 'Si ce n’est pas un carré parfait, j’encadre entre deux carrés parfaits, ou j’utilise la touche racine de la calculatrice.'],
+      '$\\sqrt{16}$ vaut 4, pas 8. Et une racine carrée n’est jamais négative : $\\sqrt{9}=3$.',
+      'La racine carrée de $a$ est le nombre positif dont le carré vaut $a$.'),
+    r9: L('Le **périmètre** mesure le tour d’une figure, l’**aire** mesure sa surface.',
+      [['Périmètre', 'La longueur du tour d’une figure. Il s’exprime en cm, m, km…'], ['Aire', 'La mesure de la surface. Elle s’exprime en cm², m², km²…'], ['Unités d’aire', '1 m² = 10 000 cm² : un carré de 1 m de côté contient 100 fois 100 petits carrés de 1 cm.'], ['Hauteur', 'Segment perpendiculaire à un côté, qui le relie au sommet opposé.']],
+      [['$$P=2\\times(a+b)$$', 'Rectangle de côtés a et b : on additionne les deux dimensions et on double.'], ['$$A=a\\times b$$', 'Rectangle : on multiplie les deux dimensions. Pour un carré de côté c : $A=c\\times c$ et $P=4\\times c$.'], ['$$A=\\frac{b\\times h}{2}$$', 'Triangle : la moitié d’un rectangle, base b et hauteur h.'], ['$$P=2\\times\\pi\\times r$$', 'Disque de rayon r : le périmètre s’appelle la circonférence ($\\pi\\approx3,14$).'], ['$$A=\\pi\\times r^{2}$$', 'Aire du disque de rayon r.']],
+      ['Je dessine la figure et je repère les longueurs utiles.', 'Périmètre : j’additionne les longueurs des côtés. Aire : je choisis la bonne formule.', 'J’écris l’unité : cm pour un périmètre, cm² pour une aire.'],
+      'Périmètre en cm, aire en cm² : ce ne sont pas les mêmes unités. Un carré de 3 cm de côté a pour périmètre 12 cm et pour aire 9 cm².',
+      'Périmètre : le tour (cm). Aire : la surface (cm²).'),
+    r10: L('Deux grandeurs sont **proportionnelles** quand on passe de l’une à l’autre en multipliant toujours par le même nombre, le **coefficient**.',
+      [['Proportionnelles', 'Si on double l’une, l’autre double aussi. Si on la triple, l’autre triple.'], ['Coefficient', 'Le nombre qui multiplie. Si 3 kg coûtent 7,50 €, le coefficient est 2,5 (prix d’un kilo).'], ['Tableau de proportionnalité', 'Un tableau où la deuxième ligne se calcule avec le coefficient.'], ['Passage à l’unité', 'Chercher la valeur pour 1, puis multiplier.']],
+      [['$$\\frac{7,5}{3}=2,5$$', 'Le coefficient : je divise une valeur de la deuxième ligne par celle de la première.'], ['$$5\\times2,5=12,5$$', 'Pour trouver la valeur de 5 kg, je multiplie 5 par le coefficient.'], ['$$3\\to7,5\\quad6\\to15$$', 'Si je double la quantité, je double le prix : c’est la propriété de linéarité.']],
+      ['Je cherche le coefficient : valeur de la 2e ligne ÷ valeur de la 1re.', 'Je multiplie la quantité cherchée par le coefficient.', 'Je vérifie avec la linéarité : si je double une quantité, le prix double.'],
+      'Tout n’est pas proportionnel : l’âge d’un enfant et sa taille ne le sont pas. Il faut vérifier que le coefficient est toujours le même.',
+      'Proportionnel : on multiplie toujours par le même coefficient.'),
     r6: L('Convertir, c’est utiliser le bon **facteur** entre deux unités.',
       [['Unité', 'Ce qui sert à mesurer : heure, minute, mètre…'], ['Conversion', 'Passer d’une unité à une autre.'], ['Facteur', '1 h = 60 min ; 1 km = 1 000 m.'], ['Préfixes', 'kilo = 1 000 fois plus grand ; centi = 100 fois plus petit ; milli = 1 000 fois plus petit.']],
       [['$$1\\unit{h}\\,30\\unit{min}=60+30=90\\unit{min}$$', 'Une heure fait 60 minutes, pas 100.'], ['$$3,2\\unit{km}=3,2\\times1000=3\\,200\\unit{m}$$', 'Un kilomètre fait 1 000 mètres : on multiplie pour aller vers la plus petite unité.'], ['$$450\\unit{cm}=450\\div100=4,5\\unit{m}$$', 'Un mètre fait 100 centimètres : on divise pour aller vers la plus grande unité.'], ['$$2\\,500\\unit{g}=2\\,500\\div1000=2,5\\unit{kg}$$', 'Un kilogramme fait 1 000 grammes.']],
@@ -3392,6 +3522,9 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     r4: ['Il fait −3 °C le matin. L’après-midi, la température monte de 8 °C.', ['On place −3 sur la droite graduée.', 'Monter de 8, c’est avancer de 8 vers la droite.', 'On arrive à 5 : $-3+8=5$ °C.']],
     r5: ['Une pizza est coupée en 2 parts, une autre pizza identique en 4 parts.', ['Dans la première, 1 part sur 2 est colorée : c’est $\\frac{1}{2}$ de pizza.', 'Dans la seconde, 2 parts sur 4 sont colorées : c’est $\\frac{2}{4}$ de pizza.', 'La partie colorée a la même longueur : $\\frac{1}{2}=\\frac{2}{4}$.']],
     r7: ['Une feuille de papier est pliée en deux, puis encore en deux, puis encore, 4 fois en tout. À chaque pli, le nombre de couches double. Combien de couches obtient-on ?', ['Au départ, il y a 1 couche. Après 1 pli : 2 couches, après 2 plis : 4 couches.', 'Après 4 plis, on a multiplié 4 fois par 2 : $2\\times2\\times2\\times2=16$ couches.', 'On l’écrit $2^{4}$ : la base 2 est répétée 4 fois, 4 est l’exposant.']],
+    r8: ['Un carré a une aire de 36 cm². Quelle est la longueur de son côté ?', ['L’aire d’un carré est côté × côté. On cherche donc un nombre qui, multiplié par lui-même, donne 36.', '$6\\times6=36$, donc le côté mesure 6 cm.', 'On l’écrit $\\sqrt{36}=6$ : la racine carrée donne le côté quand on connaît l’aire.']],
+    r9: ['Un jardin rectangulaire mesure 8 m de long et 5 m de large. On veut mettre une clôture autour, puis semer du gazon.', ['La clôture suit le **tour** du jardin : c’est le périmètre. $2\\times(8+5)=26$ m.', 'Le gazon couvre la **surface** : c’est l’aire. $8\\times5=40$ m².', 'Le périmètre se mesure en mètres, l’aire en mètres carrés : ce sont deux grandeurs différentes.']],
+    r10: ['3 kg de pommes coûtent 7,50 €. Combien coûtent 5 kg ?', ['1 kg coûte $7,5\\div3=2,5$ €. C’est le **coefficient** : le prix d’un kilo.', 'Pour 5 kg : $5\\times2,5=12,5$ €.', 'On passe toujours de la ligne des kg à la ligne des euros en multipliant par 2,5.']],
     r6: ['Un film dure 1 h 30. Combien de minutes cela fait-il ?', ['1 heure, c’est 60 minutes.', 'On ajoute les 30 minutes : $60+30=90$.', 'Le film dure 90 minutes.']]
   };
   Object.keys(P).forEach(function (k) { E.LECONS[k].situation = P[k][0]; E.LECONS[k].voir = P[k][1]; });
@@ -3542,6 +3675,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     return s + '</svg>';
   };
   var F = {};
+  function brace0f(x1, x2, y) { return '<path class="tick" fill="none" d="M ' + (x1 + 2) + ' ' + (y - 6) + ' V ' + y + ' H ' + (x2 - 2) + ' V ' + (y - 6) + '"/>'; }
   F.s1 = function () { return E.shareSVG(36, 4, 1, { counts: true }); };
   F.s2 = function () {
     var s = open(600, 150, 'Une barre de 80 euros partagée en 4 parts égales de 25 pour cent, soit 20 euros chacune. La première part est colorée.'), i;
@@ -3616,6 +3750,25 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     var s = open(600, 150, 'Une barre de 90 minutes : 60 minutes pour 1 heure, puis 30 minutes. 1 heure 30 minutes égale 90 minutes.');
     s += Rc(30, 40, 360, 50, 'on') + T(210, 72, '1 h = 60 min', 'on', 'middle') + Rc(390, 40, 180, 50, '') + T(480, 72, '30 min', '', 'middle') + brace(30, 570, 108, true) + T(300, 138, '1 h 30 min = 90 min', 'a', 'middle');
     return s + '</svg>';
+  };
+  F.r8 = function () {
+    var s = open(560, 220, 'Un carré de 6 carreaux sur 6, soit 36 carreaux. Son aire est 36. Son côté mesure 6, car 6 fois 6 égale 36 : la racine carrée de 36 est 6.'), i, j;
+    for (i = 0; i < 6; i++) for (j = 0; j < 6; j++) s += Rc(40 + j * 28, 20 + i * 28, 28, 28, 'on');
+    s += brace0f(40, 208, 196) + T(124, 210, 'côté : 6', 'sm', 'middle') + T(250, 60, 'aire = 36 carreaux', 'a') + T(250, 100, 'côté × côté = 36', '') + T(250, 140, 'côté = √36 = 6', 'a');
+    return s + '</svg>';
+  };
+  F.r9 = function () {
+    var s = open(560, 240, 'Un rectangle de 8 sur 5 carreaux. Le tour mesure 8 plus 5 plus 8 plus 5, soit 26. La surface compte 40 carreaux.'), i, j;
+    for (i = 0; i < 5; i++) for (j = 0; j < 8; j++) s += Rc(30 + j * 30, 30 + i * 30, 30, 30, '');
+    s += '<rect x="30" y="30" width="240" height="150" fill="none" stroke="var(--accent)" stroke-width="4"/>' + T(150, 20, '8 m', 'sm', 'middle') + T(278, 110, '5 m', 'sm');
+    s += T(330, 70, 'Tour : 2 × (8 + 5) = 26 m', 'a') + T(330, 110, 'Surface : 8 × 5 = 40 m²', '') + T(330, 150, '40 carreaux de 1 m²', 'sm');
+    return s + '</svg>';
+  };
+  F.r10 = function () {
+    var s = open(560, 200, 'Tableau de proportionnalité : 3 kg coûtent 7,5 euros, 5 kg coûtent 12,5 euros. On multiplie toujours par 2,5.');
+    s += T(30, 54, 'kg', 'sm') + T(30, 124, '€', 'sm') + Rc(90, 30, 100, 40, '') + T(140, 57, '3', '', 'middle') + Rc(260, 30, 100, 40, '') + T(310, 57, '5', '', 'middle') + Rc(90, 100, 100, 40, 'on') + T(140, 127, '7,5', 'on', 'middle') + Rc(260, 100, 100, 40, 'on') + T(310, 127, '12,5', 'on', 'middle');
+    s += '<line class="tick" x1="140" y1="72" x2="140" y2="98"/><line class="tick" x1="310" y1="72" x2="310" y2="98"/>' + T(150, 90, '× 2,5', 'a sm') + T(320, 90, '× 2,5', 'a sm') + arrow(195, 255, 50) + arrow(195, 255, 120) + T(225, 40, '× 5/3', 'sm', 'middle');
+    return s + T(30, 180, 'Un coefficient commun : 2,5 € par kilo', 'a') + '</svg>';
   };
   F.r7 = function () {
     var s = open(600, 190, 'Une feuille pliée : après 0, 1, 2, 3 puis 4 plis, il y a 1, 2, 4, 8 puis 16 couches. Chaque pli double le nombre de couches : 2 puissance 4 égale 16.'), L = [1, 2, 4, 8, 16], k, i;
@@ -4187,7 +4340,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     if (id === 's7') return '<figure class="fig"><svg viewBox="0 0 600 110" role="img" aria-label="Machine : on met un nombre x, elle le multiplie par 3, puis ajoute 2, et donne f de x">' + [['x', 20, 1], ['× 3', 170, 0], ['+ 2', 320, 0], ['f(x)', 450, 1]].map(function (c) { return '<rect class="seg' + (c[2] ? ' on' : '') + '" x="' + c[1] + '" y="30" width="' + (c[1] === 450 ? 120 : 110) + '" height="46" rx="8"/><text class="svgtxt' + (c[2] ? ' on' : '') + '" x="' + (c[1] + (c[1] === 450 ? 60 : 55)) + '" y="59" text-anchor="middle">' + c[0] + '</text>'; }).join('') + '<text class="svgtxt" x="145" y="56" text-anchor="middle">→</text><text class="svgtxt" x="295" y="56" text-anchor="middle">→</text><text class="svgtxt" x="435" y="56" text-anchor="middle">→</text><text class="svgtxt" x="20" y="100">Ce qui entre : x. Ce qui sort : f(x).</text></svg></figure>';
     if (id === 's13') return '<figure class="fig">' + E.barSVG(['36', '37', '38', '42'], [1, 2, 1, 1], 'pointures : effectif de chaque pointure') + '</figure>';
     if (id === 's14') return '<figure class="fig">' + E.urnSVG(3, 5, 0) + '</figure>';
-    if (id === 's15') return '<figure class="fig">' + E.pieSVG([{ l: 'Vélo', deg: 90 }, { l: 'Marche', deg: 180 }, { l: 'Bus', deg: 60 }, { l: 'Voiture', deg: 30 }]) + '</figure>';
+    if (id === 's15') return '<figure class="fig">' + E.pieSVG([{ l: 'Vélo', deg: 90 }, { l: 'Marche', deg: 180 }, { l: 'Bus', deg: 54 }, { l: 'Voiture', deg: 36 }]) + '</figure>';
     if (id === 's10') return sitFig('s10', E.triSVG({ v: 3, t: 'sol : 3 m' }, { v: 4, t: 'mur : h ?' }, { t: 'échelle : 5 m' }, { flip: true }));
     if (id === 's11') return sitFig('s11', E.s11Model(), '↓ On superpose le bâton et l’arbre : les deux ombres finissent au même point A, et les rayons du soleil sont parallèles');
     if (id === 's12') return sitFig('s12', E.triSVG({ v: 3, t: 'AB = 3' }, { v: 4, t: 'AC = 4' }, { t: 'BC = 5' }, { angle: true }));
@@ -4447,9 +4600,53 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     if (!h) return '';
     return '<section class="card" aria-labelledby="mx-t"><h2 id="mx-t" style="margin:0">' + h[0] + '</h2><p class="muted" style="margin:0">' + h[1] + '</p><div class="lab-widget lw"><div class="lw-ctl">' + h[2]() + '</div></div></section>';
   }
+
+  function sqrW() {
+    var w = wstate('sqr', { n: 36 }), n = w.n, k = Math.floor(Math.sqrt(n) + 1e-9), perf = k * k === n, view, X, svg, i, j;
+    var ctl = adj('sqr', 'n', 'Nombre sous la racine', n, 1, 100);
+    if (w.rep === 'calcul') view = '<div class="card" style="gap:.2rem">' + rich(perf ? '$$\\sqrt{' + n + '}=' + k + '\\quad\\text{car}\\quad' + k + '\\times' + k + '=' + n + '$$' : '$$' + (k * k) + '<' + n + '<' + ((k + 1) * (k + 1)) + '\\quad\\text{donc}\\quad' + k + '<\\sqrt{' + n + '}<' + (k + 1) + '$$') + '<p class="small muted">' + esc(perf ? 'C’est un carré parfait : la racine est un nombre entier.' : 'Ce n’est pas un carré parfait : la racine n’est pas entière, on l’encadre.') + '</p></div>';
+    else if (w.rep === 'schema') view = tbl('Carrés parfaits voisins', '<tr><th scope="row">Carré parfait en dessous</th><td>' + rich('$' + k + '^{2}=' + (k * k) + '$') + '</td></tr><tr><th scope="row">Nombre choisi</th><td>' + n + '</td></tr><tr><th scope="row">Carré parfait au-dessus</th><td>' + rich('$' + (k + 1) + '^{2}=' + ((k + 1) * (k + 1)) + '$') + '</td></tr>');
+    else if (perf) {
+      var c = Math.min(30, Math.floor(260 / k)); svg = '<svg viewBox="0 0 600 ' + (k * c + 50) + '" role="img" aria-label="Carré de ' + k + ' carreaux sur ' + k + ', soit ' + n + ' carreaux : la racine de ' + n + ' est ' + k + '">';
+      for (i = 0; i < k; i++) for (j = 0; j < k; j++) svg += '<rect class="seg on" x="' + (20 + j * c) + '" y="' + (10 + i * c) + '" width="' + c + '" height="' + c + '"/>';
+      svg += brace0(20, 20 + k * c, 10 + k * c + 4) + '<text class="svgtxt" x="' + (20 + k * c / 2) + '" y="' + (10 + k * c + 30) + '" text-anchor="middle">côté = ' + k + '</text><text class="svgtxt a" x="' + (40 + k * c) + '" y="70">aire = ' + n + ' carreaux</text><text class="svgtxt" x="' + (40 + k * c) + '" y="104">' + k + ' × ' + k + ' = ' + n + '</text></svg>'; view = svg;
+    } else {
+      X = function (t) { return 40 + (t - k) * 520; }; var r = Math.sqrt(n);
+      svg = '<svg viewBox="0 0 600 130" role="img" aria-label="La racine de ' + n + ' est entre ' + k + ' et ' + (k + 1) + '"><line class="tick" x1="40" y1="60" x2="560" y2="60"/><line class="tick" x1="40" y1="50" x2="40" y2="70"/><line class="tick" x1="560" y1="50" x2="560" y2="70"/>';
+      svg += '<text class="svgtxt" x="40" y="94" text-anchor="middle">' + k + '</text><text class="svgtxt" x="560" y="94" text-anchor="middle">' + (k + 1) + '</text><circle class="seg on" cx="' + X(r) + '" cy="60" r="8"/><text class="svgtxt a" x="' + X(r) + '" y="36" text-anchor="middle">√' + n + ' ≈ ' + fmtc(Math.round(r * 100) / 100) + '</text></svg>'; view = svg;
+    }
+    return ctl + '<p style="margin:0" aria-live="polite">' + rich(perf ? '$\\sqrt{' + n + '}=' + k + '$' : '$\\sqrt{' + n + '}\\approx' + fmtc(Math.round(Math.sqrt(n) * 100) / 100) + '$') + '</p>' + repTabs('sqr', w) + view;
+  }
+  function rectW() {
+    var w = wstate('rect', { a: 6, b: 4, f: 0 }), a = w.a, b = w.b, tri = w.f === 1, P = 2 * (a + b), A = a * b, view, c = Math.min(34, Math.floor(300 / Math.max(a, b)));
+    var ctl = adj('rect', 'a', tri ? 'Base a' : 'Longueur a', a, 1, 9) + adj('rect', 'b', tri ? 'Hauteur b' : 'Largeur b', b, 1, 9) + adj('rect', 'f', 'Figure', w.f, 0, 1, tri ? ' (triangle)' : ' (rectangle)');
+    if (w.rep === 'calcul') view = '<div class="card" style="gap:.2rem">' + (tri ? rich('$$A=\\frac{' + a + '\\times' + b + '}{2}=' + (A / 2) + '$$') : rich('$$P=2\\times(' + a + '+' + b + ')=' + P + '$$') + rich('$$A=' + a + '\\times' + b + '=' + A + '$$')) + '<p class="small muted">' + esc(tri ? 'Un triangle rectangle est la moitié d’un rectangle.' : 'Le périmètre est le tour (cm), l’aire est la surface (cm²).') + '</p></div>';
+    else if (w.rep === 'schema') view = tbl('Mesures', tri ? '<tr><th scope="row">Rectangle complet</th><td>' + A + ' carreaux</td></tr><tr><th scope="row">Triangle (la moitié)</th><td>' + (A / 2) + ' carreaux</td></tr>' : '<tr><th scope="row">Périmètre (le tour)</th><td>' + P + ' cm</td></tr><tr><th scope="row">Aire (la surface)</th><td>' + A + ' cm²</td></tr>');
+    else {
+      var svg = '<svg viewBox="0 0 600 ' + (b * c + 60) + '" role="img" aria-label="' + (tri ? 'Triangle rectangle de base ' + a + ' et de hauteur ' + b + ', aire ' + (A / 2) : 'Rectangle de ' + a + ' sur ' + b + ', périmètre ' + P + ', aire ' + A) + '">', i, j;
+      for (i = 0; i < b; i++) for (j = 0; j < a; j++) svg += '<rect class="seg' + (tri && j >= (a * (b - i - 0.5)) / b ? '' : ' on') + '" x="' + (30 + j * c) + '" y="' + (20 + i * c) + '" width="' + c + '" height="' + c + '"' + (tri && j >= (a * (b - i - 0.5)) / b ? ' style="fill:#fff"' : '') + '/>';
+      if (!tri) svg += '<rect x="30" y="20" width="' + (a * c) + '" height="' + (b * c) + '" fill="none" stroke="var(--warn)" stroke-width="4"/>';
+      else svg += '<polygon points="30,' + (20 + b * c) + ' ' + (30 + a * c) + ',' + (20 + b * c) + ' 30,20" fill="none" stroke="var(--warn)" stroke-width="4"/>';
+      svg += '<text class="svgtxt sm" x="' + (30 + a * c / 2) + '" y="' + (20 + b * c + 22) + '" text-anchor="middle">' + a + ' cm</text><text class="svgtxt a" x="' + (50 + a * c) + '" y="60">' + (tri ? 'aire = ' + (A / 2) + ' carreaux (la moitié)' : 'tour : ' + P + ' cm') + '</text>' + (tri ? '' : '<text class="svgtxt" x="' + (50 + a * c) + '" y="96">surface : ' + A + ' carreaux</text>') + '</svg>'; view = svg;
+    }
+    return ctl + '<p style="margin:0" aria-live="polite">' + rich(tri ? '$A=\\frac{' + a + '\\times' + b + '}{2}=' + (A / 2) + '$' : '$P=' + P + '\\quad A=' + A + '$') + '</p>' + repTabs('rect', w) + view;
+  }
+  function propW() {
+    var w = wstate('prop', { q: 3, c: 2, m: 2 }), q = w.q, c = w.c, m = w.m, view;
+    var ctl = adj('prop', 'q', 'Quantité de départ (kg)', q, 1, 5) + adj('prop', 'c', 'Coefficient : prix d’un kilo (€)', c, 1, 9) + adj('prop', 'm', 'On multiplie les kilos par', m, 2, 5);
+    var q2 = q * m, p1 = q * c, p2 = q2 * c;
+    if (w.rep === 'calcul') view = '<div class="card" style="gap:.2rem">' + rich('$$\\frac{' + p1 + '}{' + q + '}=' + c + '$$') + rich('$$' + q2 + '\\times' + c + '=' + p2 + '$$') + '<p class="small muted">Le coefficient ' + c + ' ne change pas : ' + q + ' kg → ' + p1 + ' €, et ' + q2 + ' kg → ' + p2 + ' €.</p></div>';
+    else if (w.rep === 'schema') view = tbl('Tableau de proportionnalité', '<tr><th scope="row">kg</th><td>' + q + '</td><td>' + q2 + '</td></tr><tr><th scope="row">€</th><td>' + p1 + '</td><td>' + p2 + '</td></tr>');
+    else {
+      var svg = '<svg viewBox="0 0 600 190" role="img" aria-label="' + q + ' kilos coûtent ' + p1 + ' euros, ' + q2 + ' kilos coûtent ' + p2 + ' euros : on multiplie les kilos par ' + m + ', le prix aussi">';
+      svg += '<text class="svgtxt" x="30" y="50">kg</text><text class="svgtxt" x="30" y="130">€</text><rect class="seg" x="90" y="25" width="110" height="40"/><text class="svgtxt" x="145" y="52" text-anchor="middle">' + q + '</text><rect class="seg" x="330" y="25" width="110" height="40"/><text class="svgtxt" x="385" y="52" text-anchor="middle">' + q2 + '</text><rect class="seg on" x="90" y="105" width="110" height="40"/><text class="svgtxt on" x="145" y="132" text-anchor="middle">' + p1 + '</text><rect class="seg on" x="330" y="105" width="110" height="40"/><text class="svgtxt on" x="385" y="132" text-anchor="middle">' + p2 + '</text>';
+      svg += '<line class="tick" x1="145" y1="67" x2="145" y2="103"/><line class="tick" x1="385" y1="67" x2="385" y2="103"/><text class="svgtxt a sm" x="155" y="90">× ' + c + '</text><text class="svgtxt a sm" x="395" y="90">× ' + c + '</text><text class="svgtxt a" x="265" y="42" text-anchor="middle">× ' + m + '</text><text class="svgtxt a" x="265" y="122" text-anchor="middle">× ' + m + '</text><text class="svgtxt" x="30" y="180">Les kilos sont multipliés par ' + m + ' : le prix aussi.</text></svg>'; view = svg;
+    }
+    return ctl + '<p style="margin:0" aria-live="polite">' + rich('$' + q + '\\text{ kg}\\to' + p1 + '\\text{ €}\\quad' + q2 + '\\text{ kg}\\to' + p2 + '\\text{ €}$') + '</p>' + repTabs('prop', w) + view;
+  }
   function manipSection(id) {
-    var f = { r1: placeW, r2: arrW, r3: prioW, r4: lineW, r5: eqfW, r6: timeW, r7: powW }[id]; if (!f) return '';
-    var wnm = { r1: 'place', r2: 'arr', r3: 'prio', r4: 'line', r5: 'eqf', r6: 'time', r7: 'pow' }[id], f0 = f; f = function () { return labWrap(wnm, f0); };
+    var f = { r1: placeW, r2: arrW, r3: prioW, r4: lineW, r5: eqfW, r6: timeW, r7: powW, r8: sqrW, r9: rectW, r10: propW }[id]; if (!f) return '';
+    var wnm = { r1: 'place', r2: 'arr', r3: 'prio', r4: 'line', r5: 'eqf', r6: 'time', r7: 'pow', r8: 'sqr', r9: 'rect', r10: 'prop' }[id], f0 = f; f = function () { return labWrap(wnm, f0); };
     return '<section class="card" aria-labelledby="mp-t"><h2 id="mp-t" style="margin:0">Manipuler</h2><p class="muted" style="margin:0">Joue avec les boutons, puis passe de « Manipuler » à « Schéma » et « Calcul » : ce sont les mêmes nombres vus de trois façons.</p><div class="lab-widget lw">' + f() + '</div></section>' + extraManip(id);
   }
 
@@ -4593,7 +4790,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
   }
 
   /* ---------- Navigation ---------- */
-  var VIEWS = ['sequence-s13', 'sequence-s14', 'sequence-s15', 'controle5', 'sequence-s10', 'sequence-s11', 'sequence-s12', 'controle4', 'examen', 'auto-A', 'auto-B', 'sequence-s7', 'sequence-s8', 'sequence-s9', 'controle3', 'sonde', 'detour-r1', 'detour-r2', 'detour-r3', 'detour-r4', 'detour-r5', 'detour-r6', 'detour-r7', 'reviser', 'accueil', 'contrat', 'diagnostic', 'parcours', 'sequence-s1', 'sequence-s2', 'sequence-s3', 'sequence-s4', 'sequence-s5', 'sequence-s6', 'controle', 'controle2', 'notes', 'coach'];
+  var VIEWS = ['sequence-s13', 'sequence-s14', 'sequence-s15', 'controle5', 'sequence-s10', 'sequence-s11', 'sequence-s12', 'controle4', 'examen', 'auto-A', 'auto-B', 'sequence-s7', 'sequence-s8', 'sequence-s9', 'controle3', 'sonde', 'detour-r1', 'detour-r2', 'detour-r3', 'detour-r4', 'detour-r5', 'detour-r6', 'detour-r7', 'detour-r8', 'detour-r9', 'detour-r10', 'reviser', 'accueil', 'contrat', 'diagnostic', 'parcours', 'sequence-s1', 'sequence-s2', 'sequence-s3', 'sequence-s4', 'sequence-s5', 'sequence-s6', 'controle', 'controle2', 'notes', 'coach'];
   function go(v, keepScroll) {
     if (VIEWS.indexOf(v) < 0) v = 'accueil';
     ui.view = v; ui.focus = '#h1'; ui.dlgFb = null;
@@ -4969,8 +5166,49 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     h += '<figure class="fig">' + E.pieSVG(PB_N.map(function (n, i) { return { l: n, deg: angs[i] }; })) + '</figure>';
     return h + '</section>';
   }
+
+  var RP_COL = ['#2f5fd0', '#e8903a', '#2a9d8f', '#8e5bb5'], RP_N = ['Vélo', 'Marche', 'Bus', 'Voiture'], RP_A = [90, 180, 54, 36], RP_E = [10, 20, 6, 4];
+  var RP_CAP = [
+    'Je calcule les angles : 360 ÷ 40 élèves = 9 degrés par élève. Vélo : 10 × 9 = 90. Marche : 20 × 9 = 180. Bus : 6 × 9 = 54. Voiture : 4 × 9 = 36.',
+    'Je trace un cercle au compas, son centre, et un rayon vertical : ce sera le point de départ.',
+    'Je pose le rapporteur : son centre sur le centre du cercle, son zéro sur le rayon.',
+    'Vélo, 90° : je lis 90 sur le rapporteur, je marque un point, puis je trace le deuxième rayon. Le secteur est dessiné.',
+    'Je tourne le rapporteur : son zéro sur le dernier rayon tracé. Marche, 180° : je marque 180 et je trace.',
+    'Je repars du dernier rayon. Bus, 54° : je marque 54 et je trace.',
+    'Dernier secteur. Voiture, 36° : je marque 36 et je trace. Le cercle se referme sur le premier rayon.',
+    'Je vérifie : 90 + 180 + 54 + 36 = 360. Je colorie chaque secteur et j’écris la légende.'
+  ];
+  function rpPt(cx, cy, r, a) { var t = a * Math.PI / 180; return [cx + r * Math.sin(t), cy - r * Math.cos(t)]; }
+  function protractorCard() {
+    var st = ui.rp || 0, last = RP_CAP.length - 1, cx = 170, cy = 175, R = 118, Rp = 138, C = 2 * Math.PI * (R / 2), i, a0 = 0, svg;
+    var starts = [0]; RP_A.forEach(function (a, k) { starts.push(starts[k] + a); });
+    var done = st >= 7 ? 4 : Math.max(0, st - 3), cur = st >= 3 && st <= 6 ? st - 3 : -1;
+    svg = '<svg viewBox="0 0 600 350" role="img" aria-label="' + esc(RP_CAP[st]) + '">';
+    if (st >= 1) svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#fff" stroke="#1b2333" stroke-width="2.5"/>';
+    for (i = 0; i < 4; i++) {
+      var show = i < done || (i === cur), anim = i === cur;
+      if (!show || st < 3) continue;
+      svg += '<g transform="rotate(' + (starts[i] - 90) + ' ' + cx + ' ' + cy + ')"><circle cx="' + cx + '" cy="' + cy + '" r="' + (R / 2) + '" fill="none" stroke="' + RP_COL[i] + '" stroke-width="' + R + '" ' + (anim ? 'class="rp-sweep" style="--len:' + (C * RP_A[i] / 360) + 'px;--c:' + C + 'px" ' : 'stroke-dasharray="' + (C * RP_A[i] / 360) + ' ' + C + '" ') + '/></g>';
+      svg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + rpPt(cx, cy, R, starts[i + 1])[0] + '" y2="' + rpPt(cx, cy, R, starts[i + 1])[1] + '" stroke="#1b2333" stroke-width="2"/>';
+      if (st === 7) { var mp = rpPt(cx, cy, R * 0.62, starts[i] + RP_A[i] / 2); svg += '<text class="svgtxt" x="' + mp[0] + '" y="' + (mp[1] + 5) + '" text-anchor="middle" style="font-weight:700;fill:#fff;font-size:.9em">' + RP_A[i] + '°</text>'; }
+    }
+    if (st >= 1) { svg += '<circle cx="' + cx + '" cy="' + cy + '" r="3.5" fill="#1b2333"/><line x1="' + cx + '" y1="' + cy + '" x2="' + cx + '" y2="' + (cy - R) + '" stroke="#1b2333" stroke-width="2.5"/>'; }
+    if (st >= 2 && st <= 6) {
+      var s0 = st === 2 ? 0 : starts[st - 3], end = st === 2 ? 0 : RP_A[st - 3], k, pp, ticks = '';
+      for (k = 0; k <= 180; k += 10) { pp = rpPt(cx, cy, Rp, k); var p2 = rpPt(cx, cy, Rp - (k % 90 === 0 ? 14 : 8), k); ticks += '<line x1="' + pp[0] + '" y1="' + pp[1] + '" x2="' + p2[0] + '" y2="' + p2[1] + '" stroke="#1b4fb0" stroke-width="1.2"/>'; if (k % 30 === 0) { var pl = rpPt(cx, cy, Rp + 12, k); ticks += '<text x="' + pl[0] + '" y="' + (pl[1] + 4) + '" text-anchor="middle" style="font-size:11px;fill:#1b4fb0">' + k + '</text>'; } }
+      svg += '<g class="rp-proto" transform="rotate(' + s0 + ' ' + cx + ' ' + cy + ')"><path d="M ' + cx + ' ' + (cy - Rp) + ' A ' + Rp + ' ' + Rp + ' 0 0 1 ' + cx + ' ' + (cy + Rp) + ' Z" fill="rgba(80,140,255,.16)" stroke="#1b4fb0" stroke-width="1.5"/>' + ticks;
+      if (st >= 3) { var mk = rpPt(cx, cy, Rp, end); svg += '<circle cx="' + mk[0] + '" cy="' + mk[1] + '" r="5" fill="#c2504f"/>'; }
+      svg += '</g>';
+    }
+    if (st === 3 || st === 4 || st === 5 || st === 6) svg += '<text class="svgtxt a" x="360" y="110">' + RP_N[st - 3] + ' : ' + RP_E[st - 3] + ' × 9 = ' + RP_A[st - 3] + '°</text>';
+    if (st === 0) { svg += '<text class="svgtxt a" x="40" y="60">Effectif ÷ total × 360 :</text>'; RP_N.forEach(function (n, k) { svg += '<rect x="40" y="' + (84 + k * 46) + '" width="22" height="22" rx="3" fill="' + RP_COL[k] + '"/><text class="svgtxt" x="76" y="' + (102 + k * 46) + '">' + n + ' : ' + RP_E[k] + ' / 40 × 360 = ' + RP_A[k] + '°</text>'; }); }
+    if (st === 7) { RP_N.forEach(function (n, k) { svg += '<rect x="360" y="' + (90 + k * 40) + '" width="22" height="22" rx="3" fill="' + RP_COL[k] + '" stroke="#1b2333" stroke-width="1.5"/><text class="svgtxt" x="392" y="' + (107 + k * 40) + '">' + n + '</text>'; }); svg += '<text class="svgtxt a" x="360" y="280">90 + 180 + 54 + 36 = 360</text>'; }
+    svg += '</svg>';
+    var h = '<section class="card" aria-labelledby="rp-t"><h2 id="rp-t" style="margin:0;font-size:1.1rem">Animation : tracer le diagramme au rapporteur</h2><p class="small muted" style="margin:0">Étape ' + (st + 1) + ' sur ' + (last + 1) + '. Utilise « Suivant » ou lance la lecture.</p><figure class="fig">' + svg + '</figure><p style="margin:0" aria-live="polite">' + esc(RP_CAP[st]) + '</p><div class="row"><button type="button" class="btn quiet" data-act="rp-go" data-s="' + Math.max(0, st - 1) + '"' + (st === 0 ? ' disabled' : '') + '>Précédent</button><button type="button" class="btn" data-act="rp-go" data-s="' + Math.min(last, st + 1) + '"' + (st === last ? ' disabled' : '') + '>Suivant</button><button type="button" class="btn alt" data-act="rp-play">' + (ui.rpPlay ? 'Arrêter' : 'Lecture automatique') + '</button><button type="button" class="btn quiet" data-act="rp-go" data-s="0">Recommencer</button></div></section>';
+    return h;
+  }
   function manipCard(sq, st, letter) {
-    return '<section class="card" aria-labelledby="mp-t"><div class="row"><h2 id="mp-t" class="grow" style="margin:0">' + letter + '. Je manipule</h2>' + (st.cpa ? pill('good', 'Fait') : pill('off', 'À faire')) + '</div>' + (sq.id === 's5' ? balIntro() : '') + modeHTML(sq.id) + '' + widgetHTML(sq.id) + ((sq.id === 's3' || sq.id === 's15') ? '</section>' + (sq.id === 's3' ? timeConvCard() : pieBuildCard()) + '<section class="card" style="border:0;padding:0;box-shadow:none;background:none">' : '') + (function () { var pg = labProgress(sq.id), full = pg.total === 0 || pg.done === pg.total; return '<div class="row end"><button type="button" class="btn' + (full || st.cpa ? '' : ' quiet') + '" data-act="cpa-done">' + (st.cpa ? 'J’ai tout vu' : full ? 'J’ai compris, continuer' : 'Continuer sans finir les défis') + '</button></div></section>'; })();
+    return '<section class="card" aria-labelledby="mp-t"><div class="row"><h2 id="mp-t" class="grow" style="margin:0">' + letter + '. Je manipule</h2>' + (st.cpa ? pill('good', 'Fait') : pill('off', 'À faire')) + '</div>' + (sq.id === 's5' ? balIntro() : '') + modeHTML(sq.id) + '' + widgetHTML(sq.id) + ((sq.id === 's3' || sq.id === 's15') ? '</section>' + (sq.id === 's3' ? timeConvCard() : protractorCard() + pieBuildCard()) + '<section class="card" style="border:0;padding:0;box-shadow:none;background:none">' : '') + (function () { var pg = labProgress(sq.id), full = pg.total === 0 || pg.done === pg.total; return '<div class="row end"><button type="button" class="btn' + (full || st.cpa ? '' : ' quiet') + '" data-act="cpa-done">' + (st.cpa ? 'J’ai tout vu' : full ? 'J’ai compris, continuer' : 'Continuer sans finir les défis') + '</button></div></section>'; })();
   }
   function exampleCard(sq, st, letter, seen) {
     var ex = E.EXAMPLES && E.EXAMPLES[sq.id], exo = ex ? null : E.buildSet(sq.id, variant() === 'easy' ? 'std' : 'easy')[0];
@@ -5342,14 +5580,14 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     var pr = t.seqs.reduce(function (s, id) { return s + seqProgress(id); }, 0), tot = 4 * t.seqs.length;
     return { pr: pr, tot: tot, next: t.seqs.filter(function (id) { return seqProgress(id) < 4; })[0] };
   }
-  var REV_NIV = { r1: '6e', r2: '6e – 5e', r3: '5e', r4: '5e', r5: '6e – 5e', r6: '6e', r7: '4e' };
+  var REV_NIV = { r1: '6e', r2: '6e – 5e', r3: '5e', r4: '5e', r5: '6e – 5e', r6: '6e', r7: '4e', r8: '4e – 3e', r9: '6e – 5e', r10: '5e' };
   function viewReviser() {
     var h = '<h1 id="h1" tabindex="-1">Réviser les classes précédentes</h1><p>Un trou dans les bases ralentit tout le reste. Choisis un thème, à ton rythme : chaque parcours de révision se fait en trois étapes (comprendre, s’entraîner, vérifier) et tu peux y revenir quand tu veux.</p>';
     h += '<div class="grid">' + E.DETOURS.map(function (d) {
       var ds = dstate(d), n = [0, 1, 2].filter(function (i) { return dDone(ds, i); }).length;
       return '<section class="card"><div class="row"><h2 class="grow" style="margin:0;font-size:1.1rem">' + esc(d.titre || E.GAPS[d.gap].titre) + '</h2>' + pill(n === 3 ? 'good' : 'off', n === 3 ? 'Fait' : n + ' sur 3') + '</div><p class="small muted" style="margin:0">Niveau ' + REV_NIV[d.id] + '</p><p style="margin:0">' + esc(d.intro) + '</p><div class="row end"><button type="button" class="btn' + (n ? ' quiet' : '') + '" data-act="go" data-v="detour-' + d.id + '">' + (n === 3 ? 'Revoir' : n ? 'Continuer' : 'Commencer') + '</button></div></section>';
     }).join('') + '</div>';
-    h += '<section class="card" style="border-style:dashed"><h2 style="margin:0;font-size:1.05rem">Bientôt</h2><p style="margin:0">D’autres révisions sont en préparation : les racines carrées, les périmètres et les aires, la proportionnalité de 5e. Dis-le à ton coach si un thème te manque.</p></section>';
+    h += '<section class="card" style="border-style:dashed"><h2 style="margin:0;font-size:1.05rem">Bientôt</h2><p style="margin:0">D’autres thèmes pourront s’ajouter. Dis-le à ton coach si un thème te manque.</p></section>';
     return h;
   }
   function viewExamen() {
@@ -5375,6 +5613,9 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
   }
 
   /* ---------- Rendu ---------- */
+  function footerHTML() {
+    return '<footer class="sitefoot"><img class="sitelogo" src="logo-formaxionlandes.png" alt="Formaxion Landes" onerror="this.style.display=\'none\'"><p class="small muted" style="margin:0">Parcours maths 3e · Formaxion Landes · Conçu par <strong>Yahn LE PRETTRE</strong></p></footer>';
+  }
   function render() {
     ui.say = [];
     var body;
@@ -5395,7 +5636,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       case 'sequence-s7': case 'sequence-s8': case 'sequence-s9': body = viewSequence(ui.view.split('-')[1]); break;
       case 'controle3': body = viewControle(3); break;
       case 'sonde': body = viewSonde(); break;
-      case 'detour-r1': case 'detour-r2': case 'detour-r3': case 'detour-r4': case 'detour-r5': case 'detour-r6': case 'detour-r7': body = viewDetour(ui.view.split('-')[1]); break;
+      case 'detour-r1': case 'detour-r2': case 'detour-r3': case 'detour-r4': case 'detour-r5': case 'detour-r6': case 'detour-r7': case 'detour-r8': case 'detour-r9': case 'detour-r10': body = viewDetour(ui.view.split('-')[1]); break;
       case 'reviser': body = viewReviser(); break;
       case 'notes': body = viewNotes(); break;
       case 'coach': body = viewCoach(); break;
@@ -5403,7 +5644,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     }
     if (ui.view === 'accueil' || ui.view === 'parcours') body += basesCard();
     if (ui.view.indexOf('sequence') === 0) body = gapBanner() + body;
-    document.getElementById('app').innerHTML = headerHTML() + '<main id="main" tabindex="-1">' + body + '</main>' + panelHTML() + '<div id="toast" class="toast" role="status" ' + (ui.toast ? '' : 'hidden') + '>' + esc(ui.toast) + '</div>';
+    document.getElementById('app').innerHTML = headerHTML() + '<main id="main" tabindex="-1">' + body + '</main>' + footerHTML() + panelHTML() + '<div id="toast" class="toast" role="status" ' + (ui.toast ? '' : 'hidden') + '>' + esc(ui.toast) + '</div>';
     applyProfile();
     (function () {
       var m = document.getElementById('main'), app = document.getElementById('app'); if (!m) return;
@@ -5503,6 +5744,12 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       case 'coach-send': S.coachSent = today(); save(); try { window.open(coachLink(), '_blank', 'noopener'); } catch (e) { location.href = coachLink(); } toast('Le formulaire s’ouvre : relis ton message, ajoute ta question et ton e-mail, puis envoie.'); break;
       case 'fb-later': ui.fbHide = true; render(); break;
       case 'prio-par': ui.w.prio.p = +d.p; ui.w.prio.s = 0; render(); break;
+      case 'rp-go': ui.rp = +d.s; if (ui.rpTimer) { clearInterval(ui.rpTimer); ui.rpTimer = null; ui.rpPlay = false; } render(); break;
+      case 'rp-play':
+        if (ui.rpPlay) { clearInterval(ui.rpTimer); ui.rpTimer = null; ui.rpPlay = false; render(); break; }
+        ui.rpPlay = true; if ((ui.rp || 0) >= 7) ui.rp = 0; render();
+        ui.rpTimer = setInterval(function () { if ((ui.rp || 0) >= 7) { clearInterval(ui.rpTimer); ui.rpTimer = null; ui.rpPlay = false; } else ui.rp = (ui.rp || 0) + 1; render(); }, 2600);
+        break;
       case 'pb-toggle': ui.pbOpen = !ui.pbOpen; render(); break;
       case 'tc-toggle': ui.tcOpen = !ui.tcOpen; render(); break;
       case 'lc-short': S.lcShort = !S.lcShort; save(); render(); break;
